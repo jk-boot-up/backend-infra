@@ -202,3 +202,11 @@ Folder: `storage/` (planned)
 
 - MinIO (Planned)
 - Ceph (Planned)
+
+## Concepts
+
+Folder: [`concepts/`](concepts/)
+
+Ideas that several of these technologies share, rather than technologies themselves.
+
+- [Sharding](concepts/sharding/) (Planned)
