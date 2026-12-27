@@ -1,0 +1,47 @@
+# Rendered media: commit the scripts, not their output
+*.mp4
+*.m4a
+*.mov
+*.mkv
+*.webm
+*.wav
+*.aiff
+*.aif
+*.mp3
+*.srt
+*.vtt
+**/video/build/
+**/videos/build/
+**/video/poster.png
+**/videos/poster.png
+
+# Build output
+build/
+.gradle/
+target/
+out/
+bin/
+*.class
+*.jar
+*.war
+*.ear
+!**/gradle/wrapper/gradle-wrapper.jar
+!**/.mvn/wrapper/maven-wrapper.jar
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Tooling
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+/.claude/
+
+# OS
+.DS_Store
+Thumbs.db
