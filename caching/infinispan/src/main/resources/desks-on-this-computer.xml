@@ -1,0 +1,20 @@
+<!-- How the three desks find and talk to each other: only through 127.0.0.1, on ports 7801 to 7803. -->
+<config xmlns="urn:org:jgroups"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="urn:org:jgroups http://www.jgroups.org/schema/jgroups-5.5.xsd">
+   <TCP bind_addr="127.0.0.1" bind_port="7801" port_range="2" sock_conn_timeout="300ms"
+        diag.enabled="false" thread_pool.min_threads="0" thread_pool.max_threads="50" use_vthreads="true"/>
+   <RED/>
+   <TCPPING initial_hosts="127.0.0.1[7801],127.0.0.1[7802],127.0.0.1[7803]" port_range="0"/>
+   <MERGE3 min_interval="10s" max_interval="30s"/>
+   <FD_SOCK2 bind_addr="127.0.0.1" offset="50000"/>
+   <FD_ALL3/>
+   <VERIFY_SUSPECT2 timeout="1s"/>
+   <pbcast.NAKACK2 use_mcast_xmit="false" xmit_interval="200ms" resend_last_seqno="true"/>
+   <UNICAST3 conn_close_timeout="5s" xmit_interval="200ms"/>
+   <pbcast.STABLE desired_avg_gossip="5s" max_bytes="1M"/>
+   <pbcast.GMS print_local_addr="false" join_timeout="2s"/>
+   <UFC max_credits="4m" min_threshold="0.40"/>
+   <MFC max_credits="4m" min_threshold="0.40"/>
+   <FRAG4 frag_size="60k"/>
+</config>

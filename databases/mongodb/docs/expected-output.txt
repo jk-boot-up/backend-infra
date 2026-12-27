@@ -1,0 +1,35 @@
+== EVERYTHING IN ONE COLLECTION ==
+  Blue Harbour: name, kind, hall, painter, size
+  Old Penny: name, kind, hall, grams, metals
+  Rex: name, kind, hall, bones, found
+
+== FINDING THINGS ==
+  wider than 70: [Blue Harbour]
+  made with tin: [Old Penny]
+
+== A VISITOR LEAVES A COMMENT ==
+  Leo, 6: He is big!
+  Ann: Loved it
+
+== THE CATALOGUE GROWS ==
+  20000 objects, looking for number 4711
+  without an index, documents looked at: 20000
+  with an index, documents looked at: 1
+
+== HOW MUCH IS IN EACH HALL ==
+  hall 1: 2400 heavy objects, 74.0 grams on average
+  hall 2: 2400 heavy objects, 75.0 grams on average
+  hall 3: 2600 heavy objects, 74.0 grams on average
+  hall 4: 2600 heavy objects, 75.0 grams on average
+
+== A RULE FOR NEW OBJECTS ==
+  a gift with a name: accepted
+  a gift without a name: REFUSED
+
+== LENDING A PAINTING ==
+  Paris changes its mind: away = false, loans = 0
+  Madrid signs: away = true, loans = 1
+
+== THE GUARD IS TOLD ==
+  first message: a door was added, north
+  second message: the change was {"open": true}

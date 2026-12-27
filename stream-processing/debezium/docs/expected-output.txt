@@ -1,0 +1,20 @@
+== WHAT IS ALREADY THERE ==
+  already there: bicycle, 80
+  already there: radio, 15
+
+== SOMETHING IS SOLD ==
+  new: lamp, 20
+  changed: bicycle, 80  ->  bicycle, 70
+  changed: bicycle, 70  ->  bicycle, 70, SOLD
+
+== SOMETHING IS THROWN AWAY ==
+  gone: radio, 15
+
+== "NEVER MIND" ==
+  the till types "mistake", undoes it, and types "mirror"
+  new: mirror, 35
+
+== THE WEBSITE TAKES A NAP ==
+  two changes happen while the website is switched off
+  changed: lamp, 20  ->  lamp, 20, SOLD
+  new: chess set, 12

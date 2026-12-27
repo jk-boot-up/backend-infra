@@ -11,19 +11,19 @@ Folder: [`caching/`](caching/)
 ### Distributed cache
 
 - [Redis](caching/redis/)
-- Valkey (Planned)
-- Memcached (Planned)
+- [Valkey](caching/valkey/)
+- [Memcached](caching/memcached/)
 
 ### In-process (local) cache
 
 - [Ehcache](caching/ehcache/)
-- Caffeine (Planned)
+- [Caffeine](caching/caffeine/)
 
 ### In-memory data grid
 
-- Hazelcast (Planned)
-- Apache Ignite (Planned)
-- Infinispan (Planned)
+- [Hazelcast](caching/hazelcast/)
+- [Apache Ignite](caching/ignite/)
+- [Infinispan](caching/infinispan/)
 
 ## Databases
 
@@ -32,16 +32,16 @@ Folder: [`databases/`](databases/)
 ### SQL: relational
 
 - [PostgreSQL](databases/postgres/)
-- MySQL (Planned)
-- MariaDB (Planned)
+- [MySQL](databases/mysql/)
+- [MariaDB](databases/mariadb/)
 
 ### SQL: distributed
 
-- CockroachDB (Planned)
+- [CockroachDB](databases/cockroachdb/)
 
 ### SQL: analytics (columnar)
 
-- ClickHouse (Planned)
+- [ClickHouse](databases/clickhouse/)
 
 ### NoSQL: document
 
@@ -49,20 +49,20 @@ Folder: [`databases/`](databases/)
 
 ### NoSQL: wide-column
 
-- Cassandra (Planned)
+- [Cassandra](databases/cassandra/)
 
 ### NoSQL: key-value
 
-- DynamoDB (Planned)
+- [DynamoDB](databases/dynamodb/)
 
 ### NoSQL: graph
 
-- Neo4j (Planned)
+- [Neo4j](databases/neo4j/)
 
 ### Time-series
 
-- TimescaleDB (SQL, built on PostgreSQL) (Planned)
-- InfluxDB (Planned)
+- [TimescaleDB](databases/timescaledb/) (SQL, built on PostgreSQL)
+- [InfluxDB](databases/influxdb/)
 
 ## Messaging
 
@@ -71,137 +71,137 @@ Folder: [`messaging/`](messaging/)
 ### Event streaming (log-based)
 
 - [Kafka](messaging/kafka/)
-- Apache Pulsar (Planned)
+- [Apache Pulsar](messaging/pulsar/)
 
 ### Message brokers
 
 - [RabbitMQ](messaging/rabbitmq/)
-- ActiveMQ Artemis (Planned)
-- NATS (Planned)
+- [ActiveMQ Artemis](messaging/activemq-artemis/)
+- [NATS](messaging/nats/)
 
 ### Managed cloud messaging
 
-- Amazon SQS/SNS (Planned)
+- [Amazon SQS/SNS](messaging/sqs-sns/)
 
 ## Search
 
-Folder: `search/` (planned)
+Folder: [`search/`](search/)
 
 ### Full-text search
 
-- Elasticsearch (Planned)
-- OpenSearch (Planned)
-- Apache Solr (Planned)
+- [Elasticsearch](search/elasticsearch/)
+- [OpenSearch](search/opensearch/)
+- [Apache Solr](search/solr/)
 
 ## Vector databases
 
-Folder: `vector-databases/` (planned)
+Folder: [`vector-databases/`](vector-databases/)
 
 ### PostgreSQL extension
 
-- pgvector (Planned)
+- [pgvector](vector-databases/pgvector/)
 
 ### Dedicated vector database
 
-- Qdrant (Planned)
-- Milvus (Planned)
-- Weaviate (Planned)
+- [Qdrant](vector-databases/qdrant/)
+- [Milvus](vector-databases/milvus/)
+- [Weaviate](vector-databases/weaviate/)
 
 ## Stream processing
 
-Folder: `stream-processing/` (planned)
+Folder: [`stream-processing/`](stream-processing/)
 
 ### Library inside your app
 
-- Kafka Streams (Planned)
+- [Kafka Streams](stream-processing/kafka-streams/)
 
 ### Processing cluster
 
-- Apache Flink (Planned)
-- Spark Structured Streaming (Planned)
+- [Apache Flink](stream-processing/flink/)
+- [Spark Structured Streaming](stream-processing/spark-structured-streaming/)
 
 ### Change data capture
 
-- Debezium (Planned)
+- [Debezium](stream-processing/debezium/)
 
 ## API gateways
 
-Folder: `api-gateways/` (planned)
+Folder: [`api-gateways/`](api-gateways/)
 
 ### Reverse proxy / load balancer
 
-- Nginx (Planned)
-- HAProxy (Planned)
-- Envoy (Planned)
-- Traefik (Planned)
+- [Nginx](api-gateways/nginx/)
+- [HAProxy](api-gateways/haproxy/)
+- [Envoy](api-gateways/envoy/)
+- [Traefik](api-gateways/traefik/)
 
 ### API gateway
 
-- Spring Cloud Gateway (Planned)
-- Kong (Planned)
+- [Spring Cloud Gateway](api-gateways/spring-cloud-gateway/)
+- [Kong](api-gateways/kong/)
 
 ## Coordination
 
-Folder: `coordination/` (planned)
+Folder: [`coordination/`](coordination/)
 
 ### Coordination / key-value store
 
-- ZooKeeper (Planned)
-- etcd (Planned)
+- [ZooKeeper](coordination/zookeeper/)
+- [etcd](coordination/etcd/)
 
 ### Service discovery
 
-- Consul (Planned)
+- [Consul](coordination/consul/)
 
 ## Observability
 
-Folder: `observability/` (planned)
+Folder: [`observability/`](observability/)
 
 ### Metrics
 
-- Prometheus (Planned)
+- [Prometheus](observability/prometheus/)
 
 ### Dashboards
 
-- Grafana (Planned)
+- [Grafana](observability/grafana/)
 
 ### Logs
 
-- Loki (Planned)
+- [Loki](observability/loki/)
 
 ### Tracing
 
-- Jaeger (Planned)
-- Zipkin (Planned)
+- [Jaeger](observability/jaeger/)
+- [Zipkin](observability/zipkin/)
 
 ### Instrumentation standard
 
-- OpenTelemetry (Planned)
+- [OpenTelemetry](observability/opentelemetry/)
 
 ## Security
 
-Folder: `security/` (planned)
+Folder: [`security/`](security/)
 
 ### Identity and login
 
-- Keycloak (Planned)
+- [Keycloak](security/keycloak/)
 
 ### Secrets management
 
-- HashiCorp Vault (Planned)
+- [HashiCorp Vault](security/vault/)
 
 ## Storage
 
-Folder: `storage/` (planned)
+Folder: [`storage/`](storage/)
 
 ### Managed object storage
 
-- Amazon S3 (Planned)
+- [Amazon S3](storage/s3/)
 
 ### Self-hosted object storage
 
-- MinIO (Planned)
-- Ceph (Planned)
+- [MinIO](storage/minio/)
+- [Ceph](storage/ceph/)
 
 ## Concepts
 

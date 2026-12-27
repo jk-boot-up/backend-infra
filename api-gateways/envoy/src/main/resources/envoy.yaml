@@ -1,0 +1,61 @@
+admin:
+  address: { socket_address: { address: 0.0.0.0, port_value: 9901 } }
+
+static_resources:
+  listeners:
+    - address: { socket_address: { address: 0.0.0.0, port_value: 8080 } }
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                stat_prefix: trains
+                http_filters:
+                  - name: envoy.filters.http.router
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+                route_config:
+                  virtual_hosts:
+                    - name: trains
+                      domains: ["*"]
+                      routes:
+                        # The team always sees the new version.
+                        - match:
+                            prefix: /times
+                            headers: [{ name: x-tester, string_match: { exact: "yes" } }]
+                          route: { cluster: new_version }
+                        # Everybody else: one in ten.
+                        - match: { prefix: /times }
+                          route:
+                            weighted_clusters:
+                              clusters:
+                                - { name: old_version, weight: 90 }
+                                - { name: new_version, weight: 10 }
+                        # The old timetable computer: try three times more, but never longer than a second.
+                        - match: { prefix: /timetable }
+                          route:
+                            cluster: timetable
+                            timeout: 1s
+                            retry_policy: { retry_on: "5xx", num_retries: 3 }
+                        - match: { prefix: /platforms }
+                          route: { cluster: platforms }
+  clusters:
+    - name: old_version
+      type: STRICT_DNS
+      load_assignment: { cluster_name: old_version, endpoints: [{ lb_endpoints: [{ endpoint: { address: { socket_address: { address: host.testcontainers.internal, port_value: @OLD@ } } } }] }] }
+    - name: new_version
+      type: STRICT_DNS
+      load_assignment: { cluster_name: new_version, endpoints: [{ lb_endpoints: [{ endpoint: { address: { socket_address: { address: host.testcontainers.internal, port_value: @NEW@ } } } }] }] }
+    - name: timetable
+      type: STRICT_DNS
+      load_assignment: { cluster_name: timetable, endpoints: [{ lb_endpoints: [{ endpoint: { address: { socket_address: { address: host.testcontainers.internal, port_value: @TABLE@ } } } }] }] }
+    - name: platforms
+      type: STRICT_DNS
+      # Three errors in a row, and the server is left out for a minute.
+      outlier_detection: { consecutive_5xx: 3, interval: 0.2s, base_ejection_time: 60s, max_ejection_percent: 50 }
+      load_assignment:
+        cluster_name: platforms
+        endpoints:
+          - lb_endpoints:
+              - endpoint: { address: { socket_address: { address: host.testcontainers.internal, port_value: @NORTH@ } } }
+              - endpoint: { address: { socket_address: { address: host.testcontainers.internal, port_value: @SOUTH@ } } }

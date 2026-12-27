@@ -1,0 +1,29 @@
+== THE FIRST ORDERS ==
+  Sofia  margherita
+  Mateo  funghi
+  Sofia  diavola
+  an order for customer 99: REFUSED, there is no such customer
+
+== A DELIVERY OF TOMATOES ==
+  20 tomatoes arrive, in stock: 20
+  15 more arrive, in stock: 35
+
+== TWO COOKS WAIT FOR EACH OTHER ==
+  Luca holds the tomatoes and wants the cheese
+  Nina holds the cheese and wants the tomatoes
+  MySQL notices and sends back: 1 cook, who then tries again
+  both pizzas are made, left: [cheese  8, tomatoes  33]
+
+== SEARCHING THE MENU ==
+  a guest types "mushrooms": [funghi]
+  a guest wants tomato, but no salami: [margherita]
+
+== PIZZA OF THE WEEK ==
+  1  diavola  3
+  2  funghi  2
+  3  margherita  1
+
+== FINDING ONE ORDER ==
+  50000 old orders, looking for one phone number
+  without an index: reads the whole table
+  with an index:    goes straight to the row

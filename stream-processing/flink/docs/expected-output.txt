@@ -1,0 +1,21 @@
+== A TINY PAYMENT, THEN A BIG ONE ==
+  card A pays 1 and, 20 seconds later, 900
+  card B pays 40, then 900
+  STOP card A: 900 right after a tiny payment
+
+== FORGETTING AFTER A MINUTE ==
+  card C pays 1 and, 5 minutes later, 900
+  warnings: 0
+
+== PAYMENTS FOR EACH HOUR ==
+  one payment from just before 9 arrives a little after 9, and still counts for 8 o'clock
+  8 o'clock: 60
+  9 o'clock: 12
+
+== A PAYMENT THAT COMES FAR TOO LATE ==
+  one from 8:00 arrives after half past 9, when 8 o'clock is long finished
+  put aside: card F, 99
+
+== THE COMPUTER BREAKS ==
+  2000 payments of 1 arrive, and after 1200 the computer breaks: true
+  Flink goes back to its last checkpoint and carries on, the total: 2000

@@ -1,0 +1,22 @@
+== THE METER ==
+  machines_running 3.0
+  washes_total{result="clean",size="big"} 20.0
+  washes_total{result="clean",size="small"} 80.0
+
+== QUESTIONS ABOUT WASHING ==
+  all washes: 100
+  small ones: 80
+  machines running now: 3
+
+== HOW LONG DOES A WASH TAKE? ==
+  washes done within 45 minutes: 80 of 100
+  nine out of ten are done within about 75 minutes
+
+== THE ALARM ==
+  alarms: []
+  5 washes fail, that can happen, alarms: []
+  15 more fail, and the owner is woken up: [WashesFail]
+
+== SILENCE IS A SIGN TOO ==
+  the shop's computer is switched off, answers from it: 0
+  the owner is woken up: ShopIsSilent

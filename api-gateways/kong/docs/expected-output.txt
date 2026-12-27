@@ -1,0 +1,21 @@
+== NO KEY, NO WEATHER ==
+  no key: 401
+  a made-up key: 401
+  the sailor's key: sunny
+
+== WHO IS ASKING? ==
+  the weather program is told: hobby-sailor
+  it never sees the key: true
+
+== FREE AND PAID ==
+  the sailor asks 10 more times: answered 4, over the limit (429) 6
+  the airport asks 100 times: answered 100, over the limit (429) 0
+
+== ONLY FOR THE AIRPORT ==
+  the airport asks for storm warnings: 200
+
+== THE SAME QUESTION AGAIN ==
+  the airport asks 50 times for today, questions that reached the program: 50
+
+== A SMALL REPAIR ON THE WAY ==
+  Kong adds the units the program expects: celsius

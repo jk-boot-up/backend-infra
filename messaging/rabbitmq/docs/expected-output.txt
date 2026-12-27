@@ -1,0 +1,27 @@
+== THE RIGHT BOX ==
+  fire.south, "smoke in a kitchen", and medical.north, "a broken leg"
+    box fire: smoke in a kitchen
+    box ambulance: a broken leg
+    box north office: a broken leg
+
+== EVERYBODY LISTEN ==
+  "storm warning" sent once, boxes that got it: 3
+
+== TWO CREWS, ONE QUEUE ==
+  three jobs arrive, each crew takes one: blue and red
+  the third job waits until somebody is finished: true
+
+== THE COMPUTER STOPS ==
+  the red crew's computer stops in the middle of its job
+  the blue crew also gets the unfinished job: true
+  jobs left: 0
+
+== A CALL NOBODY CAN HANDLE ==
+  handed back after each try, given up after 3 tries
+  on the supervisor's desk: a caller speaks an unknown language
+
+== IS IT SAFE? ==
+  RabbitMQ confirms that it has the call: true
+
+== THE WRONG ADDRESS ==
+  "two margheritas" for pizza.south: no such box, back to the sender

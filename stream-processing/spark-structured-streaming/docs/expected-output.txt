@@ -1,0 +1,19 @@
+== THE FIRST FILES ARRIVE ==
+  two tills send 3 receipts, rows read: 3
+  product 1: 50
+  product 2: 10
+
+== ONLY THE NEW FILE ==
+  one more file, rows read this time: 2
+  product 1: 50
+  product 2: 15
+  product 3: 50
+
+== NAMES INSTEAD OF NUMBERS ==
+  {bread=50, cheese=50, milk=15}
+
+== THE TILL THAT WAS OFFLINE ==
+  takings by hour: {09:00=60, 10:00=55}
+  it is 12:00, then two old receipts turn up: 7 from 11:45, and 999 from 9:30
+  up to half an hour late still counts: 11:00 has 7
+  9:30 is too late, 9:00 stays at 60

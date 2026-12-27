@@ -1,0 +1,39 @@
+== TWO ACCOUNTS ==
+  Anna  100
+  Bruno  50
+  Anna tries to take out 500: REFUSED, a balance may not go below zero
+
+== MONEY MOVES ==
+  Bruno sends 80 to Anna: NOT ENOUGH MONEY, everything undone
+  Anna  100
+  Bruno  50
+  Anna sends 30 to Bruno: DONE
+  Anna  70
+  Bruno  80
+
+== TWO CASH MACHINES ==
+  Anna has 100, takes 10 here and 20 there at the same moment
+  look, then write: 80  <- WRONG, 10 went missing
+  lock the row first: the second machine is waiting: true
+  then it sees the new balance: 90
+  with the lock: 70
+
+== FINDING ONE PAYMENT ==
+  200000 payments, looking for one reference
+  without an index: reads the whole table (Seq Scan)
+  with an index:    goes straight to the row (Index Scan)
+
+== A BANK STATEMENT ==
+  day 1  salary     900  balance 900
+  day 3  rent      -500  balance 400
+  day 4  food       -60  balance 340
+  day 9  refund      20  balance 360
+
+== NOTES OF ANY SHAPE ==
+  customers in Oslo: [Anna, Chloe]
+  Bruno's company: Bakery
+
+== CLERKS SHARE THE LETTERS ==
+  the first clerk takes letters [1, 2]
+  the second clerk, at the same time, takes [3, 4]
+  letters left: 0

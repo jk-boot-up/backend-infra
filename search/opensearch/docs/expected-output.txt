@@ -1,0 +1,24 @@
+== HOMES NEAR ME ==
+  Sea View, 0 km
+  City Room, 5 km
+  Old Mill, 6 km
+  Pool House, 49 km
+
+== WITHIN FIVE KILOMETRES ==
+  a circle around the beach: [Sea View]
+
+== WITH A POOL, AND QUIET ==
+  quiet, pool, at most 200: [Pool House]
+
+== WHY IS THIS ONE FIRST? ==
+  just quiet: 2 homes
+  quiet, good ratings first: [Pool House, Old Mill]
+
+== PRICES AT A GLANCE ==
+  Porto: 3 homes, average price 82
+  Braga: 1 homes, average price 150
+
+== REBUILDING WITHOUT CLOSING ==
+  a guest types gardens, the text says garden: []
+  a second index is built with English word forms, guests still use the first
+  the name is moved, the same guest now finds: [Pool House]

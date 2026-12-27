@@ -1,0 +1,22 @@
+== AN ORDER WAITS IN LINE ==
+  the baker takes: lemon cake
+  it is baked and crossed off, orders waiting: 0
+
+== THE BAKER FAINTS ==
+  the baker takes: apple pie, and faints
+  right now nobody else can see the order: true
+  a moment later the second baker finds: apple pie
+
+== A CAKE THAT NEVER WORKS ==
+  taken out of the oven burnt, tries: 2
+  put aside for the boss: cake with 90 candles
+
+== CLICK, CLICK, CLICK ==
+  an impatient customer clicks three times, orders in line: 1
+
+== "THE CAKE IS READY!" ==
+  the lemon cake is picked up, the apple pie is delivered
+  messages for the shop: 2
+
+== ONLY DELIVERIES, PLEASE ==
+  messages for the driver: 1, about the apple pie

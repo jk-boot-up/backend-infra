@@ -1,0 +1,20 @@
+== WHO ARE YOU VISITING? ==
+  bank.tower: the bank
+  studio.tower: 404 nobody here by that name
+
+== A COMPANY MOVES IN ==
+  one file is added, nothing is restarted, studio.tower: the studio
+
+== "THIRD FLOOR, PLEASE" ==
+  the visitor asks for /third-floor/coffee, the studio sees: /coffee
+
+== THE GUARD ==
+  without a password: 401
+  with the password: the bank
+
+== NEW FURNITURE FOR SOME ==
+  40 visitors: {the new studio=10, the studio=30}
+
+== A COMPANY MOVES OUT ==
+  the file is deleted, studio.tower: 404 nobody here by that name
+  bank.tower never noticed: the bank

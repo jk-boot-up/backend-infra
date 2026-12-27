@@ -1,0 +1,19 @@
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: tank
+    folder: Alarms
+    interval: 10s
+    rules:
+      - uid: too-warm
+        title: The water is too warm
+        condition: C
+        for: 0s
+        data:
+          - refId: A
+            relativeTimeRange: { from: 600, to: 0 }
+            datasourceUid: water
+            model: { refId: A, scenarioId: csv_content, csvContent: "degrees\n31" }
+          - refId: C
+            datasourceUid: __expr__
+            model: { refId: C, type: threshold, expression: A, conditions: [ { evaluator: { type: gt, params: [ 29 ] } } ] }

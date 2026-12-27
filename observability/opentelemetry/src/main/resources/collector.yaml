@@ -1,0 +1,47 @@
+receivers:
+  otlp:
+    protocols:
+      http: { endpoint: 0.0.0.0:4318 }
+
+processors:
+  # Private fields never leave the building.
+  attributes/private:
+    actions:
+      - { key: patient.name, action: delete }
+      - { key: patient.phone, action: delete }
+
+  # "Are you alive?" is asked every second and says nothing.
+  filter/heartbeat:
+    error_mode: ignore
+    traces:
+      span: [ 'name == "heartbeat"' ]
+
+exporters:
+  otlphttp/clinic:
+    endpoint: http://host.testcontainers.internal:@CLINIC@
+    encoding: json
+    compression: none
+  otlphttp/helpers:
+    endpoint: http://host.testcontainers.internal:@HELPERS@
+    encoding: json
+    compression: none
+
+extensions:
+  health_check: { endpoint: 0.0.0.0:13133 }
+
+service:
+  extensions: [ health_check ]
+  telemetry:
+    metrics: { level: none }
+  pipelines:
+    traces:
+      receivers: [ otlp ]
+      processors: [ attributes/private, filter/heartbeat ]
+      exporters: [ otlphttp/clinic, otlphttp/helpers ]
+    metrics:
+      receivers: [ otlp ]
+      exporters: [ otlphttp/clinic ]
+    logs:
+      receivers: [ otlp ]
+      processors: [ attributes/private ]
+      exporters: [ otlphttp/clinic ]

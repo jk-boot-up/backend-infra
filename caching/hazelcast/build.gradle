@@ -1,0 +1,45 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.jk.explore.infra'
+version = '1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.hazelcast:hazelcast:5.7.0'
+    runtimeOnly 'org.slf4j:slf4j-nop:2.0.20'
+
+    testImplementation platform('org.junit:junit-bom:6.1.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+application {
+    mainClass = 'com.jk.explore.infra.hazelcast.TaxiDispatch'
+    applicationDefaultJvmArgs = ['-Xmx256m', '-XX:+UseSerialGC', '--sun-misc-unsafe-memory-access=allow', '--add-modules=java.se', '--add-exports=java.base/jdk.internal.ref=ALL-UNNAMED', '--add-opens=java.base/java.lang=ALL-UNNAMED', '--add-opens=java.base/sun.nio.ch=ALL-UNNAMED', '--add-opens=java.management/sun.management=ALL-UNNAMED', '--add-opens=jdk.management/com.sun.management.internal=ALL-UNNAMED']
+}
+
+test {
+    useJUnitPlatform()
+}
+
+tasks.withType(Test).configureEach {
+    maxHeapSize = '256m'
+    jvmArgs '-XX:+UseSerialGC', '--sun-misc-unsafe-memory-access=allow', '--add-modules=java.se', '--add-exports=java.base/jdk.internal.ref=ALL-UNNAMED', '--add-opens=java.base/java.lang=ALL-UNNAMED', '--add-opens=java.base/sun.nio.ch=ALL-UNNAMED', '--add-opens=java.management/sun.management=ALL-UNNAMED', '--add-opens=jdk.management/com.sun.management.internal=ALL-UNNAMED'
+}
+
+// No deprecated or to-be-removed API is allowed in any project: a warning fails the build.
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs.addAll(['-Xlint:deprecation', '-Xlint:removal', '-Werror'])
+}

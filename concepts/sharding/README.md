@@ -23,6 +23,6 @@ Sharding is a technique, not a product. Many databases, caches and message broke
 | Technology | Its form of sharding | Where |
 |---|---|---|
 | Redis | Redis Cluster, 16384 hash slots | [caching/redis](../../caching/redis/) (covered in its story) |
-| PostgreSQL | table partitioning on one server; the Citus extension across servers | [databases/postgres](../../databases/postgres/) (planned) |
-| MongoDB | built-in sharded clusters | [databases/mongodb](../../databases/mongodb/) (planned) |
-| Kafka | topic partitions | [messaging/kafka](../../messaging/kafka/) (planned) |
+| PostgreSQL | table partitioning on one server; the Citus extension across servers | [databases/postgres](../../databases/postgres/) (runs on one server, without shards) |
+| MongoDB | built-in sharded clusters | [databases/mongodb](../../databases/mongodb/) (runs on one server, without shards) |
+| Kafka | topic partitions | [messaging/kafka](../../messaging/kafka/) (partitions are part of its story) |

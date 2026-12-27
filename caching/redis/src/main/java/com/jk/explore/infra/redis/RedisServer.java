@@ -26,7 +26,7 @@ public final class RedisServer implements AutoCloseable {
     static RedisServer startOn(String network, String... settings) {
         String name = "shop-redis-" + ProcessHandle.current().pid() + "-" + System.nanoTime();
         List<String> command = new ArrayList<>(List.of("docker", "run", "-d", "--name", name, "--network", network,
-                "-p", "127.0.0.1::6379", IMAGE, "redis-server"));
+                "--memory", "96m", "--memory-swap", "96m", "-p", "127.0.0.1::6379", IMAGE, "redis-server"));
         command.addAll(List.of(settings));
         RedisServer server = new RedisServer(name);
         try {

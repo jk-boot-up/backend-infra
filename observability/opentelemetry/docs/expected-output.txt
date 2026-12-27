@@ -1,0 +1,19 @@
+== ONE PROGRAM, THREE KINDS OF NEWS ==
+  three patients come in
+  steps recorded: 6, diary lines: 3
+  counter "visits": 3
+
+== THEY BELONG TOGETHER ==
+  the diary says "a visit in room 2", the steps of that visit: [look up the file, visit]
+
+== NO NAMES LEAVE THE BUILDING ==
+  the program recorded: patient.name, patient.phone, room
+  the listeners received: [room]
+  Ida, Jon or Kim appear anywhere: false
+
+== NOBODY CARES ABOUT THE HEARTBEAT ==
+  the program sent 100 heartbeats, received: 0
+
+== TWO LISTENERS ==
+  the clinic's own screen got 6 steps, the helpers next door got 6
+  the program only knows one address: the Collector's

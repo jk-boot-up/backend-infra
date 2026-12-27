@@ -1,0 +1,25 @@
+== TWO MILLION RIDES ==
+  rides stored: 2000000
+
+== THE BUSIEST STATIONS ==
+  harbour   600000  average 21 minutes
+  park      600000  average 24 minutes
+  station   600000  average 27 minutes
+  museum    200000  average 29 minutes
+
+== READING ONLY WHAT IS NEEDED ==
+  the comments fill most of the disk: true
+  the question about stations reads one column, less than 5 percent of it: false
+
+== ONE MONTH ONLY ==
+  months on disk: 6
+  rides in March: 344441
+  months opened to answer that: 1
+
+== A TOTAL THAT IS ALWAYS READY ==
+  two rides start at the new castle station
+  minutes at the castle, already added up: 42
+
+== ONE RIDE AT A TIME ==
+  20 rides sent one by one leave pieces on disk: 20
+  ClickHouse tidies up later, pieces left: 1

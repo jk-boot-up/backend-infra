@@ -1,0 +1,19 @@
+== THE SAME NUMBER EVERYWHERE ==
+  the counter gives the parcel a number
+  the sorting hall sees the same number: true
+  the van sees the same number: true
+
+== THE PARCEL'S JOURNEY ==
+  stamps: 5, places: [counter, sorting-hall, van]
+  journeys that begin somewhere: 1
+
+== ONE IN TEN ==
+  50 more parcels, the counter marks every tenth, journeys recorded: 5
+
+== THE VAN BREAKS DOWN ==
+  the customer at the counter gets: 500
+  journeys with an error: 1, the van says: flat tyre
+
+== WHO WORKS WITH WHOM? ==
+  counter -> sorting-hall, 7 parcels, 1 failed
+  sorting-hall -> van, 7 parcels, 1 failed

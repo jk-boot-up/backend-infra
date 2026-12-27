@@ -1,0 +1,28 @@
+== THE QUEUE OUTSIDE ==
+  arrived in this order: Mia, Noah, Zoe, Liam, Emma
+  people in front of Zoe: 2
+  Zoe reloads the page, people in front of her: 2
+
+== LETTING PEOPLE IN ==
+  the first two go in: Mia, Noah
+  people in front of Zoe now: 0
+
+== HOLDING A SEAT ==
+  Mia picks seat A1: held for her
+  Noah picks seat A1: sorry, taken
+  Noah picks seat A2, then walks away
+  his time runs out, Zoe picks A2: held for her
+
+== PAYING FOR THE SEAT ==
+  Noah tries to pay for A2: too late, no longer his
+  Zoe pays for A2: SOLD
+  seat A2 belongs to Zoe
+
+== SOMEONE CLICKS TOO FAST ==
+  a robot clicks 50 times, clicks answered: 5
+  Emma clicks once: answered
+
+== SPEAKING REDIS ==
+  SET greeting hello  -> OK
+  GET greeting        -> hello
+  the same words as Redis, answered by Valkey: true

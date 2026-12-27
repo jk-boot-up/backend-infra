@@ -1,0 +1,22 @@
+== DRAWING THE NETWORK ==
+  stations: 6
+  tracks: 6
+
+== FROM THE HARBOUR TO THE ZOO ==
+  fewest stops: Harbour > Market > Castle > Zoo, 20 minutes
+
+== THE QUICKEST WAY ==
+  least time: Harbour > Market > Park > University > Zoo, 11 minutes
+
+== A STATION IS CLOSED ==
+  Park is being repaired: Harbour > Market > Castle > Zoo, 20 minutes
+
+== DRAWING IT TWICE ==
+  the same track is entered again, stations: 6, tracks: 6
+
+== THE BUSIEST CROSSING ==
+  Market, with 3 tracks
+
+== "PEOPLE WHO WENT HERE ALSO WENT THERE" ==
+  a tip for Gus: Castle (liked by 2)
+  a tip for Gus: Park (liked by 1)

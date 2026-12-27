@@ -1,0 +1,22 @@
+== THE FIRST CUSTOMER ==
+  customer 1: one euro is 1.10 dollars
+  customer 2: one euro is 1.10 dollars
+  customer 3: one euro is 1.10 dollars
+  questions to head office: 1
+
+== A RATE RUNS OUT ==
+  after 9 minutes the desk says: 1.10
+  after 11 minutes it asks again: 1.12
+
+== HEAD OFFICE SENDS A NEW RATE ==
+  the desk writes 1.15 once
+  the desk says: 1.15, head office says: 1.15
+
+== THE DRAWER IS SMALL ==
+  12 slips put in, room for 5
+  slips in the drawer: 5, slips thrown out: 7
+
+== CLOSING TIME ==
+  evening: the rate is on the counter and in the cabinet
+  morning, on the counter (memory): null  <- EMPTY
+  morning, in the cabinet (disk): 1.15

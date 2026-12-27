@@ -1,0 +1,28 @@
+== THE PANCAKE PAGE ==
+  reader 1: MISS, the page was built
+  reader 2: HIT, the page was ready
+  reader 3: HIT, the page was ready
+
+== MANY PAGES IN ONE QUESTION ==
+  asked for 4 pages at once, ready: 3
+
+== COUNTING READERS ==
+  1000 readers at once, the counter says: 1000
+
+== TWO EDITORS, ONE RECIPE ==
+  Kim and Jo both open the recipe: 2 eggs
+  Kim saves "3 eggs": SAVED
+  Jo saves "2 eggs, salt": REFUSED, someone else changed it
+  the recipe says: 3 eggs
+
+== YESTERDAY'S SPECIAL ==
+  today: tomato soup
+  when its time is up: null
+
+== THREE SERVERS ==
+  300 pages stored, every server holds a share: true
+  pages found: 300
+
+== ONE SERVER STOPS ==
+  some pages are gone: true, most are still there: true
+  the site builds the missing ones again, pages found: 300

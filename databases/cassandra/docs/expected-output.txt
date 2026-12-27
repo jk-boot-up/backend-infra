@@ -1,0 +1,25 @@
+== EVERY SCAN IS A ROW ==
+  scans arrive in any order, parcel P-100 reads newest first:
+    hour 21: Paris hub
+    hour 14: on the motorway
+    hour 8: Lyon depot
+
+== "WHERE IS MY PARCEL?" ==
+  P-100 is at: Paris hub
+
+== THE WRONG QUESTION ==
+  "which parcels are in the Paris hub?" REFUSED: every server would have to search all its rows
+
+== A SECOND TABLE FOR A SECOND QUESTION ==
+  in the Paris hub: [P-100, P-300]
+
+== TWO DRIVERS, ONE PARCEL ==
+  Marc takes P-100: it is yours
+  Lea takes P-100: too late
+
+== A CODE THAT EXPIRES ==
+  the code for the locker: 4711
+  when its time is up, codes found: 0
+
+== COUNTING SCANS ==
+  scans in the Paris hub: 25

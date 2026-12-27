@@ -1,0 +1,19 @@
+== ONE IN TEN ==
+  1000 travellers, between 50 and 150 of them see the new version: true
+
+== THE TESTERS ==
+  the team looks 20 times and sees the new version: 20 times
+
+== IT STUMBLES ==
+  the timetable computer fails twice, the traveller reads: next train 9:15
+  requests it really got: 3
+
+== IT FALLS ASLEEP ==
+  it would take 5 seconds, Envoy gives up after about one: 504, waited less than 2 seconds: true
+
+== IT IS REALLY ILL ==
+  one of two servers fails 3 times and is left out for a minute
+  the next 20 travellers get a good answer: 20
+
+== WHAT HAPPENED? ==
+  requests tried again: true, time limits reached: 1

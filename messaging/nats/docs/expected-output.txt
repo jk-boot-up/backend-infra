@@ -1,0 +1,26 @@
+== LISTENING TO THE FIELDS ==
+  every temperature: [21, 24]
+  everything in the north: [21, 3]
+
+== ASKING A PUMP ==
+  how full is the tank? 60 percent full
+
+== THREE HELPERS, ONE BELL ==
+  the bell rings 30 times, answers from the three helpers together: 30
+
+== NOBODY WAS LISTENING ==
+  "feed the chickens" is said into an empty barn
+  a helper walks in a moment later and hears: nothing
+
+== THE DIARY ==
+  three notes are written while the farmer is away
+  the farmer comes back and reads: [fox seen, fence broken, eggs collected]
+
+== HANDLING EACH JOB ONCE ==
+  a worker takes 3 jobs, and confirms the first and the third
+  what comes again: [fence broken]
+  jobs left after that: 0
+
+== THE GATE'S LAST STATE ==
+  the north gate is now: open
+  and before that: [open, closed, open]

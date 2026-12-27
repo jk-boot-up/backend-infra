@@ -1,0 +1,20 @@
+== ONE ADDRESS FOR EVERYTHING ==
+  /lessons/today: piano on Monday
+  /teachers/piano: Ms. Lind
+
+== OLD ADDRESSES STILL WORK ==
+  the app asks for /staff/violin, the program sees /teachers/violin
+
+== EVERYONE GETS A NUMBER ==
+  this was request number 3
+
+== A HICCUP ==
+  the lessons program fails twice, the app reads: piano on Monday
+  tries it took: 3
+
+== PAYMENTS ARE DOWN ==
+  20 times: "Payments take a short break. Your lesson is safe."
+
+== LEAVING IT ALONE ==
+  20 requests came in, the broken program was asked: 4 times
+  lessons still work: piano on Monday

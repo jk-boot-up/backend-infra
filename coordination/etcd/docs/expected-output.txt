@@ -1,0 +1,20 @@
+== WRITING A LINE ==
+  /robots/ada/task = box 12
+  /robots/bob/task = box 15
+
+== WHAT DID IT SAY BEFORE? ==
+  ada's task now: box 99
+  ada's task a moment ago: box 12
+
+== "ROBOTS, LISTEN!" ==
+  a new listener hears what it missed: /robots/ada/task = box 99
+  and what happens now: /robots/bob/task = come home
+
+== AN EMPTY BATTERY ==
+  robot cleo signs in for 2 seconds: 1
+  she has to keep renewing it. Then her battery is empty.
+  robots awake now: 0
+
+== TWO ROBOTS, ONE BOX ==
+  ada takes box 7: it is yours
+  bob takes box 7: too late, ada has it

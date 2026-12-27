@@ -1,0 +1,40 @@
+_format_version: "3.0"
+
+services:
+  - name: weather
+    url: http://host.testcontainers.internal:@PORT@
+    routes:
+      - name: today
+        paths: [ /today ]
+        strip_path: false
+        plugins:
+          # The same question within a minute gets the same answer.
+          - name: proxy-cache
+            config: { strategy: memory, content_type: [ "text/plain" ], response_code: [ 200 ], cache_ttl: 60, vary_headers: [ "X-Consumer-Username" ] }
+      - name: storms
+        paths: [ /storms ]
+        strip_path: false
+        plugins:
+          - name: acl
+            config: { allow: [ airports ] }
+      - name: forecast
+        paths: [ /forecast ]
+        strip_path: false
+    plugins:
+      - name: key-auth
+        config: { key_names: [ apikey ], hide_credentials: true }
+      - name: request-transformer
+        config: { add: { headers: [ "X-Units:celsius" ] } }
+
+consumers:
+  - username: hobby-sailor
+    keyauth_credentials: [ { key: story-sailor } ]
+    plugins:
+      - name: rate-limiting
+        config: { year: 5, policy: local }
+  - username: airport
+    keyauth_credentials: [ { key: story-airport } ]
+    acls: [ { group: airports } ]
+    plugins:
+      - name: rate-limiting
+        config: { year: 1000, policy: local }

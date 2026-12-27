@@ -1,0 +1,20 @@
+== THE FRONT PAGE ==
+  Nginx answers by itself: Welcome to the bakery
+  requests that reached the computers behind it: 0
+
+== TWO COMPUTERS, ONE ADDRESS ==
+  10 requests: {first computer=5, second computer=5}
+
+== ONE COMPUTER STOPS ==
+  the first computer is broken, 10 requests: {second computer=10}
+  visitors who saw an error: 0
+
+== THE SAME MENU, A THOUSAND TIMES ==
+  the first visitor: MISS, the next 999 got a copy: 999
+  requests that reached the computers: 1
+
+== THE ROBOT THAT VOTES ==
+  50 votes in one second, counted: 3, sent away (429): 47
+
+== WHO IS REALLY ASKING? ==
+  the program behind the door is told the visitor's address: true

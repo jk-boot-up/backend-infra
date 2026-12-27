@@ -1,0 +1,23 @@
+== A MONTH OF MEASUREMENTS ==
+  measurements: 172800
+  pieces inside the table, one for each day: 30
+
+== AN AVERAGE FOR EACH DAY ==
+  day, average, hottest:  2030-06-01  25.25  29.5
+  day, average, hottest:  2030-06-02  25.25  29.5
+  day, average, hottest:  2030-06-03  25.25  29.5
+
+== ONE DAY ONLY ==
+  looking at June 15, pieces opened: 1
+
+== AVERAGES THAT ARE ALWAYS READY ==
+  172800 measurements became 2880 hourly averages
+  a heater fails on June 10, only that day is worked out again, average at noon: 21.98
+
+== PACKING OLD DAYS AWAY ==
+  the packed days need less than a tenth of the space: false
+  and can still be asked, hottest on June 2: 29.5
+
+== FORGETTING ON PURPOSE ==
+  three weeks are dropped in one step, pieces left: 9
+  the hourly averages of the dropped weeks are still there: true

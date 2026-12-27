@@ -1,0 +1,20 @@
+== THE SEAT MAP ==
+  free: 1A, business, 400
+  free: 20D, economy, 90
+
+== ONE ROW, TWO DOORS ==
+  asked by its key, seat 20C belongs to: Raj
+  asked with SQL, seat 20C belongs to: Raj
+
+== A REPORT FOR THE OFFICE ==
+  business: sold 1, income 400
+  economy: sold 1, income 102
+
+== TWO PASSENGERS, ONE SEAT ==
+  Yuki asks for 20D: BOOKED
+  Ben asks for 20D: sorry, taken by Yuki
+
+== THE CARD IS DECLINED ==
+  Ben took seat 1A and ordered steak, then his card was declined
+  seat 1A belongs to: null (nobody)
+  meals ordered for 1A: 0

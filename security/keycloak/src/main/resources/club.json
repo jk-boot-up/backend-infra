@@ -1,0 +1,26 @@
+{
+  "realm": "club",
+  "enabled": true,
+  "sslRequired": "none",
+  "accessTokenLifespan": 300,
+  "bruteForceProtected": true,
+  "failureFactor": 3,
+  "roles": { "realm": [ { "name": "member" }, { "name": "trainer" }, { "name": "cleaner" } ] },
+  "users": [
+    { "username": "nora", "enabled": true, "email": "nora@club.example", "emailVerified": true, "firstName": "Nora", "lastName": "Berg",
+      "credentials": [ { "type": "password", "value": "story-only-nora" } ], "realmRoles": [ "member", "trainer" ] },
+    { "username": "otto", "enabled": true, "email": "otto@club.example", "emailVerified": true, "firstName": "Otto", "lastName": "Lund",
+      "credentials": [ { "type": "password", "value": "story-only-otto" } ], "realmRoles": [ "member" ] },
+    { "username": "service-account-robot", "enabled": true, "serviceAccountClientId": "robot", "realmRoles": [ "cleaner" ] }
+  ],
+  "clients": [
+    { "clientId": "booking-app", "enabled": true, "publicClient": true, "standardFlowEnabled": true, "directAccessGrantsEnabled": false,
+      "redirectUris": [ "http://127.0.0.1/booked" ], "attributes": { "pkce.code.challenge.method": "S256" },
+      "protocolMappers": [ { "name": "for the gym door", "protocol": "openid-connect", "protocolMapper": "oidc-audience-mapper",
+        "config": { "included.custom.audience": "gym-door", "access.token.claim": "true" } } ] },
+    { "clientId": "robot", "enabled": true, "publicClient": false, "secret": "story-only-robot", "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false, "directAccessGrantsEnabled": false,
+      "protocolMappers": [ { "name": "for the gym door", "protocol": "openid-connect", "protocolMapper": "oidc-audience-mapper",
+        "config": { "included.custom.audience": "gym-door", "access.token.claim": "true" } } ] }
+  ]
+}

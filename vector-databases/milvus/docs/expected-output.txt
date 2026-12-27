@@ -1,0 +1,19 @@
+== SHOES BECOME NUMBERS ==
+  colour, height, sportiness, shine: 5 shoes in 2 collections
+
+== "SOMETHING LIKE THIS" ==
+  a customer's photo of a red sports shoe: [red runner, red sandal]
+
+== IN MY SIZE, BELOW 100 ==
+  size 42, under 100: [red runner, white sneaker]
+
+== TWO PHOTOS AT ONCE ==
+  first photo: [red runner], second photo: [black boot]
+
+== ONLY THE SUMMER SHELF ==
+  a photo of a red boot, whole shop: [red boot]
+  the same photo, summer only: [red sandal]
+
+== SOLD OUT ==
+  the red runner is sold out, the first photo now finds: [red sandal]
+  shoes left: 4

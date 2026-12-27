@@ -1,0 +1,23 @@
+== THE METERS START SENDING ==
+  no table was made, 3 meters just sent their numbers
+  measurements stored: 540
+
+== WHAT A POINT LOOKS LIKE ==
+  sent: power,machine=oven,room=kitchen watts=2000.0 1894669200000000000
+
+== WHO USES THE MOST ==
+  machine, room, average watts:  heating  cellar  900.0
+  machine, room, average watts:  oven  kitchen  666.6666666666666
+  machine, room, average watts:  fridge  kitchen  100.0
+
+== HOUR BY HOUR ==
+  hour, watts for the whole house:  00:00  1000.0
+  hour, watts for the whole house:  01:00  3000.0
+  hour, watts for the whole house:  02:00  1000.0
+
+== A METER SENDS TWICE ==
+  the fridge repeats its first number two times, measurements stored: 540
+
+== A NEW KIND OF METER ==
+  solar panels on the roof also report sunshine: 0.8
+  older rows simply have none: 540

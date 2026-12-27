@@ -1,0 +1,22 @@
+== WHO IS HERE? ==
+  control rooms: [east, north, west]
+
+== THE STORM FLAG ==
+  every room sees the flag: [green, green, green]
+  the north room raises the storm flag, every room is told: [red, red, red]
+
+== WHO IS IN CHARGE? ==
+  the rooms sign up one after the other, in charge: east
+  rooms that believe they are in charge: 1
+
+== THE LEADER'S COMPUTER STOPS ==
+  the east room goes dark, in charge now: north
+  control rooms: [north, west]
+
+== ONE SHIP AT A TIME ==
+  six ships want the only dock, ships served: 6, most ships in it at once: 1
+
+== TWO HANDS ON ONE SHEET ==
+  both rooms read 9:00, north writes 9:30: DONE
+  west writes 10:00: REFUSED, the sheet has changed, read it again
+  the timetable says: 9:30

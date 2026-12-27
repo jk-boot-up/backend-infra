@@ -1,0 +1,27 @@
+== A PLAYER SIGNS UP ==
+  kai starts with 100 coins
+
+== ALL MATCHES OF ONE PLAYER ==
+  match#1: 120 points
+  match#2: 340 points
+  match#3: 510 points
+
+== SPENDING COINS ==
+  kai buys a shield for 70: BOUGHT
+  kai buys a helmet for 70: REFUSED, not enough coins
+  coins left: 30
+
+== THE BEST SCORES ==
+  510  kai
+  480  mina
+  340  kai
+
+== LOOKING EVERYWHERE ==
+  query: found 4, items read: 4
+  scan:  found 4, items read: 206
+
+== TRADING A SWORD ==
+  mina sells her sword to kai for 30: DONE
+  kai: 0 coins and 1 swords, mina: 50 coins and 0 swords
+  mina sells another one for 30: REFUSED, nothing changed for either of them
+  kai: 0 coins and 1 swords, mina: 50 coins and 0 swords

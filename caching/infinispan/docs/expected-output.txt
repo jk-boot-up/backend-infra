@@ -1,0 +1,22 @@
+== PRICES AT EVERY DESK ==
+  one desk writes the price of a double room: 90
+  desks that hold the price themselves: 3 of 3
+
+== GUEST CARDS SHARED OUT ==
+  100 guest cards, copies kept in the whole chain: 200
+  any desk can still read any card: card 57
+
+== THE LAST ROOM ==
+  north books room 12 for Ines: BOOKED
+  south books room 12 for Tom: SORRY, taken by Ines
+
+== ALL OR NOTHING ==
+  payment failed, so undo: room 14 = null, parking 3 = null
+  payment worked: room 14 = Vera, parking 3 = Vera
+
+== A DOOR KEY THAT STOPS WORKING ==
+  at once: opens
+  after its time is up: null
+
+== A DESK CLOSES ==
+  desks left: 2, guest cards still found: 100

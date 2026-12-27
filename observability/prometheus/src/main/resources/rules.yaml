@@ -1,0 +1,14 @@
+groups:
+  - name: laundry
+    rules:
+      # More than one wash in ten fails, and it stays that way for two seconds.
+      - alert: WashesFail
+        expr: sum(washes_total{result="failed"}) / sum(washes_total) > 0.1
+        for: 2s
+        labels: { wake: owner }
+        annotations: { summary: "Too many washes fail" }
+
+      - alert: ShopIsSilent
+        expr: up{job="laundry"} == 0
+        for: 2s
+        labels: { wake: owner }

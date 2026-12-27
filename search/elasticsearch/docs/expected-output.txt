@@ -1,0 +1,28 @@
+== PUTTING BOOKS ON THE SHELF ==
+  books on the shelf: 5
+
+== "COOKING" FINDS "COOK" ==
+  a customer types cooking: [Cook Something Easy, Bread at Home]
+
+== "GARDN" ==
+  exactly as typed: []
+  one mistake forgiven: 2 books, about gardens
+
+== THE BEST ANSWER FIRST ==
+  train detective: [The Night Train, Murder in the Garden]
+
+== UNDER 20, PLEASE ==
+  cook, in food, under 20: [Bread at Home]
+
+== HOW MANY OF EACH KIND? ==
+  crime: 2
+  food: 2
+  nature: 1
+
+== WHILE YOU TYPE ==
+  mur... : [Murder in the Garden]
+
+== WHERE IS MY NEW BOOK? ==
+  searched at once: []
+  asked for by its number: Whales
+  searched after a refresh: [Whales]

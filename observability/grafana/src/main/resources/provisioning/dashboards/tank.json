@@ -1,0 +1,17 @@
+{
+  "uid": "tank",
+  "title": "The tropical tank",
+  "time": { "from": "2030-06-01T08:00:00Z", "to": "2030-06-01T12:00:00Z" },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Water, degrees",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 0, "w": 24, "h": 9 },
+      "datasource": { "type": "grafana-testdata-datasource", "uid": "water" },
+      "targets": [
+        { "refId": "A", "scenarioId": "csv_content", "csvContent": "hour,degrees\n8,25\n9,25\n10,27\n11,31" }
+      ]
+    }
+  ]
+}

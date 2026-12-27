@@ -1,0 +1,25 @@
+== THE SAME QUESTION ALL MORNING ==
+  passenger 1: gate A4  (phoned the tower)
+  passenger 2: gate A4  (read from the card)
+  passenger 3: gate A4  (read from the card)
+  passenger 4: gate A4  (read from the card)
+
+== FIFTY PASSENGERS AT ONCE ==
+  answers given: 50, all the same: [B7]
+  phone calls to the tower: 1
+
+== THE GATE CHANGES ==
+  the tower moved the flight to C1, the card says: A4  <- WRONG GATE
+  cross out the old answer, ask again: C1
+
+== ANSWERS GROW OLD ==
+  4 minutes later the card says: C1
+  6 minutes later the desk asks again: C9
+
+== THE CARD IS FULL ==
+  31 flights asked about, answers on the card: 10
+  the flight everyone asks about is still there: true
+
+== HOW WELL DID IT GO ==
+  answered from the card: 49
+  phoned the tower: 31

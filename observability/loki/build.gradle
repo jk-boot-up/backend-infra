@@ -1,0 +1,60 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.jk.explore.infra'
+version = '1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.23.1'
+    implementation 'org.testcontainers:testcontainers:2.0.5'
+    runtimeOnly 'org.slf4j:slf4j-nop:2.0.20'
+
+    testImplementation platform('org.junit:junit-bom:6.1.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+application {
+    mainClass = 'com.jk.explore.infra.loki.NightTrain'
+    applicationDefaultJvmArgs = ['-Xmx128m', '-XX:+UseSerialGC']
+}
+
+test {
+    useJUnitPlatform {
+        excludeTags 'integration'
+    }
+}
+
+// Tests that need Docker (real servers, started and removed by the test): ./gradlew integrationTest
+tasks.register('integrationTest', Test) {
+    description = 'Runs the tests that start containers.'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform {
+        includeTags 'integration'
+    }
+    shouldRunAfter test
+}
+
+tasks.withType(Test).configureEach {
+    maxHeapSize = '128m'
+    jvmArgs '-XX:+UseSerialGC'
+}
+
+// No deprecated or to-be-removed API is allowed in any project: a warning fails the build.
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs.addAll(['-Xlint:deprecation', '-Xlint:removal', '-Werror'])
+}

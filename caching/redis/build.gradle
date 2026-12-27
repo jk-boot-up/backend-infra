@@ -27,6 +27,7 @@ dependencies {
 
 application {
     mainClass = 'com.jk.explore.infra.redis.ShopDay'
+    applicationDefaultJvmArgs = ['-Xmx128m', '-XX:+UseSerialGC']
 }
 
 test {
@@ -45,6 +46,11 @@ tasks.register('integrationTest', Test) {
         includeTags 'integration'
     }
     shouldRunAfter test
+}
+
+tasks.withType(Test).configureEach {
+    maxHeapSize = '128m'
+    jvmArgs '-XX:+UseSerialGC'
 }
 
 // No deprecated or to-be-removed API is allowed in any project: a warning fails the build.

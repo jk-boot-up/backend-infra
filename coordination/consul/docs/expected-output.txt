@@ -1,0 +1,23 @@
+== PUTTING A NAME ON THE BOARD ==
+  two kitchens register for: pizza
+
+== "WHO MAKES PIZZA?" ==
+  the board says: [Napoli, Roma]
+
+== THE OVEN BREAKS ==
+  Roma's oven breaks, a moment later the board says: [Napoli]
+
+== TELL ME WHEN IT CHANGES ==
+  a waiter asks and waits, answered already: false
+  Roma cooks again, the waiter is told: [Napoli, Roma]
+
+== THE DISH OF THE DAY ==
+  the board says: soup
+  the chef changes it to salad: DONE
+  the owner still saw soup and writes pasta: REFUSED, it has changed since
+  the board says: salad
+
+== ONE KEY FOR THE CELLAR ==
+  the cook takes the key: true
+  the cleaner takes the key: false
+  the cook brings it back, the cleaner tries again: true

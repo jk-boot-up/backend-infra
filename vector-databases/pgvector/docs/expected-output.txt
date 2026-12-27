@@ -1,0 +1,28 @@
+== A TASTE IN THREE NUMBERS ==
+  sweet, spicy, crunchy
+  apple pie      [8,1,5]
+  chili          [1,8,2]
+  fried chicken  [1,4,9]
+  ice cream      [9,0,0]
+  lentil dal     [2,7,1]
+  red curry      [2,9,1]
+
+== "I LIKED THE CURRY" ==
+  closest: [chili, lentil dal]
+
+== SIMILAR, BUT NO MEAT ==
+  closest without meat: [lentil dal]
+
+== FAR AWAY OR ANOTHER DIRECTION? ==
+  a mild curry is the same taste, only half as strong
+  distance to red curry: 4.64  (looks different)
+  angle to red curry:    0.00  (the same kind of taste)
+
+== FIFTY THOUSAND DISHES ==
+  without an index: measures every dish
+  with an index:    walks from neighbour to neighbour
+  at least 18 of the 20 true neighbours are found: true
+
+== A GUEST'S OWN TASTE ==
+  someone liked apple pie and ice cream, their taste: [8.5,0.5,2.5]
+  a new dish for them: honey cake

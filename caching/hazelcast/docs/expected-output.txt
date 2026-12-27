@@ -1,0 +1,22 @@
+== THREE OFFICES, ONE BOARD ==
+  offices connected: 3
+  north writes taxi 1, south reads: station
+
+== FINDING A FREE TAXI ==
+  free at the airport: [taxi 3]
+
+== TWO OFFICES, ONE TAXI ==
+  both offices look: free true, free true
+  both write a name, the board says: Paul  <- LENA IS FORGOTTEN
+  look and book in one step, Lena: true
+  look and book in one step, Paul: false
+  the board says: Lena
+
+== CALLING EVERY OFFICE ==
+  "The bridge is closed" was heard by 3 offices
+
+== AN OFFICE LOSES POWER ==
+  taxis on the board: 300
+  the west office was holding some of them: true
+  the west office goes dark, offices left: 2
+  taxis on the board: 300

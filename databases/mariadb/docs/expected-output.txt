@@ -1,0 +1,21 @@
+== THE RENT GOES UP ==
+  flat A1 was 700, now it is 750
+
+== "WHAT WAS IT BEFORE?" ==
+  the table as it was in spring: 700
+  the table as it was in summer: 750
+
+== A FLAT IS DELETED BY MISTAKE ==
+  flats in the list: [A1]
+  copied back from the past: [A1  750, B2  850]
+
+== THE HISTORY OF ONE FLAT ==
+  flat A1 over time: 700, 750, 780
+
+== NUMBERING THE CONTRACTS ==
+  a flat for Iris, contract 1001
+  a garage for Hugo, contract 1002
+  a flat for Pia, contract 1003
+
+== ASKING WHILE WRITING ==
+  Hugo leaves, and the same step says what was removed: [1002  Hugo]

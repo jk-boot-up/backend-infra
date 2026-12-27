@@ -1,0 +1,21 @@
+== DESCRIBING THE BOOKS ==
+  five fields described, books added: 4
+
+== SEARCHING BY ANY WORD ==
+  a reader types sailing: [Sailing Alone, The Island Doctor]
+
+== NARROW IT DOWN ==
+  hobby: 1
+  novel: 1
+  travel: 2
+  sailing, travel shelf, from the nineties: [Sailing Alone]
+
+== SHOW ME WHY ==
+  A [doctor] sails to work every day
+
+== ONE BOOK IS LENT ==
+  Knots for Sailors: lent = true, year still 2011
+
+== NOT YET PUBLISHED ==
+  a new book is added, readers find: []
+  after the commit, readers find: [Kites]
