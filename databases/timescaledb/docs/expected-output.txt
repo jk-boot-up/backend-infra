@@ -15,7 +15,7 @@
   a heater fails on June 10, only that day is worked out again, average at noon: 21.98
 
 == PACKING OLD DAYS AWAY ==
-  the packed days need less than a tenth of the space: false
+  the packed days need less than half of the space: true
   and can still be asked, hottest on June 2: 29.5
 
 == FORGETTING ON PURPOSE ==

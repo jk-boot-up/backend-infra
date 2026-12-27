@@ -12,10 +12,11 @@
   the airport asks 100 times: answered 100, over the limit (429) 0
 
 == ONLY FOR THE AIRPORT ==
+  the sailor asks for storm warnings: 403
   the airport asks for storm warnings: 200
 
 == THE SAME QUESTION AGAIN ==
-  the airport asks 50 times for today, questions that reached the program: 50
+  the airport asks 50 times for today, questions that reached the program: 1
 
 == A SMALL REPAIR ON THE WAY ==
   Kong adds the units the program expects: celsius

@@ -8,6 +8,7 @@ import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import org.testcontainers.containers.Container.ExecResult;
 import org.testcontainers.containers.GenericContainer;
@@ -39,7 +40,7 @@ public final class SeedVault {
 
     public static String run() throws Exception {
         String password = UUID.randomUUID().toString();
-        try (var cluster = Servers.local(IMAGE, 1300, 8000).withEnv("S3_NAME", "gardener").withEnv("S3_PASSWORD", password)
+        try (var cluster = Servers.local(IMAGE, 600, 8000).withTmpFs(Map.of("/ceph", "size=400m")).withEnv("S3_NAME", "gardener").withEnv("S3_PASSWORD", password)
                 .withCopyToContainer(Transferable.of(script(), 0755), "/start-ceph.sh")
                 .withCreateContainerCmdModifier(c -> c.withEntrypoint("/start-ceph.sh"))
                 .waitingFor(Wait.forLogMessage(".*THE SEED VAULT IS OPEN.*", 1).withStartupTimeout(Duration.ofMinutes(3)))) {

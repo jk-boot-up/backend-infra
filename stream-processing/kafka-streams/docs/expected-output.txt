@@ -1,0 +1,18 @@
+== THE SIGN ON THE ROAD ==
+  each car park has 10 spaces, 11 events arrive from the barriers
+
+== ASKING FOR ONE NUMBER ==
+  Old Town, free: 2
+  Station, free: 9
+
+== WHEN IS IT BUSY? ==
+  Old Town from 9:00, cars that came in: 8
+  Old Town from 9:20, cars that came in: 1
+
+== SEASON TICKETS ==
+  9 cars came in to Old Town, the loudspeaker greets: [Welcome back, Mrs. Diaz]
+
+== THE COMPUTER IS REPLACED ==
+  the first computer is switched off, its disk is thrown away
+  one more car leaves Old Town while nobody is counting
+  the new computer says, Old Town: 3, Station: 9

@@ -1,0 +1,30 @@
+== WRITING IT DOWN ==
+  6 orders with 4 events each: 24 events written, on 3 partitions
+
+== THE ORDER OF THINGS ==
+  order 4 reads: placed, cooked, picked up, delivered
+  partitions that hold order 4: 1
+
+== EVERYONE READS EVERYTHING ==
+  the kitchen screen reads 24 events
+  the accountant, later, reads 24 events
+
+== SHARING THE WORK ==
+  two programs in one group, partitions read together: 3, none of them twice: true
+
+== THE CRASH ==
+  the text message program handles 24 events, and stops before saving its place
+  it starts again and gets 24 events, the same ones
+  "your food is here" sent for order 1: 2 times  <- ANNOYING
+
+== DOING IT ONCE ANYWAY ==
+  the program remembers what it has handled, messages sent for 6 orders: 6
+  it saved its place this time, events waiting after the next start: 0
+
+== ALL OR NOTHING ==
+  order 7 fails half way and is taken back, order 8 works
+  a careless reader sees: [order 7, order 7, order 8, order 8]
+  a careful reader sees:  [order 8, order 8]
+
+== THE NEW TEAM ==
+  a team that did not exist this morning reads all 24 events, from the first one: placed

@@ -20,8 +20,8 @@ public final class NightTrain {
     private static final ObjectMapper JSON = new ObjectMapper();
 
     private final String loki;
-    /** The night began six hours ago. Loki does not accept lines that are much older or from the future. */
-    private final long night = Instant.now().getEpochSecond() - 6 * 3600;
+    /** The night began two hours ago. Loki does not look for fresh lines that are more than three hours old. */
+    private final long night = Instant.now().getEpochSecond() - 2 * 3600;
     private final Story story = new Story();
 
     private NightTrain(String loki) {
@@ -100,7 +100,7 @@ public final class NightTrain {
     /** The messages that match, in the order they were written. */
     private List<String> lines(String question) throws Exception {
         TreeMap<String, String> found = new TreeMap<>();
-        for (JsonNode stream : ask("/query_range?direction=forward&limit=500&start=" + (night - 60) + "&end=" + (night + 6 * 3600) + "&query=", question)) {
+        for (JsonNode stream : ask("/query_range?direction=forward&limit=500&start=" + (night - 60) + "&end=" + (night + 2 * 3600) + "&query=", question)) {
             for (JsonNode value : stream.get("values")) {
                 found.put(value.get(0).asText(), JSON.readTree(value.get(1).asText()).get("message").asText());
             }

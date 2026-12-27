@@ -47,7 +47,7 @@ public final class FlowerShop implements AutoCloseable {
     public static String run() throws Exception {
         try (var server = Servers.local(IMAGE, 96, 16686, 4318).waitingFor(Wait.forHttp("/").forPort(16686))) {
             server.start();
-            try (FlowerShop shop = new FlowerShop("http://127.0.0.1:" + server.getMappedPort(16686) + "/api",
+            try (FlowerShop shop = new FlowerShop("http://127.0.0.1:" + server.getMappedPort(16686) + "/api/v3",
                     "http://127.0.0.1:" + server.getMappedPort(4318))) {
                 shop.day();
                 return shop.story.text();
@@ -69,31 +69,19 @@ public final class FlowerShop implements AutoCloseable {
         draw(slow);
 
         story.moment("WHERE DID THE TIME GO?");
-        JsonNode longest = null;
-        for (JsonNode step : read("/traces/" + slow).get(0).get("spans")) {
-            if (!step.get("references").isEmpty() && (longest == null || step.get("duration").asLong() > longest.get("duration").asLong())) {
-                longest = step;
-            }
-        }
-        story.say("the longest step inside the order: " + longest.get("operationName").asText() + ", "
-                + longest.get("duration").asLong() / 1000 + " milliseconds");
+        Step longest = traces("").get(slow).stream().filter(step -> !step.first()).max(Comparator.comparingLong(Step::millis)).orElseThrow();
+        story.say("the longest step inside the order: " + longest.name() + ", " + longest.millis() + " milliseconds");
 
         story.moment("ONLY THE SLOW ONES");
-        story.say("orders that took more than a second: " + traces("&minDuration=1s").size());
+        story.say("orders that took more than a second: " + traces("&query.duration_min=1s").size());
 
         story.moment("SOMETHING WENT WRONG");
-        List<JsonNode> errors = traces("&tags=" + URLEncoder.encode("{\"error\":\"true\"}", StandardCharsets.UTF_8));
-        story.say("orders with an error: " + errors.size() + ", it is the lilies: " + errors.getFirst().get("traceID").asText().equals(broken));
-        for (JsonNode step : errors.getFirst().get("spans")) {
-            for (JsonNode tag : step.get("tags")) {
-                if (tag.get("key").asText().equals("otel.status_description")) {
-                    story.say(step.get("operationName").asText() + ": " + tag.get("value").asText());
-                }
-            }
-        }
+        Map<String, List<Step>> errors = traces("&query.attributes=" + URLEncoder.encode("{\"error\":\"true\"}", StandardCharsets.UTF_8));
+        story.say("orders with an error: " + errors.size() + ", it is the lilies: " + errors.containsKey(broken));
+        errors.get(broken).stream().filter(step -> !step.trouble().isEmpty()).forEach(step -> story.say(step.name() + ": " + step.trouble()));
 
         story.moment("WHO TALKS TO WHOM?");
-        story.say("programs seen: " + StreamSupport.stream(read("/services").spliterator(), false).map(JsonNode::asText)
+        story.say("programs seen: " + StreamSupport.stream(read("/services").get("services").spliterator(), false).map(JsonNode::asText)
                 .filter(programs::containsKey).sorted().toList());
     }
 
@@ -133,26 +121,43 @@ public final class FlowerShop implements AutoCloseable {
 
     /** Draws the steps of a trace below each other, the way Jaeger's web page does. */
     private void draw(String trace) throws Exception {
-        JsonNode found = read("/traces/" + trace).get(0);
-        List<JsonNode> steps = new ArrayList<>();
-        found.get("spans").forEach(steps::add);
-        steps.sort(Comparator.comparingLong(s -> s.get("startTime").asLong()));
-        long start = steps.getFirst().get("startTime").asLong();
-        for (JsonNode step : steps) {
-            String program = found.at("/processes/" + step.get("processID").asText() + "/serviceName").asText();
-            story.say(String.format("%-8s  %-18s  from %4d to %4d ms", program, step.get("operationName").asText(),
-                    (step.get("startTime").asLong() - start) / 1000, (step.get("startTime").asLong() - start + step.get("duration").asLong()) / 1000));
+        List<Step> steps = traces("").get(trace).stream().sorted(Comparator.comparingLong(Step::from)).toList();
+        long start = steps.getFirst().from();
+        for (Step step : steps) {
+            story.say(String.format("%-8s  %-18s  from %4d to %4d ms", step.program(), step.name(), step.from() - start, step.to() - start));
         }
     }
 
-    private List<JsonNode> traces(String filter) throws Exception {
-        List<JsonNode> traces = new ArrayList<>();
-        read("/traces?service=shop&limit=100&start=" + (MORNING - 60_000) * 1000 + "&end=" + (MORNING + 3_600_000) * 1000 + filter).forEach(traces::add);
+    /** One step as Jaeger remembers it. Times are in milliseconds; "trouble" is empty when all went well. */
+    private record Step(String program, String name, boolean first, long from, long to, String trouble) {
+        long millis() {
+            return to - from;
+        }
+    }
+
+    /** All orders that match, as lists of steps, found by their trace number. */
+    private Map<String, List<Step>> traces(String filter) throws Exception {
+        Map<String, List<Step>> traces = new HashMap<>();
+        JsonNode found = read("/traces?query.service_name=shop&query.search_depth=100&query.start_time_min=" + Instant.ofEpochMilli(MORNING - 60_000)
+                + "&query.start_time_max=" + Instant.ofEpochMilli(MORNING + 3_600_000) + filter);
+        for (JsonNode part : found.at("/result/resourceSpans")) {
+            String program = "";
+            for (JsonNode attribute : part.at("/resource/attributes")) {
+                program = attribute.get("key").asText().equals("service.name") ? attribute.at("/value/stringValue").asText() : program;
+            }
+            for (JsonNode scope : part.get("scopeSpans")) {
+                for (JsonNode span : scope.get("spans")) {
+                    traces.computeIfAbsent(span.get("traceId").asText(), t -> new ArrayList<>()).add(new Step(program, span.get("name").asText(),
+                            span.path("parentSpanId").asText().isEmpty(), span.get("startTimeUnixNano").asLong() / 1_000_000,
+                            span.get("endTimeUnixNano").asLong() / 1_000_000, span.at("/status/message").asText()));
+                }
+            }
+        }
         return traces;
     }
 
     private JsonNode read(String path) throws Exception {
-        return JSON.readTree(Http.get(jaeger + path).body()).path("data");
+        return JSON.readTree(Http.get(jaeger + path).body());
     }
 
     @Override

@@ -1,0 +1,21 @@
+== THE FIRST MAP ==
+  in the archive: [1720/harbour.txt, 1850/railway.txt]
+  1720/harbour.txt: the harbour in 1720
+
+== MAPS FOR EVERYBODY ==
+  a citizen opens a map: 403
+  the town makes the maps public, the citizen reads: the harbour in 1720
+  the council's papers stay closed: 403
+
+== PAPERS NOBODY CAN CHANGE ==
+  the mayor, with all rights, removes the contract: REFUSED, it is locked for ten years
+  somebody writes a new contract over it, the first one is still there: the bridge belongs to the town
+
+== THE SCHOOL BRINGS ITS DRAWINGS ==
+  the school uses its link: 200
+  it uses the same link for another name: 403
+  in the archive: our town, drawn by class 3
+
+== MOVING HOUSE ==
+  this program knows only an address, a name and a password, and the language of S3
+  the archive is where we left it: true

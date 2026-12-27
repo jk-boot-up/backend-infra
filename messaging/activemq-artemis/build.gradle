@@ -28,7 +28,7 @@ dependencies {
 
 application {
     mainClass = 'com.jk.explore.infra.activemqartemis.Cinema'
-    applicationDefaultJvmArgs = ['-Xmx128m', '-XX:+UseSerialGC']
+    applicationDefaultJvmArgs = ['-Xmx128m', '-XX:+UseSerialGC', '--sun-misc-unsafe-memory-access=allow', '--enable-native-access=ALL-UNNAMED']
 }
 
 test {
@@ -51,7 +51,7 @@ tasks.register('integrationTest', Test) {
 
 tasks.withType(Test).configureEach {
     maxHeapSize = '128m'
-    jvmArgs '-XX:+UseSerialGC'
+    jvmArgs '-XX:+UseSerialGC', '--sun-misc-unsafe-memory-access=allow', '--enable-native-access=ALL-UNNAMED'
 }
 
 // No deprecated or to-be-removed API is allowed in any project: a warning fails the build.

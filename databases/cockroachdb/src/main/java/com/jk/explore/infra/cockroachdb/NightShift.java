@@ -26,9 +26,9 @@ public final class NightShift {
         try (Network network = Network.newNetwork()) {
             try {
                 for (int i = 1; i <= 3; i++) {
-                    GenericContainer<?> server = Servers.local(IMAGE, 384, 26257).withNetwork(network).withNetworkAliases("db" + i)
+                    GenericContainer<?> server = Servers.local(IMAGE, 560, 26257).withNetwork(network).withNetworkAliases("db" + i)
                             .withCommand("start", "--insecure", "--join=db1,db2,db3", "--advertise-addr=db" + i,
-                                    "--listen-addr=0.0.0.0:26257", "--cache=32MiB", "--max-sql-memory=48MiB")
+                                    "--listen-addr=0.0.0.0:26257", "--store=path=cockroach-data,ballast-size=0", "--cache=32MiB", "--max-sql-memory=48MiB", "--max-go-memory=200MiB")
                             .waitingFor(new org.testcontainers.containers.wait.strategy.LogMessageWaitStrategy()
                                     .withRegEx("(?s).*(initialize the cluster|cockroach init|node starting).*"));
                     servers.add(server);

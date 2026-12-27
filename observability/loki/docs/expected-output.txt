@@ -1,0 +1,22 @@
+== ALL DIARIES IN ONE PLACE ==
+  lines written by 5 computers: 56
+
+== ONE COMPUTER'S DIARY ==
+  doors: doors closed
+  doors: window does not close
+
+== LOOKING FOR A WORD ==
+  lines with "window" in all diaries: 1
+
+== THE COLD COACH ==
+  warnings from the heating: 3
+  coaches colder than 15 degrees: {7=3}
+
+== COUNTING INSTEAD OF READING ==
+  lines for each program: {bell=1, doors=2, heating=50, kitchen=2, staff=1}
+
+== FOLLOWING ONE PASSENGER'S CALL ==
+  call c-81: passenger rings, coach 7
+  call c-81: hot tea for coach 7
+  call c-81: tea and a blanket delivered
+  the window was open, the coach got cold, and the staff was kind

@@ -1,0 +1,21 @@
+== ARTICLES WITH A MEANING ==
+  4 articles, each with a meaning: power, network, billing
+
+== "MY SCREEN IS BLACK" ==
+  by exact words: []
+  by meaning: [Phone does not start]
+
+== "E42" ==
+  by exact words: [No signal]
+
+== BOTH TOGETHER ==
+  a customer writes: my phone is dead, it says E42
+  the dial on words:   [No signal]
+  the dial on meaning: [Phone does not start]
+
+== ONLY FOR NEW PHONES ==
+  about power, for phones since 2024: [Battery empties fast]
+
+== TWO COMPANIES, ONE SERVER ==
+  red asks for everything:  [Red company's secret plan]
+  blue asks for everything: [Blue company's price list]

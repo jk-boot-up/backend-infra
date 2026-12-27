@@ -1,0 +1,16 @@
+== THREE SERVERS, ONE LIST ==
+  written through server 1, read through server 2: [Dr. Amin, Dr. Berg]
+
+== TWO DOCTORS GO HOME ==
+  Dr. Amin looks: 2 on duty, so I can go
+  Dr. Berg looks: 2 on duty, so I can go
+  changes refused by the database: 1
+
+== TRYING AGAIN ==
+  the refused doctor looks again: 1 on duty, so I must stay
+  still on duty tonight: true
+
+== A SERVER BREAKS ==
+  server 3 is switched off without warning
+  Dr. Cruz signs in through server 1
+  doctors on the list, read through server 2: 3

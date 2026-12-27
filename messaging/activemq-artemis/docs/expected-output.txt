@@ -1,0 +1,23 @@
+== A TICKET FOR THE PRINTER ==
+  the shop sends a ticket while the printer is still off
+  the printer is switched on and prints: ticket for seat F7
+
+== THE PRINTER JAMS ==
+  first try: ticket for seat F8, the paper jams, hand it back
+  second try: ticket for seat F8, marked as sent before: true
+  tickets waiting: 0
+
+== ONLY WHAT MATTERS TO ME ==
+  three seats are sold, the snack bar hears about: seat A2
+  anything else for the snack bar: no
+
+== THE NEWSLETTER WAS ASLEEP ==
+  two seats are sold while the newsletter is switched off
+  it wakes up and still hears: [seat B1, seat B2]
+
+== NOT NOW, LATER ==
+  the loudspeaker right now: silent
+  a little later: the film starts in ten minutes
+
+== VIPS FIRST ==
+  they go in as: guest, another guest, the film's star

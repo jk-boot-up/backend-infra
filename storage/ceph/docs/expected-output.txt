@@ -1,0 +1,23 @@
+== THREE STOREROOMS ==
+  storerooms open: 3
+  copies of every record: 3
+
+== WHERE IS THE WHEAT? ==
+  the name "wheat" always leads to the same rooms: true
+  rooms that hold the wheat: 3
+
+== ONE ROOM IS LOCKED ==
+  one of three rooms is locked, copies left: 2
+  the wheat can still be read: wheat, 8000 seeds
+  and new seeds still come in: maize, 3000 seeds
+
+== THE ROOM IS OPEN AGAIN ==
+  the maize came while it was closed, copies now: 3
+
+== TWO ROOMS ARE LOCKED ==
+  only one copy could be written, so Ceph waits: true
+  the rooms are open again, the wheat is there: wheat, 8000 seeds
+
+== THE FRONT COUNTER ==
+  a visitor uses the language of S3: [sunflower.txt]
+  sunflower.txt: a photo of a sunflower

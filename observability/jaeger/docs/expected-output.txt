@@ -1,0 +1,20 @@
+== ONE ORDER, ONE PICTURE ==
+  orders recorded: 22
+  shop      order flowers       from    0 to 1970 ms
+  stock     find the flowers    from    5 to   25 ms
+  payment   charge the card     from   25 to   65 ms
+  delivery  plan the delivery   from   65 to 1965 ms
+  delivery  look at the map     from   70 to 1960 ms
+
+== WHERE DID THE TIME GO? ==
+  the longest step inside the order: plan the delivery, 1900 milliseconds
+
+== ONLY THE SLOW ONES ==
+  orders that took more than a second: 1
+
+== SOMETHING WENT WRONG ==
+  orders with an error: 1, it is the lilies: true
+  charge the card: the card has expired
+
+== WHO TALKS TO WHOM? ==
+  programs seen: [delivery, payment, shop, stock]

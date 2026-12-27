@@ -1,0 +1,32 @@
+== LOGGING IN AT THE DESK ==
+  the app sends Nora to the reception desk, Nora types the password there
+  the app gets a code, and no password: true
+  the app trades the code for a pass: true
+
+== THE PASS ==
+  name: nora, roles: [member, trainer]
+  valid for minutes: 5
+
+== THE GYM DOOR ==
+  Nora at the gym: OPEN
+  Nora at the trainers' room: OPEN
+  Otto at the trainers' room: CLOSED, no trainer
+
+== A FORGED PASS ==
+  Otto writes "trainer" into the pass: CLOSED, this pass is not real
+
+== A STOLEN CODE ==
+  a thief copies a code but does not know the app's secret: invalid_grant
+
+== THE ROBOT ==
+  the cleaning robot at the cleaners' cupboard: OPEN
+  the cleaning robot at the gym: CLOSED, no member
+
+== GUESSING PASSWORDS ==
+  somebody guesses Otto's password three times
+  then even the right password is refused for a while: true
+
+== GOOD NIGHT ==
+  Nora logs out: 204
+  the app asks for a new pass with the old session: invalid_grant
+  the old pass still opens the door until it runs out: OPEN

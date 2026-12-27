@@ -1,0 +1,22 @@
+== THE SCREEN IS ALREADY THERE ==
+  nobody clicked anything, on the wall: The tropical tank
+  it came from the file: tank.json
+
+== WHAT THE SCREEN SHOWS ==
+  panel "Water, degrees"
+  8 o'clock: 25
+  9 o'clock: 25
+  10 o'clock: 27
+  11 o'clock: 31
+
+== LOOK, BUT DO NOT TOUCH ==
+  a visitor looks at the screen: 200
+  a visitor hangs up a new one: 403
+  a keeper hangs up a new one: 200
+
+== WHO MOVED THE PICTURE? ==
+  a keeper is in a hurry and saves: Feeding tmies
+  version 1 is brought back: Feeding times
+
+== NOBODY HAS TO STARE ==
+  the rule: more than 29 degrees, the water: 31, the alarm: firing

@@ -8,8 +8,8 @@
   museum    200000  average 29 minutes
 
 == READING ONLY WHAT IS NEEDED ==
-  the comments fill most of the disk: true
-  the question about stations reads one column, less than 5 percent of it: false
+  the comments fill 99 percent of the disk space
+  the question about stations and minutes never opens them, it reads 1 percent
 
 == ONE MONTH ONLY ==
   months on disk: 6

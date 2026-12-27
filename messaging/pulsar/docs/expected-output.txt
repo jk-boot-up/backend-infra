@@ -1,0 +1,24 @@
+== THE WAITING ROOM SCREEN ==
+  shown in order: dog Rufus, cat Minka, parrot Coco
+  a second screen wants the same place: REFUSED
+
+== WHAT HAPPENED THIS MORNING? ==
+  the screen goes back to the start: dog Rufus, cat Minka, parrot Coco
+
+== THREE VETS SHARE THE WORK ==
+  30 treatments, done by three vets together: 30
+  every vet had some: true
+
+== THE SAME NURSE FOR EACH ANIMAL ==
+  30 visits to 6 animals, animals that met more than one nurse: 0
+
+== "I CANNOT DO THIS ONE" ==
+  treated once and done: 2
+  times the dragon was handed back: 3
+
+== A CASE NOBODY CAN SOLVE ==
+  on the chief's desk: dragon with a cough
+
+== A REMINDER FOR LATER ==
+  the phone right now: silent
+  a little later: Minka needs her second pill

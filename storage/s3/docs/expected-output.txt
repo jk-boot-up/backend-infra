@@ -1,0 +1,25 @@
+== HANDING IN THE PHOTOS ==
+  weddings: [eva-and-lars/, mia-and-tom/]
+  Mia and Tom: [mia-and-tom/dance.jpg, mia-and-tom/rings.jpg]
+
+== THE BIG FILM ==
+  sent in 3 pieces, if one fails only that one is sent again
+  size of the film in bytes: 10486784
+  only six bytes from the middle are read: 111222
+
+== DELETED BY MISTAKE ==
+  the dance is deleted, still there: false
+  the old version is brought back: photo of mia-and-tom/dance.jpg
+
+== TWO ASSISTANTS, ONE NAME ==
+  the first saves group.jpg: SAVED
+  the second saves group.jpg: REFUSED, there is one already
+  group.jpg is by the first
+
+== A LINK FOR THE COUPLE ==
+  the couple opens the link without an account: photo of mia-and-tom/rings.jpg
+  the link says how long it works, in seconds: 3600
+
+== OLD PHOTOS COST LESS ==
+  after 90 days a photo moves to the cheap archive: GLACIER
+  deleted and replaced photos are kept for 30 days

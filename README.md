@@ -4,6 +4,10 @@ Hands-on projects with databases, caches, message brokers and other backend infr
 
 Linked technologies have a folder in this repository. The ones marked "Planned" get a folder when work on them starts. Some tools fit more than one type; each is listed under its most common use.
 
+## Memory
+
+Everything here is made for a computer with 8 GB of memory. Gradle, the programs and the tests have small heaps, and every server in Docker has a firm limit. Run one project at a time.
+
 ## Caching
 
 Folder: [`caching/`](caching/)

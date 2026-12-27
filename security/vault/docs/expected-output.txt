@@ -1,0 +1,29 @@
+== THE KEY CUPBOARD ==
+  the code for the lights: second-code
+  the one before it: first-code
+
+== ONLY YOUR OWN DOOR ==
+  a helper opens stage/lights: 200
+  a helper opens office/safe: 403
+
+== A KEY THAT MELTS ==
+  two helpers ask for the ticket database and get different names: true
+  each key melts after minutes: 10
+  the first helper gets in: true
+
+== TAKE IT BACK ==
+  the first key is lost and ended at once, it still opens: false
+  the second helper does not notice, that key opens: true
+
+== THE SEALED ENVELOPE ==
+  the envelope is opened, inside: second-code
+  somebody opens it a second time: 400
+
+== THE SECRET WRITING ==
+  the end of the play, encrypted: vault:v1:...
+  the key is changed, the text is renewed without showing it: vault:v2:...
+  and can still be read: the villain is the butler
+
+== THE KEEPER'S NOTEBOOK ==
+  the helper at the office safe was written down: true
+  the codes themselves are in the notebook: false

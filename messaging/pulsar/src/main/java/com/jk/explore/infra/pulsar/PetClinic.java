@@ -37,7 +37,7 @@ public final class PetClinic {
     public static String run() throws Exception {
         Story story = new Story();
         int port = Servers.freePort();
-        try (var server = Servers.localOn(port, IMAGE, 900, port)
+        try (var server = Servers.localOn(port, IMAGE, 1000, port)
                 // The server tells its clients its own port, so it must be the same inside and outside the container.
                 .withEnv("brokerServicePort", String.valueOf(port))
                 .withEnv("PULSAR_MEM", "-Xms128m -Xmx384m -XX:MaxDirectMemorySize=256m")
