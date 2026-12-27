@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redis</title><style>
+:root{--bg:#ffffff;--fg:#1f2430;--muted:#5b6475;--line:#d9dde6;--code:#f3f5f9;--accent:#5b3fd1;--link:#1d5fd1}
+:root[data-theme=dim]{--bg:#1e2433;--fg:#e3e8f2;--muted:#a3adc2;--line:#374057;--code:#161b27;--accent:#b8a4ff;--link:#8ec2ff}
+:root[data-theme=dark]{--bg:#0b0f19;--fg:#e2e8f0;--muted:#94a3b8;--line:#263044;--code:#05070d;--accent:#a78bfa;--link:#7cc4ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0b0f19;--fg:#e2e8f0;--muted:#94a3b8;--line:#263044;--code:#05070d;--accent:#a78bfa;--link:#7cc4ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 80px}
+h1,h2,h3{line-height:1.25}h1{font-size:1.9rem}h2{margin-top:2.2rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+a{color:var(--link)}img{max-width:100%;height:auto}
+code{background:var(--code);padding:.1em .35em;border-radius:5px;font-size:.92em}
+pre{background:var(--code);padding:14px 16px;border-radius:10px;overflow-x:auto}pre code{background:none;padding:0}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+blockquote{margin:1rem 0;padding:.1rem 1rem;border-left:4px solid var(--accent);color:var(--muted)}
+.themes{position:fixed;top:10px;right:10px;display:flex;gap:4px;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:3px}
+.themes button{background:none;border:0;color:var(--fg);padding:5px 9px;border-radius:6px;cursor:pointer;font:inherit;font-size:.85rem}
+.themes button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+</style></head>
+<body><div class="themes" role="group" aria-label="Theme">
+<button data-t="" aria-pressed="true">Auto</button><button data-t="light" aria-pressed="false">Light</button>
+<button data-t="dim" aria-pressed="false">Dim</button><button data-t="dark" aria-pressed="false">Dark</button></div>
+<main><h1>Redis</h1>
+<pre><code>src/main/java/com/jk/explore/infra/redis/
+├── Basket.java       One shopper's basket (a hash) and recently viewed products (a list)
+├── FlashSale.java    Takes items out of stock, without ever selling more than there are
+├── GuardedPage.java  A product page where only one shopper's request may refill a missing price
+├── OrderLine.java    A line of orders waiting to be packed (a stream), shared by a team of packers
+├── Popularity.java   Counts different visitors (a set) and ranks best sellers (a sorted set)
+├── ProductPage.java  Shows a price: looks in Redis first, and goes to the database only when it must
+├── RedisServer.java  A real Redis in a throwaway Docker container, on a free local port, removed on close
+├── ShopCluster.java  Three Redis servers sharing one shop's data, in one container, joined as a cluster
+├── ShopDay.java      One day at a small online shop, played against real Redis servers: every moment prints what happened
+├── Slots.java        Works out, by hand, which of a cluster's 16384 slots a key belongs to
+└── Warehouse.java    Stands in for the shop's slow database, and counts every trip made to it
+</code></pre>
+<p><strong>Redis keeps small, named pieces of data in fast memory and changes them one step at a time, so a busy shop can answer quickly, never sell the last item twice, survive a power cut, and grow over many servers.</strong></p>
+<p><strong>Redis</strong> is a program that keeps small pieces of data in a computer's fast memory, each under a name, and shares them with every part of an application.
+Asking it for a value by name usually takes well under a millisecond.</p>
+<p>This project follows one busy sale day at a small online shop, from the first slow page to a shop that needs several servers. Each solution leads to the next
+problem, so the ideas arrive in the order a real shop would need them. The program plays the whole day against real Redis servers in Docker.</p>
+<h2>The idea in everyday terms</h2>
+<p>Think of a shop with a stock book in the back room and a notepad by the till. The stock book is the database: complete and safe, but a walk away. The notepad is Redis:
+small, close and very fast. Prices people ask about all day are copied onto the notepad. The rest of the story is about using that notepad well: keeping it correct, sharing it between
+many hands, not losing it, and having more than one.</p>
+<h2>The scenario</h2>
+<p>Maya runs a small online shop that sells kettles, mugs and lamps. Today is the big sale. Ana and Ben are shopping, and in the back room Sam and Rita pack the orders.
+By the evening the shop has met almost every problem that Redis is used to solve.</p>
+<h2>Run</h2>
+<p>Docker must be running. The program starts its own Redis containers on free local ports and removes them when it ends. It never touches other Redis servers.</p>
+<pre><code class="language-bash">./gradlew run
+</code></pre>
+<p>The program plays the shop's whole day against real Redis servers. Every line it prints is checked by the tests:</p>
+<table>
+<thead>
+<tr>
+<th>In the story</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A Note by the Till</td>
+<td>Redis stores a value under a name: SET writes it, GET reads it, DEL removes it, and a missing name gives nil.</td>
+</tr>
+<tr>
+<td>Look at the Notes First</td>
+<td>Five visits cost five database trips without Redis, and one with it: the first visit misses, the other four hit.</td>
+</tr>
+<tr>
+<td>The Price Changes</td>
+<td>A changed price leaves an old copy behind; deleting the copy fixes it, and a time limit removes any copy that is forgotten.</td>
+</tr>
+<tr>
+<td>Ana Goes Shopping</td>
+<td>A hash holds Ana's basket so one quantity can change alone; a list keeps her three most recently viewed products.</td>
+</tr>
+<tr>
+<td>The Front Page</td>
+<td>A set counts 3 different visitors out of 5 visits; a sorted set keeps the best sellers in order as sales arrive.</td>
+</tr>
+<tr>
+<td>The Last Lamp</td>
+<td>Look-then-write sells one lamp to two people; DECR looks and takes in one step, so the second shopper is told it is sold out.</td>
+</tr>
+<tr>
+<td>The Sale Opens</td>
+<td>With check-then-take, 100 shoppers buy 100 of 10 kettles; with one script, exactly 10 are sold and 90 refused.</td>
+</tr>
+<tr>
+<td>Fewer Trips</td>
+<td>Asking for 100 prices one by one sends 100 messages; a pipeline sends 1.</td>
+</tr>
+<tr>
+<td>Telling the Packers</td>
+<td>Publish and subscribe loses a message when nobody listens; a stream keeps orders until a packer says they are finished.</td>
+</tr>
+<tr>
+<td>Everyone Asks at Once</td>
+<td>When a popular copy expires, 50 shoppers cause 50 database trips; with a lock, one shopper fetches it and the trip count is 1.</td>
+</tr>
+<tr>
+<td>The Notepad Is Full</td>
+<td>With noeviction a full Redis refuses new data; with allkeys-lru it drops what has not been used for longest and keeps the popular photo.</td>
+</tr>
+<tr>
+<td>The Power Goes Out</td>
+<td>Kept in memory only, Ana's basket is gone after a crash; with the append-only file it comes back.</td>
+</tr>
+<tr>
+<td>A Second Server</td>
+<td>A replica follows the main server and answers reads; when the main server dies, the replica is promoted and the shop stays open.</td>
+</tr>
+<tr>
+<td>The Shop Outgrows One Server</td>
+<td>A cluster shares 16384 slots between three servers; a key's checksum decides its slot, and a wrong server answers MOVED.</td>
+</tr>
+</tbody>
+</table>
+<h2>Test</h2>
+<pre><code class="language-bash">./gradlew test              # quick, no Docker
+./gradlew integrationTest   # against real Redis servers, needs Docker
+</code></pre>
+<p>13 test methods in <code>ShopDayRunsTest</code>, <code>ShopOnRedisTest</code>, <code>SlotsTest</code>, <code>WarehouseTest</code>. The quick tests check the cluster's slot sum against the published check value and the client library. The integration tests run every piece of the shop against real Redis servers, and compare the whole day with <code>docs/expected-output.txt</code>. Ports, ids and times are never printed, so every run gives the same text.</p>
+<h2>What the simulation got right, and what it left out</h2>
+<p>The database is a small Java class that counts how often it is asked, because the number of trips is the point. Everything else is real: the servers, the crash (the process is killed), the replica and the cluster.
+The three cluster servers share one container and listen only inside it. The port they use to talk to each other has no password there, which is acceptable only because nothing outside the container can reach it.
+A real cluster should use <code>tls-cluster yes</code>, or a firewall that lets only its own servers in.</p>
+<h2>Technologies and versions</h2>
+<p>Every version below is pinned in the project and was the latest stable release when the project was built.</p>
+<table>
+<thead>
+<tr>
+<th>Technology</th>
+<th>Version</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Java</td>
+<td>25</td>
+<td>the language and runtime; a Gradle toolchain finds or downloads the JDK</td>
+</tr>
+<tr>
+<td>Gradle</td>
+<td>9.9.4 (wrapper)</td>
+<td>build and run; nothing to install, the wrapper downloads it</td>
+</tr>
+<tr>
+<td>redis.clients:jedis</td>
+<td>8.1.0</td>
+<td>Jedis: the Java client that talks to Redis</td>
+</tr>
+<tr>
+<td>org.slf4j:slf4j-nop</td>
+<td>2.0.20</td>
+<td>silences the client's log messages</td>
+</tr>
+<tr>
+<td>org.junit.jupiter:junit-jupiter</td>
+<td>6.1.3, set by junit-bom</td>
+<td>JUnit: the tests (tests only)</td>
+</tr>
+<tr>
+<td>org.junit.platform:junit-platform-launcher</td>
+<td>6.1.3, set by junit-bom</td>
+<td>JUnit platform launcher, which Gradle needs to run the tests (tests only)</td>
+</tr>
+<tr>
+<td>Redis (<code>redis:8.12.2-alpine</code>)</td>
+<td>8.12.2</td>
+<td>the server, in Docker</td>
+</tr>
+<tr>
+<td>Docker</td>
+<td>any recent version</td>
+<td>starts and removes the Redis servers</td>
+</tr>
+<tr>
+<td>videokit</td>
+<td>repository tool (<code>tools/videokit</code>)</td>
+<td>the narrated video and animation: Piper <code>en_US-amy-medium</code>, speed 0.8, longer pauses (the amy-slow voice)</td>
+</tr>
+</tbody>
+</table>
+<h2>Learning Material</h2>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="docs/problem-statement.html">Problem statement</a></td>
+<td>the situation and what the project must show</td>
+</tr>
+<tr>
+<td><a href="docs/prerequisites.html">Prerequisites</a></td>
+<td>what you need to know first</td>
+</tr>
+<tr>
+<td><a href="docs/redis-explained.html">Redis, explained</a></td>
+<td>the whole story in prose</td>
+</tr>
+<tr>
+<td><a href="docs/session.html">Session guide</a></td>
+<td>a one-hour lesson with exercises</td>
+</tr>
+<tr>
+<td><a href="docs/animation.html">Animated walkthrough</a></td>
+<td>the story step by step, narrated</td>
+</tr>
+<tr>
+<td><a href="docs/spec.html">Spec</a></td>
+<td>what this project must be true of</td>
+</tr>
+<tr>
+<td><a href="docs/expected-output.txt">Expected output</a></td>
+<td>the golden demo output every test and every port checks against</td>
+</tr>
+</tbody>
+</table>
+<h3>The idea in one picture</h3>
+<p>The page looks in Redis first and goes to the database only when it must. Packers take orders from a stream.</p>
+<p><img alt="The shop with Redis" src="docs/images/architecture-diagram.png" /></p>
+<h3>Where each piece sits</h3>
+<p>Each class covers one part of the shop. RedisServer starts the real servers they talk to.</p>
+<p><img alt="The classes and what they do" src="docs/images/class-diagram.png" /></p>
+<h3>How the data moves</h3>
+<p>A hit ends at Redis. A miss goes on to the database and leaves a copy behind.</p>
+<p><img alt="How a price reaches the page" src="docs/images/data-flow-diagram.png" /></p>
+<h3>Who calls whom, in order</h3>
+<p><img alt="An order that a packer never finished" src="docs/images/sequence-diagram.png" /></p>
+<h3>Video</h3>
+<p><code>video/redis-explained.mp4</code> (with <code>.m4a</code> audio and <code>.srt</code> subtitles) is built by <code>video/build_video.sh</code>. Rendered media is not committed.</p>
+<h2>What it costs</h2>
+<ul>
+<li><strong>A copy can be wrong.</strong> Delete it when the original changes, and give it a time limit in case that fails.</li>
+<li><strong>Memory is limited and costs more than disk.</strong> Decide what is thrown out when it is full, before it is full.</li>
+<li><strong>Fast is not the same as safe.</strong> With the usual once-a-second diary, a crash can lose about the last second of changes.</li>
+<li><strong>A copy on a second server is slightly behind.</strong> If the main server dies, the last few changes may never have reached it.</li>
+<li><strong>A pipeline is not all-or-nothing.</strong> It only saves travelling. Use a script or a transaction when steps belong together.</li>
+<li><strong>A lock with a time limit can run out while its owner is still working.</strong> It is good for saving work. For money, let the database have the last word.</li>
+</ul>
+<h2>When this is too much</h2>
+<p>A small site whose database answers quickly does not need Redis: it is one more thing to run, watch and secure. If only one server needs the copy, a cache inside the application, such as Caffeine or
+Ehcache, is simpler and faster still. Do not make Redis the only home of data you cannot afford to lose unless persistence, copies and backups have been planned and tested.</p>
+<h2>Where you have already met this</h2>
+<ul>
+<li>Shopping sites that remember a basket between visits.</li>
+<li>Game leaderboards and "most popular" lists.</li>
+<li>Websites that say "too many attempts, try again in a minute".</li>
+<li>Staying signed in while moving between a site's many servers.</li>
+</ul>
+<h2>Where this sits</h2>
+<p>This is the first project in <a href="..">caching</a>, inside <a href="../..">backend-infra</a>.</p></main><script>
+(function(){var r=document.documentElement,k="infra-theme";
+function set(t){if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");
+document.querySelectorAll(".themes button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.t===(t||"")))});}
+var s="";try{s=localStorage.getItem(k)||""}catch(e){}
+set(s);
+document.querySelectorAll(".themes button").forEach(function(b){b.addEventListener("click",function(){var t=b.dataset.t;set(t);try{localStorage.setItem(k,t)}catch(e){}})});})();
+</script></body></html>

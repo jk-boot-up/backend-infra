@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Session Guide — Redis</title><style>
+:root{--bg:#ffffff;--fg:#1f2430;--muted:#5b6475;--line:#d9dde6;--code:#f3f5f9;--accent:#5b3fd1;--link:#1d5fd1}
+:root[data-theme=dim]{--bg:#1e2433;--fg:#e3e8f2;--muted:#a3adc2;--line:#374057;--code:#161b27;--accent:#b8a4ff;--link:#8ec2ff}
+:root[data-theme=dark]{--bg:#0b0f19;--fg:#e2e8f0;--muted:#94a3b8;--line:#263044;--code:#05070d;--accent:#a78bfa;--link:#7cc4ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0b0f19;--fg:#e2e8f0;--muted:#94a3b8;--line:#263044;--code:#05070d;--accent:#a78bfa;--link:#7cc4ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 80px}
+h1,h2,h3{line-height:1.25}h1{font-size:1.9rem}h2{margin-top:2.2rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+a{color:var(--link)}img{max-width:100%;height:auto}
+code{background:var(--code);padding:.1em .35em;border-radius:5px;font-size:.92em}
+pre{background:var(--code);padding:14px 16px;border-radius:10px;overflow-x:auto}pre code{background:none;padding:0}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+blockquote{margin:1rem 0;padding:.1rem 1rem;border-left:4px solid var(--accent);color:var(--muted)}
+.themes{position:fixed;top:10px;right:10px;display:flex;gap:4px;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:3px}
+.themes button{background:none;border:0;color:var(--fg);padding:5px 9px;border-radius:6px;cursor:pointer;font:inherit;font-size:.85rem}
+.themes button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+</style></head>
+<body><div class="themes" role="group" aria-label="Theme">
+<button data-t="" aria-pressed="true">Auto</button><button data-t="light" aria-pressed="false">Light</button>
+<button data-t="dim" aria-pressed="false">Dim</button><button data-t="dark" aria-pressed="false">Dark</button></div>
+<main><h1>Session Guide — Redis</h1>
+<h2>Learning Objectives</h2>
+<p>By the end of the session you can:</p>
+<ul>
+<li>explain to a friend what Redis is and when a shop would want it</li>
+<li>choose between a plain value, a hash, a list, a set and a sorted set</li>
+<li>spot a gap between looking and writing, and close it</li>
+<li>say what is lost in a power cut and in a server failure, with each setting</li>
+<li>explain how a cluster decides where a key lives</li>
+</ul>
+<h2>Timetable</h2>
+<table>
+<thead>
+<tr>
+<th>Start</th>
+<th>Topic</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00</td>
+<td>The problem and the analogy</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>0:10</td>
+<td>A Note by the Till</td>
+<td>3 min</td>
+</tr>
+<tr>
+<td>0:13</td>
+<td>Look at the Notes First</td>
+<td>3 min</td>
+</tr>
+<tr>
+<td>0:16</td>
+<td>The Price Changes</td>
+<td>3 min</td>
+</tr>
+<tr>
+<td>0:19</td>
+<td>Ana Goes Shopping</td>
+<td>3 min</td>
+</tr>
+<tr>
+<td>0:22</td>
+<td>The Front Page</td>
+<td>3 min</td>
+</tr>
+<tr>
+<td>0:25</td>
+<td>The Last Lamp</td>
+<td>3 min</td>
+</tr>
+<tr>
+<td>0:28</td>
+<td>The Sale Opens</td>
+<td>3 min</td>
+</tr>
+<tr>
+<td>0:31</td>
+<td>Fewer Trips</td>
+<td>3 min</td>
+</tr>
+<tr>
+<td>0:34</td>
+<td>Telling the Packers</td>
+<td>3 min</td>
+</tr>
+<tr>
+<td>0:37</td>
+<td>Everyone Asks at Once</td>
+<td>3 min</td>
+</tr>
+<tr>
+<td>0:40</td>
+<td>The Notepad Is Full</td>
+<td>3 min</td>
+</tr>
+<tr>
+<td>0:43</td>
+<td>The Power Goes Out</td>
+<td>3 min</td>
+</tr>
+<tr>
+<td>0:46</td>
+<td>A Second Server</td>
+<td>3 min</td>
+</tr>
+<tr>
+<td>0:49</td>
+<td>The Shop Outgrows One Server</td>
+<td>3 min</td>
+</tr>
+<tr>
+<td>0:52</td>
+<td>Exercises</td>
+<td>10 min</td>
+</tr>
+</tbody>
+</table>
+<h2>Walkthrough</h2>
+<p>Tell the story in order and let each problem hurt before showing its fix. Stop at every question in the video and collect answers first. In the last lamp, have two people play Ana and Ben with one sheet of paper. In the power cut, ask which data was only a copy.</p>
+<h2>Exercises</h2>
+<ol>
+<li>Change <code>SECONDS_TO_KEEP</code> to 5, open the kettle page, wait, and predict the number of database trips.</li>
+<li>Add a "recently viewed" list of five products instead of three.</li>
+<li>Limit each shopper to two kettles in the sale. Where must the check go, and why there?</li>
+<li>Let two packers share ten orders, stop one of them halfway, and show that all ten are packed.</li>
+<li>Work out the slot of <code>basket:{ben}</code> with <code>Slots</code>, and say which of the three servers holds it.</li>
+</ol></main><script>
+(function(){var r=document.documentElement,k="infra-theme";
+function set(t){if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");
+document.querySelectorAll(".themes button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.t===(t||"")))});}
+var s="";try{s=localStorage.getItem(k)||""}catch(e){}
+set(s);
+document.querySelectorAll(".themes button").forEach(function(b){b.addEventListener("click",function(){var t=b.dataset.t;set(t);try{localStorage.setItem(k,t)}catch(e){}})});})();
+</script></body></html>

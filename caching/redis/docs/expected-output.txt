@@ -1,0 +1,141 @@
+== A NOTE BY THE TILL ==
+  SET price:kettle 25    -> OK
+  GET price:kettle       -> 25
+  EXISTS price:kettle    -> 1
+  DEL price:kettle       -> 1
+  GET price:kettle       -> (nil)
+
+== LOOK AT THE NOTES FIRST ==
+  WITHOUT REDIS:
+    5 visits, trips to the database: 5
+  WITH REDIS:
+    visit 1: price 25  MISS, asked the database
+    visit 2: price 25  HIT, from Redis
+    visit 3: price 25  HIT, from Redis
+    visit 4: price 25  HIT, from Redis
+    visit 5: price 25  HIT, from Redis
+    5 visits, trips to the database: 1
+
+== THE PRICE CHANGES ==
+  BEFORE THE FIX:
+    seconds this copy may live: 60
+    the shop changes the price in the database to 20
+    the page still shows: 25  <- OUT OF DATE
+  AFTER THE FIX:
+    change the database, then delete the copy
+    the page now shows: 20
+  TIME RUNS OUT:
+    GET offer:today        -> 10 percent off
+    a moment later         -> (nil)
+
+== ANA GOES SHOPPING ==
+  THE BASKET (a hash):
+    Ana adds 1 kettle and 2 mugs
+    Ana adds 1 more mug    -> mug 3
+      kettle = 1
+      mug = 3
+  RECENTLY VIEWED (a list, newest first):
+    viewed: lamp, kettle, mug, teapot
+    kept:   teapot, mug, kettle
+
+== THE FRONT PAGE ==
+  VISITORS (a set, no repeats):
+    ana  added
+    ben  added
+    ana  already there
+    cara  added
+    ana  already there
+    different visitors: 3
+  BEST SELLERS (a sorted set):
+    top 3: mug 5, kettle 3, lamp 1
+    4 more kettles sold
+    top 3: kettle 7, mug 5, lamp 1
+
+== THE LAST LAMP ==
+  BEFORE THE FIX (look, then write):
+    Ana looks: 1 left
+    Ben looks: 1 left
+    Ana buys, writes 0
+    Ben buys, writes 0
+    lamps in stock: 1, lamps sold: 2  <- SOLD TWICE
+  AFTER THE FIX (one step, DECR):
+    Ana takes one -> 0   SOLD
+    Ben takes one -> -1  SORRY, SOLD OUT
+
+== THE SALE OPENS ==
+  BEFORE THE FIX (check, then take):
+    10 kettles, 100 shoppers at once
+    sold: 100, left in stock: -90  <- IMPOSSIBLE
+  AFTER THE FIX (one script):
+    10 kettles, 100 shoppers at once
+    sold: 10, refused: 90, left in stock: 0
+    2 mugs left, Ben wants 3: refused, still 2 left
+
+== FEWER TRIPS ==
+    100 prices, asked one by one
+      messages Redis received: 100
+    100 prices, asked in one pipeline
+      messages Redis received: 1
+      answers: 100, first 1, last 100
+
+== TELLING THE PACKERS ==
+  A LOUDSPEAKER (publish and subscribe):
+    order 101, packer listening: heard by 1
+    order 102, packer at lunch:  heard by 0  <- LOST
+  A LINE OF ORDERS (a stream):
+    orders 201 and 202 arrive, nobody is there: 2 waiting
+    Sam takes order 201, then his computer stops
+    Rita takes order 202 and finishes it
+    taken but not finished: 1
+    Rita takes over order 201 and finishes it
+    taken but not finished: 0
+
+== EVERYONE ASKS AT ONCE ==
+  BEFORE THE FIX:
+    the copy has just expired, 50 shoppers ask
+    trips to the database: 50
+  AFTER THE FIX (one lock):
+    the copy has just expired, 50 shoppers ask
+    trips to the database: 1
+    shoppers who got the price: 50
+
+== THE NOTEPAD IS FULL ==
+  noeviction (never throw anything away):
+    adding photos until the memory is full
+    next photo: OOM command not allowed  <- REFUSED
+  allkeys-lru (throw out the least recently used):
+    photo 1 is looked at, the others are not
+    3 new photos stored: true
+    photo 1 still there: true
+    some unused photos thrown out: true
+
+== THE POWER GOES OUT ==
+  KEPT IN MEMORY ONLY:
+    Ana's basket before: {mug=3}
+    power cut, restart, basket after: {}  <- GONE
+  ALSO WRITTEN TO DISK (append-only file):
+    Ana's basket before: {mug=3}
+    power cut, restart, basket after: {mug=3}  <- SAFE
+
+== A SECOND SERVER ==
+  TWO SERVERS:
+    write to the main server: price:kettle = 20
+    read from the copy:       price:kettle = 20
+    write to the copy:        READONLY  <- REFUSED
+  THE MAIN SERVER DIES:
+    read from the copy:       price:kettle = 20
+    promote the copy:         it is the main server now
+    write to it:              OK
+
+== THE SHOP OUTGROWS ONE SERVER ==
+  WHICH SLOT (checksum, divided by 16384, keep the remainder):
+    price:kettle  checksum  4885 -> slot  4885
+    price:mug     checksum 53569 -> slot  4417
+    price:lamp    checksum 57879 -> slot  8727
+  ASKING THE FIRST SERVER:
+    SET price:kettle 20    -> OK
+    SET price:lamp 40      -> MOVED 8727 127.0.0.1:7002
+    following directions   -> OK
+  KEEPING ANA'S DATA TOGETHER:
+    basket:{ana}  slot 14585
+    recent:{ana}  slot 14585

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redis, Explained</title><style>
+:root{--bg:#ffffff;--fg:#1f2430;--muted:#5b6475;--line:#d9dde6;--code:#f3f5f9;--accent:#5b3fd1;--link:#1d5fd1}
+:root[data-theme=dim]{--bg:#1e2433;--fg:#e3e8f2;--muted:#a3adc2;--line:#374057;--code:#161b27;--accent:#b8a4ff;--link:#8ec2ff}
+:root[data-theme=dark]{--bg:#0b0f19;--fg:#e2e8f0;--muted:#94a3b8;--line:#263044;--code:#05070d;--accent:#a78bfa;--link:#7cc4ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0b0f19;--fg:#e2e8f0;--muted:#94a3b8;--line:#263044;--code:#05070d;--accent:#a78bfa;--link:#7cc4ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 80px}
+h1,h2,h3{line-height:1.25}h1{font-size:1.9rem}h2{margin-top:2.2rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+a{color:var(--link)}img{max-width:100%;height:auto}
+code{background:var(--code);padding:.1em .35em;border-radius:5px;font-size:.92em}
+pre{background:var(--code);padding:14px 16px;border-radius:10px;overflow-x:auto}pre code{background:none;padding:0}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+blockquote{margin:1rem 0;padding:.1rem 1rem;border-left:4px solid var(--accent);color:var(--muted)}
+.themes{position:fixed;top:10px;right:10px;display:flex;gap:4px;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:3px}
+.themes button{background:none;border:0;color:var(--fg);padding:5px 9px;border-radius:6px;cursor:pointer;font:inherit;font-size:.85rem}
+.themes button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+</style></head>
+<body><div class="themes" role="group" aria-label="Theme">
+<button data-t="" aria-pressed="true">Auto</button><button data-t="light" aria-pressed="false">Light</button>
+<button data-t="dim" aria-pressed="false">Dim</button><button data-t="dark" aria-pressed="false">Dark</button></div>
+<main><h1>Redis, Explained</h1>
+<h2>The idea in one sentence</h2>
+<p>Redis is a shared notepad in fast memory: programs store values under names, choose a shape that fits the job, and rely on each command being done completely before the next one starts.</p>
+<h2>The story</h2>
+<h3>A Note by the Till</h3>
+<p>A Redis note has a name, called the key, and a value. <code>SET price:kettle 25</code> writes it, <code>GET price:kettle</code> reads it back, and <code>DEL price:kettle</code> removes it. Asking for a name that is not there gives nil, which means "nothing".
+The colon has no special meaning to Redis. It is a naming habit: what it is, then which one.</p>
+<h3>Look at the Notes First</h3>
+<p>Without Redis, every visit to the kettle page asks the database: five visits, five trips. With Redis, the page looks at its notes first. The first visit finds nothing, a miss, so it asks the database and keeps a copy. The next four
+visits find the copy, a hit. Five visits, one trip. Keeping a copy close and using it again is called caching, and this way of doing it is called cache-aside.</p>
+<h3>The Price Changes</h3>
+<p>The shop lowers the kettle to 20 in the database, but the page still shows 25, because the copy did not change. The fix is to change the database first and then delete the copy, so the next visit fetches a fresh one. As a safety net each copy
+also gets a time limit, here 60 seconds, called its time to live. When it runs out, Redis removes the copy by itself.</p>
+<h3>Ana Goes Shopping</h3>
+<p>A value does not have to be a single piece of text. Ana's basket is a hash: one name with small fields inside, kettle = 1 and mug = 2. Adding one more mug changes only that field, to 3. Her recently viewed products are a list: each
+new product goes to the front, and the list is cut to three, so the lamp falls off the end and teapot, mug, kettle remain.</p>
+<h3>The Front Page</h3>
+<p>Maya wants two things on the front page. How many different people came today is a job for a set, which keeps each name once: five visits, three visitors. The best sellers are a sorted set: every product has a score, and Redis keeps them
+in order. At first the mug leads with 5. Four more kettles are sold, the kettle reaches 7, and it moves to the top without anyone sorting anything.</p>
+<h3>The Last Lamp</h3>
+<p>One lamp is left. Ana and Ben both look and both see 1. Both buy, and both write back 0. One lamp has been sold twice. This is called a race condition: the result depends on who gets in between. The fix is to look and take in one step. <code>DECR</code>
+takes one away and says what is left. Redis carries out one command at a time, so Ana gets 0 and has the lamp, and Ben gets -1, which means sorry, sold out.</p>
+<h3>The Sale Opens</h3>
+<p>At noon 100 shoppers want 10 kettles. If each request first checks and then takes, all 100 see enough, and 100 are sold: the stock ends at -90. <code>DECR</code> alone would stop at the right moment, but the shop also wants rules, such as "three mugs or none". A short script,
+written in a language called Lua, holds the whole decision: how many are left, stop if there are too few, otherwise take them. Redis runs the script as one step. Exactly 10 are sold, 90 are refused, and none are left. Redis transactions, <code>MULTI</code> and <code>EXEC</code>, also run several commands as one step, but cannot decide in the middle.</p>
+<h3>Fewer Trips</h3>
+<p>The sale page shows 100 products. Asked one by one, that is 100 questions, each waiting for its answer: Redis itself counts 100 messages received. A pipeline puts all the questions in one envelope and reads all the answers together: 1 message. Redis does the same
+work, but the travelling is gone. A pipeline does not make the commands atomic. Other shoppers' commands may run in between.</p>
+<h3>Telling the Packers</h3>
+<p>Orders must reach the packing room. Publish and subscribe is a loudspeaker: order 101 is heard by the packer who is listening, but order 102, sent during lunch, is heard by nobody and is gone. A stream is a line of orders that stays. Orders 201 and 202 wait until someone comes.
+A group of packers shares the line, and each order goes to one of them. Sam takes 201 and his computer stops before he says it is finished, so Redis still lists it as unfinished, and Rita takes it over. Because an order can be handed out again, packing must be safe to repeat: check
+whether it was already sent.</p>
+<h3>Everyone Asks at Once</h3>
+<p>The kettle's copy runs out at the busiest moment. Fifty shoppers find nothing at the same time, and all fifty ask the database: a cache stampede. The fix is a lock, which is just another note: <code>SET lock:kettle ... NX PX 10000</code> means write it only if it is not there, and remove it after ten seconds.
+One shopper gets the lock and makes the trip. The others wait a moment and look again. One trip, fifty answers. The time limit is there in case the owner of the lock crashes, and each owner writes a private word in the lock so that it only ever removes its own.</p>
+<h3>The Notepad Is Full</h3>
+<p>Memory is limited, and the shop sets a maximum. When it is reached, a rule decides what happens. With <code>noeviction</code>, nothing is thrown away and new data is refused with an out-of-memory error. With <code>allkeys-lru</code>, Redis drops the notes that have not been used for the longest time. Photo 1, which people keep looking at, stays.
+Redis picks from a sample rather than comparing every note, so the choice is very good but not perfect. For a pure cache, <code>allkeys-lru</code> is a sensible start. For data that must not vanish, <code>noeviction</code> is.</p>
+<h3>The Power Goes Out</h3>
+<p>Memory forgets when the power goes. Ana's basket, kept in memory only, is empty after a crash. With the append-only file, Redis also writes every change to disk, like a diary, and reads it back when it starts: the basket still holds 3 mugs. This project writes to disk on every change. The usual setting writes once a
+second, which is much faster and can lose about the last second. The other way is a snapshot, a photograph of everything taken now and then: small and quick to load, but whatever changed after the last photograph is lost. Many installations use both.</p>
+<h3>A Second Server</h3>
+<p>A diary helps after a restart, but the shop is closed until then, and a broken machine may not come back at all. So a second server follows the first and copies every change. It is called a replica. It can answer reads, but refuses writes. When the main server dies, the replica still knows the price, and once promoted it accepts writes.
+In this project it is promoted by hand. In real life Redis Sentinel, a small group of watchers, agrees that the main server is gone and promotes a replica. The replica is always slightly behind, so the last few changes can be lost.</p>
+<h3>The Shop Outgrows One Server</h3>
+<p>Every copy holds everything, so copies do not make more room. To hold more, the data itself is divided, which is called sharding. Redis Cluster has 16384 numbered slots, shared between its servers. A checksum of the key, divided by 16384, leaves a remainder, and that is the slot: price:kettle is 4885, on the first server, and price:lamp is 8727, on the second.
+Ask the wrong server and it answers MOVED with the right address; real clients remember the map and go straight there. Commands that touch several keys need them in one slot, so only the part in braces is counted: basket:{ana} and recent:{ana} are both in slot 14585. In a real cluster every server also has its own replica.</p>
+<h2>The verdict</h2>
+<p>Start small: a copy of what is read often, with a time limit, deleted when the original changes. Add the rest when the shop needs it. Decide what may be lost before choosing persistence and replicas, set a memory limit and a rule for a full memory, and keep Redis on a private network with a password.</p>
+<h2>How to recognise this in code you did not write</h2>
+<ul>
+<li><code>GET</code>, then a database call, then <code>SET</code> with an expiry: a cache.</li>
+<li><code>SET key value NX PX ...</code>: a lock.</li>
+<li><code>eval</code> with a short script: a decision that must not be interrupted.</li>
+<li>Keys with <code>{braces}</code>: data that must stay together in a cluster.</li>
+</ul>
+<h2>Where you have already met this</h2>
+<ul>
+<li>Shopping sites that remember a basket between visits.</li>
+<li>Game leaderboards and "most popular" lists.</li>
+<li>Websites that say "too many attempts, try again in a minute".</li>
+<li>Staying signed in while moving between a site's many servers.</li>
+</ul></main><script>
+(function(){var r=document.documentElement,k="infra-theme";
+function set(t){if(t)r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");
+document.querySelectorAll(".themes button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.t===(t||"")))});}
+var s="";try{s=localStorage.getItem(k)||""}catch(e){}
+set(s);
+document.querySelectorAll(".themes button").forEach(function(b){b.addEventListener("click",function(){var t=b.dataset.t;set(t);try{localStorage.setItem(k,t)}catch(e){}})});})();
+</script></body></html>

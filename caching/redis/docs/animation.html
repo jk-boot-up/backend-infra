@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redis — Animated Walkthrough</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px;
+    background: var(--vk-0f172a, #0f172a); color: var(--vk-e2e8f0, #e2e8f0);
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding-top: calc(24px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  p.sub { color: var(--vk-94a3b8, #94a3b8); margin: 0 0 20px; max-width: 70ch; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  .stage { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 760px) { .stage { grid-template-columns: 1fr; } }
+  .boxes { display: flex; flex-direction: column; gap: 10px; }
+  .row { border: 2px solid var(--vk-334155, #334155); border-radius: 10px; padding: 12px 16px;
+         background: var(--vk-1e293b, #1e293b); transition: all .25s ease; opacity: .55; }
+  .row .name { font-weight: 700; font-size: 1rem; }
+  .row .job { color: var(--vk-94a3b8, #94a3b8); font-size: .82rem; margin-top: 2px; }
+  .row.active { opacity: 1; box-shadow: 0 0 0 2px currentColor inset; }
+  .row.wrong { border-color: var(--vk-f87171, #f87171); color: var(--vk-f87171, #f87171); }
+  .row.wrong.active { background: var(--vk-3f1d24, #3f1d24); }
+  .row.ok { border-color: var(--vk-34d399, #34d399); color: var(--vk-34d399, #34d399); }
+  .row.ok.active { background: var(--vk-10261f, #10261f); }
+  .row.amber { border-color: var(--vk-fbbf24, #fbbf24); color: var(--vk-fbbf24, #fbbf24); }
+  .row.amber.active { background: var(--vk-2a2110, #2a2110); }
+  .row.dim { opacity: .22; }
+  .console { background: var(--vk-020617, #020617); border: 1px solid var(--vk-334155, #334155); border-radius: 10px; padding: 16px;
+             font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .86rem;
+             line-height: 1.55; overflow-y: auto; min-height: 320px; white-space: pre-wrap; }
+  #console-lines span.ok { color: var(--vk-34d399, #34d399); }
+  #console-lines span.bad { color: var(--vk-f87171, #f87171); }
+  #console-lines span.amber { color: var(--vk-fbbf24, #fbbf24); }
+  #console-lines span.muted { color: var(--vk-94a3b8, #94a3b8); }
+  .figure { margin-bottom: 16px; display: none; }
+  .figure img { width: 100%; border-radius: 10px; border: 1px solid var(--vk-334155, #334155); display: block; }
+  .narration { background: var(--vk-1e293b, #1e293b); border: 1px solid var(--vk-334155, #334155); border-radius: 10px;
+               padding: 14px 18px; margin-bottom: 16px; min-height: 3.2em; }
+  .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  button { background: var(--vk-334155, #334155); color: var(--vk-e2e8f0, #e2e8f0); border: 1px solid var(--vk-475569, #475569); border-radius: 8px;
+           padding: 10px 18px; font-size: .92rem; cursor: pointer; }
+  button:hover { background: var(--vk-475569, #475569); }
+  button:disabled { opacity: .45; cursor: default; }
+  button#play { background: var(--vk-7c3aed, #7c3aed); border-color: var(--vk-7c3aed, #7c3aed); }
+  button#play:hover { background: var(--vk-8b5cf6, #8b5cf6); }
+  #progress { color: var(--vk-94a3b8, #94a3b8); font-size: .85rem; margin-left: auto; }
+  .step-label { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em;
+                color: var(--vk-a78bfa, #a78bfa); font-weight: 700; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Redis — Step by Step</h1>
+  <p class="sub">One busy day at Maya's online shop, from the first slow page to a shop that needs three servers.</p>
+
+  <div class="narration">
+    <div class="step-label" id="step-label">Ready</div>
+    <div id="narration">Press Step or Play to begin.</div>
+  </div>
+
+  <div class="figure" id="figure"><img id="figure-img" alt=""></div>
+
+  <div class="stage">
+    <div class="boxes" id="boxes">
+      <div class="row" id="row-database">
+        <div class="name">Database</div>
+        <div class="job">complete and safe, but far away</div>
+      </div>
+      <div class="row" id="row-redis">
+        <div class="name">Redis notes</div>
+        <div class="job">names and values in fast memory</div>
+      </div>
+      <div class="row" id="row-shapes">
+        <div class="name">Shapes</div>
+        <div class="job">hash, list, set, sorted set</div>
+      </div>
+      <div class="row" id="row-atomic">
+        <div class="name">One step</div>
+        <div class="job">DECR, scripts, locks</div>
+      </div>
+      <div class="row" id="row-messages">
+        <div class="name">Messages</div>
+        <div class="job">loudspeaker and stream</div>
+      </div>
+      <div class="row" id="row-memory">
+        <div class="name">Memory limit</div>
+        <div class="job">what goes when it is full</div>
+      </div>
+      <div class="row" id="row-disk">
+        <div class="name">Diary on disk</div>
+        <div class="job">survives a power cut</div>
+      </div>
+      <div class="row" id="row-copies">
+        <div class="name">More servers</div>
+        <div class="job">replica and cluster</div>
+      </div>
+    </div>
+    <div class="console"><div id="console-lines"></div></div>
+  </div>
+
+  <div class="controls">
+    <button id="step">Step ▸</button>
+    <button id="play">Play ▶</button>
+    <button id="reset">Reset ↺</button>
+    <span id="progress">0 / 0</span>
+  </div>
+</div>
+
+<script>
+const STEPS = [
+ {
+  "label": "A Note by the Till",
+  "narration": "Let's look at one note up close. It has two parts. On the left, a name: price, colon, kettle. In Redis, the name is called the key. On the right, the value: twenty five. The colon is only a habit. First, what it is. Then, which one. It keeps thousands of notes tidy. You use a note with short commands. Set writes it: set price kettle to twenty five. Get reads it back. You give the name, and Redis gives you the value. That's it. If you understand set and get, you already understand the heart of Redis. And D E L, short for delete, tears the note off. Ask for it now, and Redis answers nil. Nil just means: there is nothing under that name. That small answer is about to be very useful. And here is a real Redis server answering. Set says OK. Get gives twenty five. Exists answers one, meaning yes. After the delete, get gives nil.",
+  "rows": {
+   "redis": "active ok"
+  },
+  "console": [
+   [
+    "SET price:kettle 25    -> OK",
+    "ok"
+   ],
+   [
+    "GET price:kettle       -> 25",
+    "ok"
+   ],
+   [
+    "EXISTS price:kettle    -> 1",
+    "muted"
+   ],
+   [
+    "DEL price:kettle       -> 1",
+    "muted"
+   ],
+   [
+    "GET price:kettle       -> (nil)",
+    "amber"
+   ]
+  ],
+  "figure": "figures/one_note.png",
+  "figure_title": "A name and a value"
+ },
+ {
+  "label": "Look at the Notes First",
+  "narration": "Now back to Maya's slow page. Five people open the kettle page. Each time, the shop walks to the database in the back room, and asks for the price. Five visits. Five trips. And every trip brings back the same answer. Pause for a moment and think. The shop fetches the same answer five times. How could it avoid the walk? Here is the idea. Look at the notepad first. The first visitor arrives, and there is no note yet. Redis says nil. We call that a miss. So the shop makes the trip, gets the price, and, on the way back, writes it on the notepad. Now visitors two, three, four and five. The note is there. We call that a hit. No walk at all. Five visits, and only one trip. Keeping a copy close by, and using it again, has a name. It's called caching. It is the most common reason people use Redis. The real program shows the same. Without Redis, five trips. With Redis, one miss, then hit, hit, hit, hit. One trip.",
+  "rows": {
+   "redis": "active ok",
+   "database": "active"
+  },
+  "console": [
+   [
+    "WITHOUT REDIS:",
+    "bad"
+   ],
+   [
+    "  5 visits, trips to the database: 5",
+    "bad"
+   ],
+   [
+    "WITH REDIS:",
+    "ok"
+   ],
+   [
+    "  visit 1: price 25  MISS, asked the database",
+    "amber"
+   ],
+   [
+    "  visit 2: price 25  HIT, from Redis",
+    "ok"
+   ],
+   [
+    "  visit 3: price 25  HIT, from Redis",
+    "ok"
+   ],
+   [
+    "  visit 4: price 25  HIT, from Redis",
+    "ok"
+   ],
+   [
+    "  visit 5: price 25  HIT, from Redis",
+    "ok"
+   ],
+   [
+    "  5 visits, trips to the database: 1",
+    "ok"
+   ]
+  ],
+  "figure": "figures/cache.png",
+  "figure_title": "Five visits to the kettle page"
+ },
+ {
+  "label": "The Price Changes",
+  "narration": "The page is fast. Maya is happy. Then the sale begins, and she lowers the kettle from twenty five to twenty. The database is right: twenty. But the note by the till still says twenty five, so that is what shoppers see. This is the price of keeping copies. A copy can go out of date. Think about it. The database says twenty, and the note says twenty five. How would you keep the note honest? The fix is simple. Change the database, and then tear off the old note. The next visitor finds nothing, makes the trip, and writes a fresh note: twenty. Notice that we delete the note, rather than correct it. A missing note is always safe. A wrong one is not. But people forget, and programs fail. So every note also gets a time limit. Here, sixty seconds. It is called the time to live, or T T L. When the time is up, Redis removes the note by itself. So even in the worst case, a wrong price is gone within a minute. Here it is for real. The old copy shows twenty five, until it is deleted, and then twenty. At the bottom, a note with a very short life: ten percent off. A moment later, nil.",
+  "rows": {
+   "redis": "active wrong",
+   "database": "active ok"
+  },
+  "console": [
+   [
+    "BEFORE THE FIX:",
+    "bad"
+   ],
+   [
+    "  seconds this copy may live: 60",
+    "muted"
+   ],
+   [
+    "  the shop changes the price in the database to 20",
+    "muted"
+   ],
+   [
+    "  the page still shows: 25  <- OUT OF DATE",
+    "bad"
+   ],
+   [
+    "AFTER THE FIX:",
+    "ok"
+   ],
+   [
+    "  change the database, then delete the copy",
+    "muted"
+   ],
+   [
+    "  the page now shows: 20",
+    "ok"
+   ],
+   [
+    "TIME RUNS OUT:",
+    "amber"
+   ],
+   [
+    "  GET offer:today        -> 10 percent off",
+    "muted"
+   ],
+   [
+    "  a moment later         -> (nil)",
+    "amber"
+   ]
+  ],
+  "figure": "figures/stale.png",
+  "figure_title": "Keeping the copy honest"
+ },
+ {
+  "label": "Ana Goes Shopping",
+  "narration": "With the right price on the page, Ana starts shopping. She needs a basket. We could write the whole basket as one long piece of text. But Redis has something better: a hash. A hash is one name, with small fields inside. Basket Ana. Kettle, one. Mug, two. Now Ana wants one more mug. The shop tells Redis: in Ana's basket, add one to mug. Three. The kettle is not touched, and nothing had to be read and written back. The shop also shows Ana the last three things she looked at. For that, Redis has a list: items in order. Each new product goes to the front, and the list is cut to three. Teapot, mug, kettle. The lamp, which she looked at first, falls off the end. The real thing: the mug becomes three, and the recent list keeps the newest three. So notes come in shapes. And the front page needs two more of them.",
+  "rows": {
+   "shapes": "active ok"
+  },
+  "console": [
+   [
+    "THE BASKET (a hash):",
+    "ok"
+   ],
+   [
+    "  Ana adds 1 kettle and 2 mugs",
+    "muted"
+   ],
+   [
+    "  Ana adds 1 more mug    -> mug 3",
+    "ok"
+   ],
+   [
+    "    kettle = 1",
+    "muted"
+   ],
+   [
+    "    mug = 3",
+    "muted"
+   ],
+   [
+    "RECENTLY VIEWED (a list, newest first):",
+    "amber"
+   ],
+   [
+    "  viewed: lamp, kettle, mug, teapot",
+    "muted"
+   ],
+   [
+    "  kept:   teapot, mug, kettle",
+    "ok"
+   ]
+  ],
+  "figure": "figures/basket.png",
+  "figure_title": "Ana's basket and what she looked at"
+ },
+ {
+  "label": "The Front Page",
+  "narration": "Maya wants to know how many different people came today. Ana came three times, but she is one person. A set is made for this. A set keeps every name only once. Add Ana again, and nothing changes. Five visits. Three different visitors. Next, the best sellers. Here we use a sorted set. It is a set where every name has a score. The mug has five sales, the kettle three, the lamp one. Redis always keeps them in order. Then four more kettles are sold. We add four to the kettle's score, and it climbs to the top, with seven. We never sorted anything. Game leaderboards are often built in exactly this way. In the real output, Ana is already there the second and third time. And the kettle moves from second place to first.",
+  "rows": {
+   "shapes": "active ok"
+  },
+  "console": [
+   [
+    "VISITORS (a set, no repeats):",
+    "ok"
+   ],
+   [
+    "  ana  added",
+    "muted"
+   ],
+   [
+    "  ben  added",
+    "muted"
+   ],
+   [
+    "  ana  already there",
+    "amber"
+   ],
+   [
+    "  cara  added",
+    "muted"
+   ],
+   [
+    "  ana  already there",
+    "amber"
+   ],
+   [
+    "  different visitors: 3",
+    "ok"
+   ],
+   [
+    "BEST SELLERS (a sorted set):",
+    "ok"
+   ],
+   [
+    "  top 3: mug 5, kettle 3, lamp 1",
+    "muted"
+   ],
+   [
+    "  4 more kettles sold",
+    "muted"
+   ],
+   [
+    "  top 3: kettle 7, mug 5, lamp 1",
+    "ok"
+   ]
+  ],
+  "figure": "figures/front_page.png",
+  "figure_title": "Visitors and best sellers"
+ },
+ {
+  "label": "The Last Lamp",
+  "narration": "The shop is getting busy, and now something goes wrong. There is one lamp left. Ana looks: one left. At the same moment, Ben looks: one left. Both of them are right. Ana buys it, and the shop writes down zero. Ben buys it too, and the shop writes down zero. One lamp in the shop. Two lamps sold. Nobody made a mistake in arithmetic. The trouble is the gap, between looking and writing. Take a moment. Both looked, and both saw one lamp. How would you stop the second sale? We close the gap, by looking and taking in one single step. The command is decrement. It means: take one away, and tell me what is left. Redis does one thing at a time. So one of them must be first. Ana gets zero: the lamp is hers. Ben gets minus one: sorry, sold out. A step that cannot be interrupted is called atomic. The real run. Before the fix, both write zero, and the lamp is sold twice. After it, one is sold, and one is refused.",
+  "rows": {
+   "atomic": "active ok"
+  },
+  "console": [
+   [
+    "BEFORE THE FIX (look, then write):",
+    "bad"
+   ],
+   [
+    "  Ana looks: 1 left",
+    "muted"
+   ],
+   [
+    "  Ben looks: 1 left",
+    "muted"
+   ],
+   [
+    "  Ana buys, writes 0",
+    "muted"
+   ],
+   [
+    "  Ben buys, writes 0",
+    "muted"
+   ],
+   [
+    "  lamps in stock: 1, lamps sold: 2  <- SOLD TWICE",
+    "bad"
+   ],
+   [
+    "AFTER THE FIX (one step, DECR):",
+    "ok"
+   ],
+   [
+    "  Ana takes one -> 0   SOLD",
+    "ok"
+   ],
+   [
+    "  Ben takes one -> -1  SORRY, SOLD OUT",
+    "amber"
+   ]
+  ],
+  "figure": "figures/last_lamp.png",
+  "figure_title": "Two shoppers, one lamp"
+ },
+ {
+  "label": "The Sale Opens",
+  "narration": "Noon. The big sale opens. Ten kettles, and a hundred shoppers, all at once. Suppose the shop asks: enough left? And then, as a separate step, takes one. All one hundred hear yes, before anyone has taken a thing. A hundred kettles are sold. The stock is minus ninety. It is the same gap as before, only bigger. And now there are rules to follow, too. So we give Redis a small script. How many are left? Not enough: stop, and say no. Enough: take them, and say yes. Redis runs the whole script as one step. Nobody else gets a turn, until it has finished. Now look at the result. Ten sold. Ninety politely refused. Zero left. Exactly right, with everybody pushing at the same time. These are real threads, against a real server. Without the script, minus ninety. With it, ten and ninety. The last row shows a rule at work. Two mugs are left, and Ben wants three. Refused, and the two mugs are still there.",
+  "rows": {
+   "atomic": "active ok"
+  },
+  "console": [
+   [
+    "BEFORE THE FIX (check, then take):",
+    "bad"
+   ],
+   [
+    "  10 kettles, 100 shoppers at once",
+    "muted"
+   ],
+   [
+    "  sold: 100, left in stock: -90  <- IMPOSSIBLE",
+    "bad"
+   ],
+   [
+    "AFTER THE FIX (one script):",
+    "ok"
+   ],
+   [
+    "  10 kettles, 100 shoppers at once",
+    "muted"
+   ],
+   [
+    "  sold: 10, refused: 90, left in stock: 0",
+    "ok"
+   ],
+   [
+    "  2 mugs left, Ben wants 3: refused, still 2 left",
+    "ok"
+   ]
+  ],
+  "figure": "figures/sale.png",
+  "figure_title": "A hundred shoppers, ten kettles"
+ },
+ {
+  "label": "Fewer Trips",
+  "narration": "The kettles are gone, but the sale page is still slow. It shows a hundred products. So it asks Redis for a hundred prices, one at a time. Ask. Wait. Ask. Wait. Redis answers in an instant. The slow part is the travelling, back and forth, a hundred times. So put all the questions into one envelope. One message goes out, with a hundred questions. And the hundred answers come back together. This is called a pipeline. It does not make Redis think faster. It just stops the running back and forth. Redis counts the messages it receives. One by one: one hundred. In a pipeline: one. With the same hundred answers.",
+  "rows": {
+   "redis": "active ok"
+  },
+  "console": [
+   [
+    "100 prices, asked one by one",
+    "bad"
+   ],
+   [
+    "  messages Redis received: 100",
+    "bad"
+   ],
+   [
+    "100 prices, asked in one pipeline",
+    "ok"
+   ],
+   [
+    "  messages Redis received: 1",
+    "ok"
+   ],
+   [
+    "  answers: 100, first 1, last 100",
+    "muted"
+   ]
+  ],
+  "figure": "figures/trips.png",
+  "figure_title": "A page with a hundred prices"
+ },
+ {
+  "label": "Telling the Packers",
+  "narration": "Orders are pouring in, and somebody has to pack them. How does the shop tell the packing room? One way is a loudspeaker. The shop calls out: order one hundred and one! And everyone listening hears it. In Redis, this is called publish and subscribe. But then the packer goes to lunch. Order one hundred and two! Nobody hears it. And a loudspeaker does not remember. The order is lost. That is fine for a chat message that says someone is typing. It is not fine for an order. Orders need a line, where each one waits its turn. Redis calls this a stream. If nobody is there, the orders simply stay. Two packers can share the work. Sam takes one order. Rita takes the next. And each order stays on the books, until its packer says: finished. That last rule matters. Sam takes order two hundred and one, and then his computer stops. He never says finished, so Redis still remembers it. Rita takes it over, and packs it. No order is forgotten. The real run. Order one hundred and two is heard by zero, and lost. In the stream, one order is taken but not finished. Rita takes it over. Zero unfinished.",
+  "rows": {
+   "messages": "active ok"
+  },
+  "console": [
+   [
+    "A LOUDSPEAKER (publish and subscribe):",
+    "amber"
+   ],
+   [
+    "  order 101, packer listening: heard by 1",
+    "muted"
+   ],
+   [
+    "  order 102, packer at lunch:  heard by 0  <- LOST",
+    "bad"
+   ],
+   [
+    "A LINE OF ORDERS (a stream):",
+    "ok"
+   ],
+   [
+    "  orders 201 and 202 arrive, nobody is there: 2 waiting",
+    "muted"
+   ],
+   [
+    "  Sam takes order 201, then his computer stops",
+    "bad"
+   ],
+   [
+    "  Rita takes order 202 and finishes it",
+    "muted"
+   ],
+   [
+    "  taken but not finished: 1",
+    "amber"
+   ],
+   [
+    "  Rita takes over order 201 and finishes it",
+    "ok"
+   ],
+   [
+    "  taken but not finished: 0",
+    "ok"
+   ]
+  ],
+  "figure": "figures/packers.png",
+  "figure_title": "Sending orders to the packing room"
+ },
+ {
+  "label": "Everyone Asks at Once",
+  "narration": "Remember the time limit on every note? At the busiest minute of the sale, the kettle's note runs out. Fifty shoppers look, find nothing, and all fifty run to the back room together. Fifty trips, for one price. The database can fall over from a rush like this. It is called a stampede. Think it through. Fifty shoppers need the same price. How can only one of them make the trip? The answer is a lock. And a lock is just another note. It says: I am fetching it. The rule is: write this note, but only if it is not already there. Only one shopper can succeed, and that one makes the trip. The others wait a moment, and look at the notepad again. One more detail. What if the shopper with the lock never comes back? Everyone would wait forever. So the lock gets a time limit too. Here, ten seconds. In Redis, whenever something could be forgotten, give it a time limit. For real: fifty trips before, and one trip after. And all fifty shoppers got their price.",
+  "rows": {
+   "atomic": "active ok",
+   "database": "active"
+  },
+  "console": [
+   [
+    "BEFORE THE FIX:",
+    "bad"
+   ],
+   [
+    "  the copy has just expired, 50 shoppers ask",
+    "muted"
+   ],
+   [
+    "  trips to the database: 50",
+    "bad"
+   ],
+   [
+    "AFTER THE FIX (one lock):",
+    "ok"
+   ],
+   [
+    "  the copy has just expired, 50 shoppers ask",
+    "muted"
+   ],
+   [
+    "  trips to the database: 1",
+    "ok"
+   ],
+   [
+    "  shoppers who got the price: 50",
+    "ok"
+   ]
+  ],
+  "figure": "figures/rush.png",
+  "figure_title": "The note runs out at the worst moment"
+ },
+ {
+  "label": "The Notepad Is Full",
+  "narration": "By late afternoon the notepad is full. Memory is fast, but there is only so much of it. So what should Redis do when a new photo arrives, and there is no room? You choose the rule. One rule is: never throw anything away. Then the new photo is refused. The other common rule is: make room, by throwing out what nobody has used for the longest time. It's called least recently used, or L R U. Photo one is popular, someone has just looked at it, so it stays. A few forgotten photos go. And that is fine, because these are only copies. The originals are still in the back room. In the real run, the first rule gives an O O M error. That means out of memory. With the second rule, all three new photos fit, and the popular photo is still there.",
+  "rows": {
+   "memory": "active ok"
+  },
+  "console": [
+   [
+    "noeviction (never throw anything away):",
+    "bad"
+   ],
+   [
+    "  adding photos until the memory is full",
+    "muted"
+   ],
+   [
+    "  next photo: OOM command not allowed  <- REFUSED",
+    "bad"
+   ],
+   [
+    "allkeys-lru (throw out the least recently used):",
+    "ok"
+   ],
+   [
+    "  photo 1 is looked at, the others are not",
+    "muted"
+   ],
+   [
+    "  3 new photos stored: true",
+    "ok"
+   ],
+   [
+    "  photo 1 still there: true",
+    "ok"
+   ],
+   [
+    "  some unused photos thrown out: true",
+    "amber"
+   ]
+  ],
+  "figure": "figures/full.png",
+  "figure_title": "When there is no room left"
+ },
+ {
+  "label": "The Power Goes Out",
+  "narration": "Evening. The lights go out. Redis keeps its notes in memory, and memory forgets when the power is gone. Ana had three mugs in her basket. After the restart, the basket is empty. For copies of prices, that's no problem. We fetch them again. But Ana's basket was not a copy. It lived only here. What would you do? Memory forgets when the power is gone. So where could Redis write things down? So Redis can also keep a diary, on disk. Every change is written down, one after another. After a restart, Redis reads the diary from the beginning, and does everything again. The basket is back, with three mugs. This diary is called the append only file. There is a second way: a snapshot. It is a photograph of all the notes, taken every few minutes. It is small, and quick to load. But whatever happened after the last photograph is lost. The diary loses very little, often about one second. Many shops use both. We really pulled the plug on two servers. In memory only: gone. With the diary: safe.",
+  "rows": {
+   "disk": "active ok"
+  },
+  "console": [
+   [
+    "KEPT IN MEMORY ONLY:",
+    "bad"
+   ],
+   [
+    "  Ana's basket before: {mug=3}",
+    "muted"
+   ],
+   [
+    "  power cut, restart, basket after: {}  <- GONE",
+    "bad"
+   ],
+   [
+    "ALSO WRITTEN TO DISK (append-only file):",
+    "ok"
+   ],
+   [
+    "  Ana's basket before: {mug=3}",
+    "muted"
+   ],
+   [
+    "  power cut, restart, basket after: {mug=3}  <- SAFE",
+    "ok"
+   ]
+  ],
+  "figure": "figures/power.png",
+  "figure_title": "What survives a power cut?"
+ },
+ {
+  "label": "A Second Server",
+  "narration": "The diary saved the data. But while the server was down, the shop was closed. And a machine can break for good. So Maya adds a second server. It follows the main one, and copies every change. It's called a replica. Shoppers can read from it as well, but only the main server accepts changes. Then, the main server dies. The replica still knows every price. It can answer questions right away. But it cannot take new orders yet. So we promote it. The replica becomes the new main server, and the shop stays open. In real life, nobody does this by hand at three in the morning. A few watchers, called Redis Sentinel, keep an eye on the servers. When enough of them agree that the main one is gone, they promote the replica. One warning. The replica is always a tiny step behind, so the very last changes can be lost. On real servers: the replica gives the same price, and refuses a write. The main server dies. The replica still answers. And after its promotion, a write says OK.",
+  "rows": {
+   "copies": "active ok"
+  },
+  "console": [
+   [
+    "TWO SERVERS:",
+    "ok"
+   ],
+   [
+    "  write to the main server: price:kettle = 20",
+    "muted"
+   ],
+   [
+    "  read from the copy:       price:kettle = 20",
+    "ok"
+   ],
+   [
+    "  write to the copy:        READONLY  <- REFUSED",
+    "amber"
+   ],
+   [
+    "THE MAIN SERVER DIES:",
+    "bad"
+   ],
+   [
+    "  read from the copy:       price:kettle = 20",
+    "ok"
+   ],
+   [
+    "  promote the copy:         it is the main server now",
+    "muted"
+   ],
+   [
+    "  write to it:              OK",
+    "ok"
+   ]
+  ],
+  "figure": "figures/second.png",
+  "figure_title": "A copy that is ready to take over"
+ },
+ {
+  "label": "The Shop Outgrows One Server",
+  "narration": "A year later, the shop is huge. All its notes no longer fit in one server. More replicas won't help, because every replica holds everything. The notes themselves have to be divided. That is called sharding. Imagine a wall of sixteen thousand, three hundred and eighty four numbered drawers. Three servers share the wall, and each looks after about a third. Together, they are a Redis Cluster. Which drawer does a note go in? The name decides. Redis turns the name into a number, called a checksum. Then it divides by the number of drawers, and keeps the remainder. Price kettle lands in drawer four thousand, eight hundred and eighty five. That is server one. Price lamp lands in eight thousand, seven hundred and twenty seven. Server two. The same name always gives the same drawer. What if you ask the wrong server? Say you ask server one about the lamp. It answers: moved. And it tells you where to go. Good programs remember the map, so next time they go straight to the right one. And sometimes, notes belong together, like Ana's basket, and the things she looked at. Put her name in curly braces, and Redis counts only that part. Same name in the braces, same drawer. And here is a real cluster of three servers. The kettle is accepted. The lamp is answered with moved. And when we follow the directions, OK. Ana's two notes share one slot. Slot is the real word for our drawer.",
+  "rows": {
+   "copies": "active ok"
+  },
+  "console": [
+   [
+    "WHICH SLOT (checksum, divided by 16384, keep the remainder):",
+    "amber"
+   ],
+   [
+    "  price:kettle  checksum  4885 -> slot  4885",
+    "muted"
+   ],
+   [
+    "  price:mug     checksum 53569 -> slot  4417",
+    "muted"
+   ],
+   [
+    "  price:lamp    checksum 57879 -> slot  8727",
+    "muted"
+   ],
+   [
+    "ASKING THE FIRST SERVER:",
+    "amber"
+   ],
+   [
+    "  SET price:kettle 20    -> OK",
+    "ok"
+   ],
+   [
+    "  SET price:lamp 40      -> MOVED 8727 127.0.0.1:7002",
+    "bad"
+   ],
+   [
+    "  following directions   -> OK",
+    "ok"
+   ],
+   [
+    "KEEPING ANA'S DATA TOGETHER:",
+    "amber"
+   ],
+   [
+    "  basket:{ana}  slot 14585",
+    "ok"
+   ],
+   [
+    "  recent:{ana}  slot 14585",
+    "ok"
+   ]
+  ],
+  "figure": "figures/cluster.png",
+  "figure_title": "Sharing the notes between servers"
+ },
+ {
+  "label": "Code — The Code Behind the Shop",
+  "narration": "If you write programs, stay for a short look at the code. If you don't, you already have the whole idea, and you can skip to the end. The program is in Java, and each part of the shop is one small class.",
+  "rows": {},
+  "console": [
+   [
+    "ProductPage: looks in Redis first",
+    "muted"
+   ],
+   [
+    "FlashSale: never sells more than there is",
+    "muted"
+   ],
+   [
+    "OrderLine: a stream of orders for the packers",
+    "muted"
+   ],
+   [
+    "GuardedPage: lets one shopper make the trip",
+    "muted"
+   ],
+   [
+    "Slots: finds the drawer for a name",
+    "muted"
+   ]
+  ]
+ },
+ {
+  "label": "Code — ProductPage — a hit, or a miss",
+  "narration": "This is the product page. Get the note. If it is there, return it: a hit. If not, ask the database, write the note with its time limit, and return the price. That is caching, in a few lines.",
+  "rows": {},
+  "console": [
+   [
+    "// ProductPage: looks in Redis first",
+    "muted"
+   ],
+   [
+    "String price = redis.get(key);",
+    "code"
+   ],
+   [
+    "if (price != null) {",
+    "code"
+   ],
+   [
+    "    return price;                        // a hit",
+    "code"
+   ],
+   [
+    "}",
+    "code"
+   ],
+   [
+    "price = database.price(product);         // a miss",
+    "code"
+   ],
+   [
+    "redis.set(key, price, SetParams.setParams().ex(SECONDS_TO_KEEP));",
+    "code"
+   ],
+   [
+    "return price;",
+    "code"
+   ]
+  ]
+ },
+ {
+  "label": "Code — FlashSale — the script",
+  "narration": "This is the script from the big sale. It is written in a small language called Lua, which Redis can run by itself. Read how many are left. If that is fewer than wanted, return zero, for no. Otherwise, take them, and return one, for yes.",
+  "rows": {},
+  "console": [
+   [
+    "// FlashSale: never sells more than there is",
+    "muted"
+   ],
+   [
+    "local left = tonumber(redis.call('GET', KEYS[1]))",
+    "code"
+   ],
+   [
+    "local wanted = tonumber(ARGV[1])",
+    "code"
+   ],
+   [
+    "if left < wanted then return 0 end",
+    "code"
+   ],
+   [
+    "redis.call('DECRBY', KEYS[1], wanted)",
+    "code"
+   ],
+   [
+    "return 1",
+    "code"
+   ]
+  ]
+ },
+ {
+  "label": "Code — OrderLine — take, finish, take over",
+  "narration": "The line of orders uses the stream commands. They all begin with X. X add puts an order in the line. X ack is short for acknowledge. It is the packer saying: finished. And X pending counts the orders that were taken, but never finished.",
+  "rows": {},
+  "console": [
+   [
+    "// OrderLine: a stream of orders for the packers",
+    "muted"
+   ],
+   [
+    "redis.xadd(KEY, StreamEntryID.NEW_ENTRY, Map.of(\"order\", order));",
+    "code"
+   ],
+   [
+    "...",
+    "code"
+   ],
+   [
+    "redis.xack(KEY, TEAM, entry.getID());          // finished",
+    "code"
+   ],
+   [
+    "...",
+    "code"
+   ],
+   [
+    "return redis.xpending(KEY, TEAM).getTotal();   // not finished yet",
+    "code"
+   ]
+  ]
+ },
+ {
+  "label": "Code — GuardedPage — the lock",
+  "narration": "And this is the lock. N X means: only if it is not there yet. P X is the time limit, in milliseconds. Whoever wins refills the price, and then removes the lock. The lock holds a private word, so nobody can remove someone else's by mistake. Everyone else sleeps for a moment, and looks again.",
+  "rows": {},
+  "console": [
+   [
+    "// GuardedPage: lets one shopper make the trip",
+    "muted"
+   ],
+   [
+    "String won = redis.set(lock, me, SetParams.setParams().nx().px(LOCK_MILLIS));",
+    "code"
+   ],
+   [
+    "if (won != null) {",
+    "code"
+   ],
+   [
+    "    try {",
+    "code"
+   ],
+   [
+    "        return refill(key, product);",
+    "code"
+   ],
+   [
+    "    } finally {",
+    "code"
+   ],
+   [
+    "        redis.eval(UNLOCK, List.of(lock), List.of(me));   // only my own lock",
+    "code"
+   ],
+   [
+    "    }",
+    "code"
+   ],
+   [
+    "}",
+    "code"
+   ],
+   [
+    "Thread.sleep(20);                        // look again soon",
+    "code"
+   ]
+  ]
+ },
+ {
+  "label": "Code — Slots — from a name to a drawer",
+  "narration": "Finally, the drawer. Take the part in the braces, or the whole name if there are none. Work out the checksum. And keep the remainder. One line decides where every note in the cluster lives.",
+  "rows": {},
+  "console": [
+   [
+    "// Slots: finds the drawer for a name",
+    "muted"
+   ],
+   [
+    "return checksum(hashedPart(key)) % COUNT;     // the remainder",
+    "code"
+   ]
+  ]
+ }
+];
+const rowIds = ["database", "redis", "shapes", "atomic", "messages", "memory", "disk", "copies"];
+const stepLabel = document.getElementById("step-label");
+const narrationEl = document.getElementById("narration");
+const consoleEl = document.getElementById("console-lines");
+const progressEl = document.getElementById("progress");
+const playBtn = document.getElementById("play");
+const figureEl = document.getElementById("figure");
+const figureImg = document.getElementById("figure-img");
+let i = -1, timer = null;
+
+function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+function render() {
+  for (const id of rowIds) document.getElementById("row-" + id).className = "row";
+  if (i < 0) {
+    stepLabel.textContent = "Ready";
+    narrationEl.textContent = "Press Step or Play to begin.";
+    consoleEl.innerHTML = "";
+    figureEl.style.display = "none";
+    progressEl.textContent = "0 / " + STEPS.length;
+    return;
+  }
+  const s = STEPS[i];
+  stepLabel.textContent = s.label;
+  narrationEl.textContent = s.narration;
+  for (const id of rowIds) {
+    const cls = s.rows[id];
+    document.getElementById("row-" + id).className = "row " + (cls ? cls : "dim");
+  }
+  if (s.figure) { figureImg.src = s.figure; figureImg.alt = s.figure_title || ""; figureEl.style.display = "block"; }
+  else figureEl.style.display = "none";
+  consoleEl.innerHTML = s.console.map(([t, c]) => '<span class="' + c + '">' + esc(t) + "</span>").join("\n");
+  progressEl.textContent = (i + 1) + " / " + STEPS.length;
+}
+function step() { if (i >= STEPS.length - 1) { stopPlay(); return; } i += 1; render(); }
+function reset() { stopPlay(); i = -1; render(); }
+// While a step's narration is playing, Play waits for it to finish.
+function speaking() { return typeof window.vkSpeaking === "function" && window.vkSpeaking(); }
+function startPlay() {
+  if (timer) return;
+  playBtn.textContent = "Pause ❚❚";
+  let quiet = 0;
+  timer = setInterval(() => {
+    if (speaking()) { quiet = 0; return; }
+    if (++quiet < 6) return;                     // 6 × 500 ms of reading time
+    quiet = 0;
+    if (i >= STEPS.length - 1) { stopPlay(); return; }
+    step();
+  }, 500);
+  if (i < 0) step();
+}
+function stopPlay() { if (timer) clearInterval(timer); timer = null; playBtn.textContent = "Play ▶"; }
+
+document.getElementById("step").addEventListener("click", () => { stopPlay(); step(); });
+document.getElementById("reset").addEventListener("click", reset);
+playBtn.addEventListener("click", () => { if (timer) stopPlay(); else startPlay(); });
+render();
+</script>
+<!-- videokit:narration -->
+<script>
+/* videokit narration player: a Narration on/off switch and a play/pause
+   button for the current step. It watches the page's own narration text,
+   works out which step is showing, and plays audio/step-N.m4a beside the
+   page (rendered by tools/videokit; not embedded, so the page stays small).
+   If the page already plays its own clips, only the pause button is added. */
+(function () {
+  "use strict";
+  var STEPS = ["Let's look at one note up close. It has two parts. On the left, a name: price, colon, kettle. In Redis, the name is called the key. On the right, the value: twenty five. The colon is only a habit. First, what it is. Then, which one. It keeps thousands of notes tidy. You use a note with short commands. Set writes it: set price kettle to twenty five. Get reads it back. You give the name, and Redis gives you the value. That's it. If you understand set and get, you already understand the heart of Redis. And D E L, short for delete, tears the note off. Ask for it now, and Redis answers nil. Nil just means: there is nothing under that name. That small answer is about to be very useful. And here is a real Redis server answering. Set says OK. Get gives twenty five. Exists answers one, meaning yes. After the delete, get gives nil.", "Now back to Maya's slow page. Five people open the kettle page. Each time, the shop walks to the database in the back room, and asks for the price. Five visits. Five trips. And every trip brings back the same answer. Pause for a moment and think. The shop fetches the same answer five times. How could it avoid the walk? Here is the idea. Look at the notepad first. The first visitor arrives, and there is no note yet. Redis says nil. We call that a miss. So the shop makes the trip, gets the price, and, on the way back, writes it on the notepad. Now visitors two, three, four and five. The note is there. We call that a hit. No walk at all. Five visits, and only one trip. Keeping a copy close by, and using it again, has a name. It's called caching. It is the most common reason people use Redis. The real program shows the same. Without Redis, five trips. With Redis, one miss, then hit, hit, hit, hit. One trip.", "The page is fast. Maya is happy. Then the sale begins, and she lowers the kettle from twenty five to twenty. The database is right: twenty. But the note by the till still says twenty five, so that is what shoppers see. This is the price of keeping copies. A copy can go out of date. Think about it. The database says twenty, and the note says twenty five. How would you keep the note honest? The fix is simple. Change the database, and then tear off the old note. The next visitor finds nothing, makes the trip, and writes a fresh note: twenty. Notice that we delete the note, rather than correct it. A missing note is always safe. A wrong one is not. But people forget, and programs fail. So every note also gets a time limit. Here, sixty seconds. It is called the time to live, or T T L. When the time is up, Redis removes the note by itself. So even in the worst case, a wrong price is gone within a minute. Here it is for real. The old copy shows twenty five, until it is deleted, and then twenty. At the bottom, a note with a very short life: ten percent off. A moment later, nil.", "With the right price on the page, Ana starts shopping. She needs a basket. We could write the whole basket as one long piece of text. But Redis has something better: a hash. A hash is one name, with small fields inside. Basket Ana. Kettle, one. Mug, two. Now Ana wants one more mug. The shop tells Redis: in Ana's basket, add one to mug. Three. The kettle is not touched, and nothing had to be read and written back. The shop also shows Ana the last three things she looked at. For that, Redis has a list: items in order. Each new product goes to the front, and the list is cut to three. Teapot, mug, kettle. The lamp, which she looked at first, falls off the end. The real thing: the mug becomes three, and the recent list keeps the newest three. So notes come in shapes. And the front page needs two more of them.", "Maya wants to know how many different people came today. Ana came three times, but she is one person. A set is made for this. A set keeps every name only once. Add Ana again, and nothing changes. Five visits. Three different visitors. Next, the best sellers. Here we use a sorted set. It is a set where every name has a score. The mug has five sales, the kettle three, the lamp one. Redis always keeps them in order. Then four more kettles are sold. We add four to the kettle's score, and it climbs to the top, with seven. We never sorted anything. Game leaderboards are often built in exactly this way. In the real output, Ana is already there the second and third time. And the kettle moves from second place to first.", "The shop is getting busy, and now something goes wrong. There is one lamp left. Ana looks: one left. At the same moment, Ben looks: one left. Both of them are right. Ana buys it, and the shop writes down zero. Ben buys it too, and the shop writes down zero. One lamp in the shop. Two lamps sold. Nobody made a mistake in arithmetic. The trouble is the gap, between looking and writing. Take a moment. Both looked, and both saw one lamp. How would you stop the second sale? We close the gap, by looking and taking in one single step. The command is decrement. It means: take one away, and tell me what is left. Redis does one thing at a time. So one of them must be first. Ana gets zero: the lamp is hers. Ben gets minus one: sorry, sold out. A step that cannot be interrupted is called atomic. The real run. Before the fix, both write zero, and the lamp is sold twice. After it, one is sold, and one is refused.", "Noon. The big sale opens. Ten kettles, and a hundred shoppers, all at once. Suppose the shop asks: enough left? And then, as a separate step, takes one. All one hundred hear yes, before anyone has taken a thing. A hundred kettles are sold. The stock is minus ninety. It is the same gap as before, only bigger. And now there are rules to follow, too. So we give Redis a small script. How many are left? Not enough: stop, and say no. Enough: take them, and say yes. Redis runs the whole script as one step. Nobody else gets a turn, until it has finished. Now look at the result. Ten sold. Ninety politely refused. Zero left. Exactly right, with everybody pushing at the same time. These are real threads, against a real server. Without the script, minus ninety. With it, ten and ninety. The last row shows a rule at work. Two mugs are left, and Ben wants three. Refused, and the two mugs are still there.", "The kettles are gone, but the sale page is still slow. It shows a hundred products. So it asks Redis for a hundred prices, one at a time. Ask. Wait. Ask. Wait. Redis answers in an instant. The slow part is the travelling, back and forth, a hundred times. So put all the questions into one envelope. One message goes out, with a hundred questions. And the hundred answers come back together. This is called a pipeline. It does not make Redis think faster. It just stops the running back and forth. Redis counts the messages it receives. One by one: one hundred. In a pipeline: one. With the same hundred answers.", "Orders are pouring in, and somebody has to pack them. How does the shop tell the packing room? One way is a loudspeaker. The shop calls out: order one hundred and one! And everyone listening hears it. In Redis, this is called publish and subscribe. But then the packer goes to lunch. Order one hundred and two! Nobody hears it. And a loudspeaker does not remember. The order is lost. That is fine for a chat message that says someone is typing. It is not fine for an order. Orders need a line, where each one waits its turn. Redis calls this a stream. If nobody is there, the orders simply stay. Two packers can share the work. Sam takes one order. Rita takes the next. And each order stays on the books, until its packer says: finished. That last rule matters. Sam takes order two hundred and one, and then his computer stops. He never says finished, so Redis still remembers it. Rita takes it over, and packs it. No order is forgotten. The real run. Order one hundred and two is heard by zero, and lost. In the stream, one order is taken but not finished. Rita takes it over. Zero unfinished.", "Remember the time limit on every note? At the busiest minute of the sale, the kettle's note runs out. Fifty shoppers look, find nothing, and all fifty run to the back room together. Fifty trips, for one price. The database can fall over from a rush like this. It is called a stampede. Think it through. Fifty shoppers need the same price. How can only one of them make the trip? The answer is a lock. And a lock is just another note. It says: I am fetching it. The rule is: write this note, but only if it is not already there. Only one shopper can succeed, and that one makes the trip. The others wait a moment, and look at the notepad again. One more detail. What if the shopper with the lock never comes back? Everyone would wait forever. So the lock gets a time limit too. Here, ten seconds. In Redis, whenever something could be forgotten, give it a time limit. For real: fifty trips before, and one trip after. And all fifty shoppers got their price.", "By late afternoon the notepad is full. Memory is fast, but there is only so much of it. So what should Redis do when a new photo arrives, and there is no room? You choose the rule. One rule is: never throw anything away. Then the new photo is refused. The other common rule is: make room, by throwing out what nobody has used for the longest time. It's called least recently used, or L R U. Photo one is popular, someone has just looked at it, so it stays. A few forgotten photos go. And that is fine, because these are only copies. The originals are still in the back room. In the real run, the first rule gives an O O M error. That means out of memory. With the second rule, all three new photos fit, and the popular photo is still there.", "Evening. The lights go out. Redis keeps its notes in memory, and memory forgets when the power is gone. Ana had three mugs in her basket. After the restart, the basket is empty. For copies of prices, that's no problem. We fetch them again. But Ana's basket was not a copy. It lived only here. What would you do? Memory forgets when the power is gone. So where could Redis write things down? So Redis can also keep a diary, on disk. Every change is written down, one after another. After a restart, Redis reads the diary from the beginning, and does everything again. The basket is back, with three mugs. This diary is called the append only file. There is a second way: a snapshot. It is a photograph of all the notes, taken every few minutes. It is small, and quick to load. But whatever happened after the last photograph is lost. The diary loses very little, often about one second. Many shops use both. We really pulled the plug on two servers. In memory only: gone. With the diary: safe.", "The diary saved the data. But while the server was down, the shop was closed. And a machine can break for good. So Maya adds a second server. It follows the main one, and copies every change. It's called a replica. Shoppers can read from it as well, but only the main server accepts changes. Then, the main server dies. The replica still knows every price. It can answer questions right away. But it cannot take new orders yet. So we promote it. The replica becomes the new main server, and the shop stays open. In real life, nobody does this by hand at three in the morning. A few watchers, called Redis Sentinel, keep an eye on the servers. When enough of them agree that the main one is gone, they promote the replica. One warning. The replica is always a tiny step behind, so the very last changes can be lost. On real servers: the replica gives the same price, and refuses a write. The main server dies. The replica still answers. And after its promotion, a write says OK.", "A year later, the shop is huge. All its notes no longer fit in one server. More replicas won't help, because every replica holds everything. The notes themselves have to be divided. That is called sharding. Imagine a wall of sixteen thousand, three hundred and eighty four numbered drawers. Three servers share the wall, and each looks after about a third. Together, they are a Redis Cluster. Which drawer does a note go in? The name decides. Redis turns the name into a number, called a checksum. Then it divides by the number of drawers, and keeps the remainder. Price kettle lands in drawer four thousand, eight hundred and eighty five. That is server one. Price lamp lands in eight thousand, seven hundred and twenty seven. Server two. The same name always gives the same drawer. What if you ask the wrong server? Say you ask server one about the lamp. It answers: moved. And it tells you where to go. Good programs remember the map, so next time they go straight to the right one. And sometimes, notes belong together, like Ana's basket, and the things she looked at. Put her name in curly braces, and Redis counts only that part. Same name in the braces, same drawer. And here is a real cluster of three servers. The kettle is accepted. The lamp is answered with moved. And when we follow the directions, OK. Ana's two notes share one slot. Slot is the real word for our drawer.", "If you write programs, stay for a short look at the code. If you don't, you already have the whole idea, and you can skip to the end. The program is in Java, and each part of the shop is one small class.", "This is the product page. Get the note. If it is there, return it: a hit. If not, ask the database, write the note with its time limit, and return the price. That is caching, in a few lines.", "This is the script from the big sale. It is written in a small language called Lua, which Redis can run by itself. Read how many are left. If that is fewer than wanted, return zero, for no. Otherwise, take them, and return one, for yes.", "The line of orders uses the stream commands. They all begin with X. X add puts an order in the line. X ack is short for acknowledge. It is the packer saying: finished. And X pending counts the orders that were taken, but never finished.", "And this is the lock. N X means: only if it is not there yet. P X is the time limit, in milliseconds. Whoever wins refills the price, and then removes the lock. The lock holds a private word, so nobody can remove someone else's by mistake. Everyone else sleeps for a moment, and looks again.", "Finally, the drawer. Take the part in the braces, or the whole name if there are none. Work out the checksum. And keep the remainder. One line decides where every note in the cluster lives."];
+  var norm = function (s) { return String(s || "").replace(/\s+/g, " ").trim(); };
+  var box = document.getElementById("narration") || document.querySelector(".narration");
+  if (!box || !STEPS.length) return;
+
+  var pageOwnsAudio = !!document.getElementById("audio");
+  var current = null, step = -1, on = false;
+  try { on = localStorage.getItem("vk-narration") === "on"; } catch (e) {}
+
+  // Remember whichever clip the page (or this script) last started.
+  var realPlay = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function () {
+    // While the UX layer jumps across several steps, nothing speaks.
+    if (window.vkQuiet) return Promise.resolve();
+    if (current && current !== this) { try { current.pause(); } catch (e) {} }
+    current = this;
+    this.addEventListener("play", label);
+    this.addEventListener("pause", label);
+    this.addEventListener("ended", label);
+    var p = realPlay.apply(this, arguments);
+    label();
+    return p;
+  };
+
+  // Lets a page's Play button wait for the step's narration to finish.
+  window.vkSpeaking = function () { return !!(current && !current.paused && !current.ended); };
+
+  var bar = document.querySelector(".controls") || box.parentNode;
+  function button(id, text) {
+    var b = document.createElement("button");
+    b.id = id; b.type = "button"; b.textContent = text;
+    bar.appendChild(b);
+    return b;
+  }
+  var narrBtn = pageOwnsAudio ? null : button("vk-narration", "");
+  var stepBtn = button("vk-step-audio", "");
+  var note = document.createElement("span");
+  note.id = "vk-note";
+  note.style.cssText = "color:#94a3b8;font-size:.8rem;margin-left:8px";
+  bar.appendChild(note);
+
+  function stepFor(text) {
+    var t = norm(text);
+    for (var i = 0; i < STEPS.length; i++) {
+      var s = norm(STEPS[i]);
+      if (s && t.indexOf(s.slice(0, 60)) !== -1) return i;
+    }
+    return -1;
+  }
+  function stop() { if (current) { try { current.pause(); } catch (e) {} } current = null; label(); }
+  function play(i) {
+    if (i < 0) return;
+    var a = new Audio("audio/step-" + (i + 1) + ".m4a");
+    a.play().then(function () { note.textContent = ""; }, function (e) {
+      note.textContent = e && e.name === "NotAllowedError"
+        ? "Click Play step to hear this step."
+        : "Narration audio not found: run tools/videokit/videokit.sh animation <project>.";
+      label();
+    });
+  }
+  function label() {
+    if (narrBtn) narrBtn.textContent = (on ? "🔊 Narration: on" : "🔇 Narration: off");
+    if (narrBtn) narrBtn.setAttribute("aria-pressed", String(on));
+    var playing = current && !current.paused && !current.ended;
+    var paused = current && current.paused && !current.ended;
+    stepBtn.textContent = playing ? "⏸ Pause step" : paused ? "▶ Resume step" : "▶ Play step";
+    stepBtn.disabled = step < 0;
+  }
+
+  if (narrBtn) narrBtn.addEventListener("click", function () {
+    on = !on;
+    try { localStorage.setItem("vk-narration", on ? "on" : "off"); } catch (e) {}
+    if (on) { if (step >= 0) play(step); } else stop();
+    label();
+  });
+  stepBtn.addEventListener("click", function () {
+    if (current && !current.ended) {
+      if (current.paused) current.play(); else current.pause();
+    } else play(step);
+  });
+
+  function changed() {
+    var i = stepFor(box.textContent);
+    if (i === step) return;
+    step = i;
+    window.vkStep = i;
+    if (!window.vkQuiet && !pageOwnsAudio) { stop(); if (on) play(i); }
+    label();
+    try { document.dispatchEvent(new CustomEvent("vk:step", { detail: i })); } catch (e) {}
+  }
+  // After a jump, speak the step that is now showing (if narration is on).
+  window.vkReplay = function () { if (!pageOwnsAudio) { stop(); if (on) play(step); } };
+  window.vkStepCount = STEPS.length;
+  window.vkStepTexts = STEPS;
+  new MutationObserver(changed).observe(box, { childList: true, subtree: true, characterData: true });
+  changed();
+  label();
+})();
+</script>
+<script>
+/* videokit UX layer for every animation page (injected by tools/videokit).
+
+   It never reaches into a page's own code: it drives the page through its own
+   Step and Reset buttons and reads which step is showing from the narration
+   player (window.vkStep). It adds:
+     - a Light / Dim / Dark theme switch, remembered per viewer;
+     - a clickable timeline of the steps, a Back button and a progress bar;
+     - Predict mode: before each step, the learner is asked what happens next;
+     - keyboard control: arrows, space, R, N, 1-9;
+     - a short glow on whatever just changed, and console lines that slide in;
+     - an "All steps" list for revisiting any step.
+   Page colours were turned into --vk-* variables when the page was injected,
+   so the themes below remap the palette rather than filter the page. */
+(function () {
+  "use strict";
+  var N = window.vkStepCount || 0;
+  var TEXTS = window.vkStepTexts || [];
+  var box = document.querySelector(".narration") || document.getElementById("narration");
+  if (!box || !N) return;
+
+  // ---------- themes ----------
+  var THEMES = {
+    dark: {},
+    dim: {
+      "0f172a": "#253044", "020617": "#1a2232", "1e293b": "#323e54", "334155": "#4b5a73",
+      "475569": "#5f6f8a", "e2e8f0": "#f1f5f9", "94a3b8": "#bac6d8", "3f1d24": "#5a2f38",
+      "10261f": "#24473b", "2a2110": "#4d3f22", "0c2b3d": "#1f4560", "1e1b4b": "#3b3670",
+      "123a52": "#24506c", "2b0f12": "#522a2f", "06281f": "#1f4a3c", "2a1f05": "#4d3d18",
+      "2c1010": "#522a2a", "2b2247": "#453a68"
+    },
+    light: {
+      "0f172a": "#f4f6fb", "020617": "#ffffff", "1e293b": "#ffffff", "334155": "#cfd6e2",
+      "475569": "#b4bfcf", "e2e8f0": "#0f172a", "94a3b8": "#475569", "f87171": "#c0262d",
+      "34d399": "#047857", "fbbf24": "#a15c07", "7c3aed": "#6d28d9", "8b5cf6": "#7c3aed",
+      "a78bfa": "#6d28d9", "3f1d24": "#fde8e8", "10261f": "#dcf7ea", "2a2110": "#fdf1d6",
+      "0c2b3d": "#e0f2fe", "38bdf8": "#0369a1", "1e1b4b": "#ede9fe", "b9a3ff": "#6d28d9",
+      "123a52": "#cdebfb", "2b0f12": "#fde8e8", "06281f": "#dcf7ea", "fca5a5": "#b91c1c",
+      "0f766e": "#ccfbf1", "14b8a6": "#0f766e", "2a1f05": "#fdf1d6", "4ade80": "#15803d",
+      "2c1010": "#fde8e8", "2b2247": "#ede9fe", "c4b5fd": "#6d28d9", "f472b6": "#be185d",
+      "60a5fa": "#1d4ed8", "22d3ee": "#0e7490", "fde68a": "#92400e", "86efac": "#166534"
+    }
+  };
+  var LABELS = { light: "☀ Light", dim: "◐ Dim", dark: "☾ Dark" };
+  var root = document.documentElement;
+  var themeCss = document.createElement("style");
+  themeCss.id = "vk-theme-vars";
+  document.head.appendChild(themeCss);
+  function applyTheme(name) {
+    var map = THEMES[name] || {};
+    themeCss.textContent = ":root{" + Object.keys(map).map(function (k) {
+      return "--vk-" + k + ":" + map[k];
+    }).join(";") + "}";
+    root.setAttribute("data-vk-theme", name);
+    root.style.colorScheme = name === "light" ? "light" : "dark";
+    try { localStorage.setItem("vk-theme", name); } catch (e) {}
+    [].forEach.call(document.querySelectorAll("#vk-theme button"), function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.theme === name));
+    });
+  }
+  var saved = null;
+  try { saved = localStorage.getItem("vk-theme"); } catch (e) {}
+  var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+  var theme = THEMES[saved] ? saved : (prefersLight ? "light" : "dark");
+
+  // ---------- styles for the added controls ----------
+  var css = document.createElement("style");
+  css.id = "vk-ux-css";
+  css.textContent = [
+    "#vk-top{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:0 0 10px}",
+    "#vk-theme{display:inline-flex;border:1px solid var(--vk-334155,#334155);border-radius:999px;overflow:hidden}",
+    "#vk-theme button{border:0;border-radius:0;background:transparent;color:var(--vk-94a3b8,#94a3b8);padding:6px 12px;font-size:.8rem;min-height:32px}",
+    "#vk-theme button[aria-pressed=true]{background:var(--vk-7c3aed,#7c3aed);color:#fff}",
+    "#vk-predict{border-radius:999px;padding:6px 12px;font-size:.8rem;min-height:32px}",
+    "html[data-vk-theme=light] button#play,html[data-vk-theme=light] button.primary,html[data-vk-theme=light] button.on{color:#fff!important}",
+    "#vk-predict[aria-pressed=true]{background:var(--vk-7c3aed,#7c3aed);border-color:var(--vk-7c3aed,#7c3aed);color:#fff}",
+    "#vk-bar{height:4px;border-radius:4px;background:var(--vk-334155,#334155);margin:10px 0 0;overflow:hidden}",
+    "#vk-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--vk-7c3aed,#7c3aed),var(--vk-34d399,#34d399));transition:width .35s ease}",
+    "#vk-timeline{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}",
+    "#vk-timeline button{min-width:38px;min-height:38px;padding:4px 10px;border-radius:999px;font-weight:700;font-size:.85rem;",
+    "  background:var(--vk-1e293b,#1e293b);color:var(--vk-94a3b8,#94a3b8);border:1px solid var(--vk-334155,#334155)}",
+    "#vk-timeline button.seen{color:var(--vk-e2e8f0,#e2e8f0);border-color:var(--vk-475569,#475569)}",
+    "#vk-timeline button[aria-current=step]{background:var(--vk-7c3aed,#7c3aed);border-color:var(--vk-7c3aed,#7c3aed);color:#fff;transform:scale(1.08)}",
+    "#vk-back{order:-1}",
+    "#vk-keys{color:var(--vk-94a3b8,#94a3b8);font-size:.78rem;margin:8px 0 0}",
+    "#vk-keys kbd{border:1px solid var(--vk-475569,#475569);border-bottom-width:2px;border-radius:4px;padding:0 5px;font:inherit;font-size:.74rem}",
+    "#vk-predict-card{border:2px dashed var(--vk-a78bfa,#a78bfa);border-radius:10px;padding:12px 16px;margin:0 0 14px;",
+    "  background:var(--vk-1e293b,#1e293b)}",
+    "#vk-predict-card b{color:var(--vk-a78bfa,#a78bfa)}",
+    "#vk-predict-card button{margin-top:10px}",
+    "#vk-all{margin:16px 0 0;border:1px solid var(--vk-334155,#334155);border-radius:10px;padding:10px 14px;background:var(--vk-1e293b,#1e293b)}",
+    "#vk-all summary{cursor:pointer;font-weight:700}",
+    "#vk-all ol{margin:10px 0 0;padding-left:1.4em}",
+    "#vk-all li{margin:6px 0;line-height:1.45}",
+    "#vk-all li a{color:var(--vk-e2e8f0,#e2e8f0);text-decoration:none;cursor:pointer}",
+    "#vk-all li a:hover{text-decoration:underline}",
+    "#vk-all li.here a{color:var(--vk-a78bfa,#a78bfa);font-weight:700}",
+    "button:focus-visible,#vk-all a:focus-visible{outline:3px solid var(--vk-a78bfa,#a78bfa);outline-offset:2px}",
+    ".vk-flash{animation:vkFlash 1s ease-out}",
+    "@keyframes vkFlash{0%{box-shadow:0 0 0 0 rgba(167,139,250,.9)}100%{box-shadow:0 0 0 14px rgba(167,139,250,0)}}",
+    ".vk-fade{animation:vkFade .45s ease-out}",
+    "@keyframes vkFade{from{opacity:.15;transform:translateY(4px)}to{opacity:1;transform:none}}",
+    ".console span,.console .ln,.console div{animation:vkIn .35s ease-out both}",
+    ".console span:nth-child(2){animation-delay:.08s}.console span:nth-child(3){animation-delay:.16s}",
+    ".console span:nth-child(4){animation-delay:.24s}.console span:nth-child(5){animation-delay:.32s}",
+    ".console span:nth-child(6){animation-delay:.4s}.console span:nth-child(n+7){animation-delay:.48s}",
+    "@keyframes vkIn{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}",
+    "@media (max-width:600px){#vk-keys{display:none}#vk-timeline button{min-width:40px;min-height:40px}}",
+    // Phone widths: no sideways scrolling, whatever the page's own grid says.
+    "body{overflow-wrap:anywhere}",
+    "@media (max-width:760px){",
+    "  body{padding-left:14px!important;padding-right:14px!important}",
+    "  .wrap,.stage,.boxes,.controls,.col-main,.col-client{max-width:100%!important;min-width:0!important}",
+    "  .stage,.cols,.grid,[class*=grid]{grid-template-columns:minmax(0,1fr)!important}",
+    "  .stage>*,.boxes>*,.row,.box,.family,.lane,.col-main>*,.col-client>*{min-width:0!important;max-width:100%}",
+    "  [style*=grid-template-columns]{grid-template-columns:minmax(0,1fr)!important}",
+    "  .row,.box,.name,.job,.role,.nm,.val,.ms,.note,.tag{white-space:normal!important}",
+    "  svg{max-width:100%;height:auto}",
+    "}",
+    "@media (prefers-reduced-motion:reduce){.vk-flash,.vk-fade,.console span,.console .ln,.console div{animation:none!important}#vk-bar i{transition:none}}"
+  ].join("\n");
+  document.head.appendChild(css);
+
+  // ---------- the page's own buttons ----------
+  function find(id, re) {
+    var b = document.getElementById(id);
+    if (b) return b;
+    return [].filter.call(document.querySelectorAll("button"), function (x) {
+      return !/^vk-/.test(x.id) && re.test(x.textContent);
+    })[0] || null;
+  }
+  var nextBtn = find("step", /^\s*(step|next)\b/i);
+  var resetBtn = find("reset", /reset|restart|start over/i);
+  var playBtn = find("play", /^\s*play\b|pause/i);
+  if (!nextBtn || !resetBtn) return;
+
+  // ---------- step titles ----------
+  function titleOf(k) {
+    var own = (typeof STEPS !== "undefined" && STEPS[k]) || null;   // eslint-disable-line no-undef
+    var t = own && (own.label || own.title || own.name || own.heading);
+    if (t) return String(t).replace(/<[^>]*>/g, "");
+    var first = String(TEXTS[k] || "").split(/(?<=[.!?])\s/)[0];
+    return first.length > 90 ? first.slice(0, 87) + "…" : first;
+  }
+  function current() { return typeof window.vkStep === "number" ? window.vkStep : -1; }
+
+  // ---------- jumping ----------
+  function jump(k) {
+    k = Math.max(-1, Math.min(N - 1, k));
+    var cur = current();
+    if (k === cur) return;
+    if (k === cur + 1) { nextBtn.click(); return; }
+    window.vkQuiet = true;
+    try {
+      resetBtn.click();
+      for (var j = 0; j <= k; j++) nextBtn.click();
+    } finally {
+      window.vkQuiet = false;
+    }
+  }
+
+  // ---------- controls ----------
+  var wrap = box.parentNode;
+  var top = document.createElement("div");
+  top.id = "vk-top";
+  var themeBox = document.createElement("div");
+  themeBox.id = "vk-theme";
+  themeBox.setAttribute("role", "group");
+  themeBox.setAttribute("aria-label", "Colour theme");
+  ["light", "dim", "dark"].forEach(function (name) {
+    var b = document.createElement("button");
+    b.type = "button"; b.dataset.theme = name; b.textContent = LABELS[name];
+    b.addEventListener("click", function () { applyTheme(name); });
+    themeBox.appendChild(b);
+  });
+  var predictBtn = document.createElement("button");
+  predictBtn.type = "button"; predictBtn.id = "vk-predict";
+  predictBtn.textContent = "🤔 Predict first";
+  predictBtn.title = "Before each step, stop and guess what will happen";
+  var predict = false;
+  try { predict = localStorage.getItem("vk-predict") === "on"; } catch (e) {}
+  top.appendChild(predictBtn);
+  top.appendChild(themeBox);
+  var h1 = document.querySelector("h1");
+  if (h1) h1.parentNode.insertBefore(top, h1);
+  else document.body.insertBefore(top, document.body.firstChild);
+
+  var timeline = document.createElement("div");
+  timeline.id = "vk-timeline";
+  timeline.setAttribute("aria-label", "Steps");
+  var chips = [];
+  for (var k = 0; k < N; k++) (function (k) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = String(k + 1);
+    b.title = "Step " + (k + 1) + ": " + titleOf(k);
+    b.setAttribute("aria-label", b.title);
+    b.addEventListener("click", function () { hidePredict(); jump(k); });
+    timeline.appendChild(b);
+    chips.push(b);
+  })(k);
+  var controlsRow = nextBtn.parentNode;
+  var anchor = (box.compareDocumentPosition(controlsRow) & Node.DOCUMENT_POSITION_FOLLOWING) ? box : controlsRow;
+  anchor.parentNode.insertBefore(timeline, anchor);
+
+  var bar = document.createElement("div");
+  bar.id = "vk-bar";
+  bar.innerHTML = "<i></i>";
+  box.appendChild(bar);
+
+  var back = document.createElement("button");
+  back.type = "button"; back.id = "vk-back"; back.textContent = "◂ Back";
+  back.addEventListener("click", function () { hidePredict(); jump(current() - 1); });
+  nextBtn.parentNode.insertBefore(back, nextBtn);
+
+  var keys = document.createElement("p");
+  keys.id = "vk-keys";
+  keys.innerHTML = "Keys: <kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>Space</kbd> play/pause · " +
+    "<kbd>1</kbd>–<kbd>9</kbd> jump · <kbd>R</kbd> reset · <kbd>N</kbd> narration · <kbd>P</kbd> predict";
+  var controls = nextBtn.parentNode;
+  controls.parentNode.insertBefore(keys, controls.nextSibling);
+
+  var all = document.createElement("details");
+  all.id = "vk-all";
+  var list = "<summary>All steps — revisit any of them</summary><ol>";
+  for (var q = 0; q < N; q++) list += '<li><a tabindex="0" data-k="' + q + '"></a></li>';
+  all.innerHTML = list + "</ol>";
+  [].forEach.call(all.querySelectorAll("a"), function (a) {
+    var k = +a.dataset.k;
+    a.textContent = titleOf(k);
+    a.addEventListener("click", function () { hidePredict(); jump(k); });
+    a.addEventListener("keydown", function (e) { if (e.key === "Enter") { hidePredict(); jump(k); } });
+  });
+  var main = document.querySelector(".wrap") || (h1 && h1.parentNode) || document.body;
+  main.appendChild(all);
+
+  // ---------- predict mode ----------
+  var card = null, passOnce = false;
+  function hidePredict() { if (card) { card.remove(); card = null; } }
+  function showPredict() {
+    var next = current() + 1;
+    if (next >= N) return false;
+    card = document.createElement("div");
+    card.id = "vk-predict-card";
+    card.setAttribute("role", "status");
+    card.innerHTML = "<b>Predict first.</b> Step " + (next + 1) + " is: <span></span><br>" +
+      "What do you expect to happen? Say it out loud, then reveal.";
+    card.querySelector("span").textContent = titleOf(next);
+    var reveal = document.createElement("button");
+    reveal.type = "button"; reveal.textContent = "Reveal ▸";
+    reveal.addEventListener("click", function () { hidePredict(); passOnce = true; nextBtn.click(); });
+    card.appendChild(document.createElement("br"));
+    card.appendChild(reveal);
+    box.parentNode.insertBefore(card, box);
+    reveal.focus({ preventScroll: true });
+    return true;
+  }
+  function setPredict(v) {
+    predict = v;
+    predictBtn.setAttribute("aria-pressed", String(v));
+    try { localStorage.setItem("vk-predict", v ? "on" : "off"); } catch (e) {}
+    if (!v) hidePredict();
+  }
+  predictBtn.addEventListener("click", function () { setPredict(!predict); });
+  // In predict mode, the page's own Step button asks before it reveals.
+  nextBtn.addEventListener("click", function (e) {
+    if (passOnce) { passOnce = false; return; }
+    if (!predict || window.vkQuiet || card) return;
+    if (showPredict()) { e.stopImmediatePropagation(); e.preventDefault(); }
+  }, true);
+
+  // ---------- keyboard ----------
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    var k = e.key;
+    if (k === "ArrowRight") { e.preventDefault(); if (card) { hidePredict(); passOnce = true; } nextBtn.click(); }
+    else if (k === "ArrowLeft") { e.preventDefault(); hidePredict(); jump(current() - 1); }
+    else if (k === " " && playBtn && !(t && t.tagName === "BUTTON")) { e.preventDefault(); playBtn.click(); }
+    else if (k === "r" || k === "R" || k === "Home") { hidePredict(); resetBtn.click(); }
+    else if (k === "n" || k === "N") { var nb = document.getElementById("vk-narration") || document.getElementById("audio"); if (nb) nb.click(); }
+    else if (k === "p" || k === "P") setPredict(!predict);
+    else if (/^[1-9]$/.test(k) && +k <= N) { hidePredict(); jump(+k - 1); }
+  });
+
+  // ---------- show what changed ----------
+  var stage = document.querySelector(".stage") || document.body;
+  new MutationObserver(function (muts) {
+    muts.forEach(function (m) {
+      var el = m.target;
+      if (m.type !== "attributes" || !el.classList || /^vk-/.test(el.id || "")) return;
+      var was = String(m.oldValue || "").replace(/\bvk-\S+/g, "").trim();
+      var now = String(el.className || "").replace(/\bvk-\S+/g, "").trim();
+      if (was === now || /\bdim\b/.test(now)) return;
+      el.classList.remove("vk-flash");
+      void el.offsetWidth;
+      el.classList.add("vk-flash");
+      setTimeout(function () { el.classList.remove("vk-flash"); }, 1000);
+    });
+  }).observe(stage, { subtree: true, attributes: true, attributeFilter: ["class"], attributeOldValue: true });
+
+  var textEl = document.getElementById("narration") || box;
+  function refresh() {
+    var cur = current();
+    chips.forEach(function (c, k) {
+      if (k === cur) c.setAttribute("aria-current", "step"); else c.removeAttribute("aria-current");
+      if (k <= cur) c.classList.add("seen");
+    });
+    bar.firstChild.style.width = (N ? ((cur + 1) / N) * 100 : 0) + "%";
+    back.disabled = cur < 0;
+    [].forEach.call(all.querySelectorAll("li"), function (li, k) { li.classList.toggle("here", k === cur); });
+    textEl.classList.remove("vk-fade");
+    void textEl.offsetWidth;
+    if (cur >= 0) textEl.classList.add("vk-fade");
+  }
+  document.addEventListener("vk:step", refresh);
+
+  applyTheme(theme);
+  setPredict(predict);
+  refresh();
+})();
+</script>
+<!-- /videokit:narration -->
+</body>
+</html>

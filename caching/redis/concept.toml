@@ -1,0 +1,815 @@
+# concept.toml: everything about this project that is not Java code.
+# tools/conceptkit turns it into the README, docs, diagrams, animation and video scenes.
+# One connected story: a day at Maya's online shop, where each fix leads to the next problem.
+# In a speech, [[page]] reveals the next part of the picture and [[ask]] stops for a question.
+
+[project]
+slug = "redis"
+module = "caching"
+title = "Redis"
+short_title = "Redis"
+package = "redis"
+main_class = "ShopDay"
+tagline = "One small shop, one very busy day"
+bold = "Redis keeps small, named pieces of data in fast memory and changes them one step at a time, so a busy shop can answer quickly, never sell the last item twice, survive a power cut, and grow over many servers."
+domain = "an online store"
+youtube_title = "Redis Explained Simply with One Real-World Story | Beginner to Advanced"
+youtube_description = """Redis explained from zero, through one real-world story: a busy sale day at a small online shop. No experience needed. We start with a slow product page and a notepad by the till, and follow the day as each fix leads to the next problem: prices that go out of date, baskets and best sellers, the last lamp sold twice, a flash sale with a hundred shoppers, orders for the packing room, a rush on the database, full memory, a power cut, a dead server, and a shop that outgrows one machine. Along the way you meet caching, expiry, hashes, lists, sets, sorted sets, atomic counters, Lua scripts, pipelines, publish and subscribe, streams, locks, eviction, persistence, replication, Sentinel and sharding with Redis Cluster. Every number shown was printed by a real program talking to real Redis servers."""
+youtube_tags = ["redis", "redis tutorial", "redis for beginners", "redis explained", "caching", "redis cluster", "redis streams", "redis persistence", "distributed lock", "sharding", "system design", "backend", "java"]
+
+[readme]
+intro = """
+**Redis** is a program that keeps small pieces of data in a computer's fast memory, each under a name, and shares them with every part of an application.
+Asking it for a value by name usually takes well under a millisecond.
+
+This project follows one busy sale day at a small online shop, from the first slow page to a shop that needs several servers. Each solution leads to the next
+problem, so the ideas arrive in the order a real shop would need them. The program plays the whole day against real Redis servers in Docker.
+"""
+analogy = """
+Think of a shop with a stock book in the back room and a notepad by the till. The stock book is the database: complete and safe, but a walk away. The notepad is Redis:
+small, close and very fast. Prices people ask about all day are copied onto the notepad. The rest of the story is about using that notepad well: keeping it correct, sharing it between
+many hands, not losing it, and having more than one.
+"""
+scenario = """
+Maya runs a small online shop that sells kettles, mugs and lamps. Today is the big sale. Ana and Ben are shopping, and in the back room Sam and Rita pack the orders.
+By the evening the shop has met almost every problem that Redis is used to solve.
+"""
+run_note = "Docker must be running. The program starts its own Redis containers on free local ports and removes them when it ends. It never touches other Redis servers."
+test_note = "The quick tests check the cluster's slot sum against the published check value and the client library. The integration tests run every piece of the shop against real Redis servers, and compare the whole day with `docs/expected-output.txt`. Ports, ids and times are never printed, so every run gives the same text."
+technologies = [["Redis (`redis:8.12.2-alpine`)", "8.12.2", "the server, in Docker"], ["Docker", "any recent version", "starts and removes the Redis servers"]]
+twin = """
+The database is a small Java class that counts how often it is asked, because the number of trips is the point. Everything else is real: the servers, the crash (the process is killed), the replica and the cluster.
+The three cluster servers share one container and listen only inside it. The port they use to talk to each other has no password there, which is acceptable only because nothing outside the container can reach it.
+A real cluster should use `tls-cluster yes`, or a firewall that lets only its own servers in.
+"""
+costs = [
+    "**A copy can be wrong.** Delete it when the original changes, and give it a time limit in case that fails.",
+    "**Memory is limited and costs more than disk.** Decide what is thrown out when it is full, before it is full.",
+    "**Fast is not the same as safe.** With the usual once-a-second diary, a crash can lose about the last second of changes.",
+    "**A copy on a second server is slightly behind.** If the main server dies, the last few changes may never have reached it.",
+    "**A pipeline is not all-or-nothing.** It only saves travelling. Use a script or a transaction when steps belong together.",
+    "**A lock with a time limit can run out while its owner is still working.** It is good for saving work. For money, let the database have the last word.",
+]
+too_much = """
+A small site whose database answers quickly does not need Redis: it is one more thing to run, watch and secure. If only one server needs the copy, a cache inside the application, such as Caffeine or
+Ehcache, is simpler and faster still. Do not make Redis the only home of data you cannot afford to lose unless persistence, copies and backups have been planned and tested.
+"""
+met_before = [
+    "Shopping sites that remember a basket between visits.",
+    "Game leaderboards and \"most popular\" lists.",
+    "Websites that say \"too many attempts, try again in a minute\".",
+    "Staying signed in while moving between a site's many servers.",
+]
+where = "This is the first project in [caching](..), inside [backend-infra](../..)."
+
+# ------------------------------------------------------------------ the story
+
+[[act]]
+title = "A Note by the Till"
+summary = "Redis stores a value under a name: SET writes it, GET reads it, DEL removes it, and a missing name gives nil."
+detail = """
+A Redis note has a name, called the key, and a value. `SET price:kettle 25` writes it, `GET price:kettle` reads it back, and `DEL price:kettle` removes it. Asking for a name that is not there gives nil, which means "nothing".
+The colon has no special meaning to Redis. It is a naming habit: what it is, then which one.
+"""
+figure = "one_note"
+figure_title = "A name and a value"
+figure_speech = """
+Let's look at one note up close. [[slnc 400]] It has two parts. [[slnc 300]] On the left, a name: price, colon, kettle. [[slnc 300]] In Redis, the name is called the key. [[slnc 400]] On the right, the value: twenty five. [[slnc 500]]
+The colon is only a habit. [[slnc 300]] First, what it is. Then, which one. [[slnc 300]] It keeps thousands of notes tidy.
+[[page]]
+You use a note with short commands. [[slnc 400]] Set writes it: set price kettle to twenty five. [[slnc 400]] Get reads it back. You give the name, and Redis gives you the value. [[slnc 500]]
+That's it. [[slnc 300]] If you understand set and get, you already understand the heart of Redis.
+[[page]]
+And D E L, short for delete, tears the note off. [[slnc 400]] Ask for it now, and Redis answers nil. [[slnc 300]] Nil just means: there is nothing under that name. [[slnc 400]] That small answer is about to be very useful.
+"""
+speech = """
+And here is a real Redis server answering. [[slnc 400]] Set says OK. [[slnc 300]] Get gives twenty five. [[slnc 300]] Exists answers one, meaning yes. [[slnc 300]] After the delete, get gives nil.
+"""
+rows = { redis = "active ok" }
+console = [
+    ["SET price:kettle 25    -> OK", "ok"],
+    ["GET price:kettle       -> 25", "ok"],
+    ["EXISTS price:kettle    -> 1", "muted"],
+    ["DEL price:kettle       -> 1", "muted"],
+    ["GET price:kettle       -> (nil)", "amber"],
+]
+
+[[act]]
+title = "Look at the Notes First"
+summary = "Five visits cost five database trips without Redis, and one with it: the first visit misses, the other four hit."
+detail = """
+Without Redis, every visit to the kettle page asks the database: five visits, five trips. With Redis, the page looks at its notes first. The first visit finds nothing, a miss, so it asks the database and keeps a copy. The next four
+visits find the copy, a hit. Five visits, one trip. Keeping a copy close and using it again is called caching, and this way of doing it is called cache-aside.
+"""
+figure = "cache"
+figure_title = "Five visits to the kettle page"
+figure_speech = """
+Now back to Maya's slow page. [[slnc 400]] Five people open the kettle page. [[slnc 300]] Each time, the shop walks to the database in the back room, and asks for the price. [[slnc 400]] Five visits. Five trips. [[slnc 300]] And every trip brings back the same answer.
+[[ask]]
+Here is the idea. Look at the notepad first. [[slnc 400]] The first visitor arrives, and there is no note yet. Redis says nil. [[slnc 300]] We call that a miss. [[slnc 400]] So the shop makes the trip, gets the price, and, on the way back, writes it on the notepad.
+[[page]]
+Now visitors two, three, four and five. [[slnc 400]] The note is there. [[slnc 300]] We call that a hit. No walk at all. [[slnc 500]] Five visits, and only one trip. [[slnc 500]]
+Keeping a copy close by, and using it again, has a name. It's called caching. [[slnc 300]] It is the most common reason people use Redis.
+"""
+ask = ["The same answer, fetched five times.", "How could the shop avoid the walk?"]
+ask_speech = "Pause for a moment and think. [[slnc 400]] The shop fetches the same answer five times. How could it avoid the walk? [[slnc 3000]]"
+speech = """
+The real program shows the same. [[slnc 300]] Without Redis, five trips. [[slnc 300]] With Redis, one miss, then hit, hit, hit, hit. [[slnc 300]] One trip.
+"""
+rows = { redis = "active ok", database = "active" }
+console = [
+    ["WITHOUT REDIS:", "bad"],
+    ["  5 visits, trips to the database: 5", "bad"],
+    ["WITH REDIS:", "ok"],
+    ["  visit 1: price 25  MISS, asked the database", "amber"],
+    ["  visit 2: price 25  HIT, from Redis", "ok"],
+    ["  visit 3: price 25  HIT, from Redis", "ok"],
+    ["  visit 4: price 25  HIT, from Redis", "ok"],
+    ["  visit 5: price 25  HIT, from Redis", "ok"],
+    ["  5 visits, trips to the database: 1", "ok"],
+]
+
+[[act]]
+title = "The Price Changes"
+summary = "A changed price leaves an old copy behind; deleting the copy fixes it, and a time limit removes any copy that is forgotten."
+detail = """
+The shop lowers the kettle to 20 in the database, but the page still shows 25, because the copy did not change. The fix is to change the database first and then delete the copy, so the next visit fetches a fresh one. As a safety net each copy
+also gets a time limit, here 60 seconds, called its time to live. When it runs out, Redis removes the copy by itself.
+"""
+figure = "stale"
+figure_title = "Keeping the copy honest"
+figure_speech = """
+The page is fast. Maya is happy. Then the sale begins, and she lowers the kettle from twenty five to twenty. [[slnc 400]] The database is right: twenty. [[slnc 400]] But the note by the till still says twenty five, so that is what shoppers see. [[slnc 500]] This is the price of keeping copies. [[slnc 300]] A copy can go out of date.
+[[ask]]
+The fix is simple. [[slnc 300]] Change the database, and then tear off the old note. [[slnc 500]] The next visitor finds nothing, makes the trip, and writes a fresh note: twenty. [[slnc 400]] Notice that we delete the note, rather than correct it. [[slnc 300]] A missing note is always safe. A wrong one is not.
+[[page]]
+But people forget, and programs fail. So every note also gets a time limit. [[slnc 400]] Here, sixty seconds. [[slnc 300]] It is called the time to live, or T T L. [[slnc 400]] When the time is up, Redis removes the note by itself. [[slnc 300]] So even in the worst case, a wrong price is gone within a minute.
+"""
+ask = ["The database says 20. The note says 25.", "How would you keep the note honest?"]
+ask_speech = "Think about it. [[slnc 300]] The database says twenty, and the note says twenty five. How would you keep the note honest? [[slnc 3000]]"
+speech = """
+Here it is for real. [[slnc 300]] The old copy shows twenty five, until it is deleted, and then twenty. [[slnc 400]] At the bottom, a note with a very short life: ten percent off. A moment later, nil.
+"""
+rows = { redis = "active wrong", database = "active ok" }
+console = [
+    ["BEFORE THE FIX:", "bad"],
+    ["  seconds this copy may live: 60", "muted"],
+    ["  the shop changes the price in the database to 20", "muted"],
+    ["  the page still shows: 25  <- OUT OF DATE", "bad"],
+    ["AFTER THE FIX:", "ok"],
+    ["  change the database, then delete the copy", "muted"],
+    ["  the page now shows: 20", "ok"],
+    ["TIME RUNS OUT:", "amber"],
+    ["  GET offer:today        -> 10 percent off", "muted"],
+    ["  a moment later         -> (nil)", "amber"],
+]
+
+[[act]]
+title = "Ana Goes Shopping"
+summary = "A hash holds Ana's basket so one quantity can change alone; a list keeps her three most recently viewed products."
+detail = """
+A value does not have to be a single piece of text. Ana's basket is a hash: one name with small fields inside, kettle = 1 and mug = 2. Adding one more mug changes only that field, to 3. Her recently viewed products are a list: each
+new product goes to the front, and the list is cut to three, so the lamp falls off the end and teapot, mug, kettle remain.
+"""
+figure = "basket"
+figure_title = "Ana's basket and what she looked at"
+figure_speech = """
+With the right price on the page, Ana starts shopping. She needs a basket. [[slnc 400]] We could write the whole basket as one long piece of text. [[slnc 300]] But Redis has something better: a hash. [[slnc 400]] A hash is one name, with small fields inside. [[slnc 300]] Basket Ana. Kettle, one. Mug, two.
+[[page]]
+Now Ana wants one more mug. [[slnc 400]] The shop tells Redis: in Ana's basket, add one to mug. [[slnc 300]] Three. [[slnc 400]] The kettle is not touched, and nothing had to be read and written back.
+[[page]]
+The shop also shows Ana the last three things she looked at. [[slnc 400]] For that, Redis has a list: items in order. [[slnc 400]] Each new product goes to the front, and the list is cut to three. [[slnc 300]] Teapot, mug, kettle. [[slnc 300]] The lamp, which she looked at first, falls off the end.
+"""
+speech = """
+The real thing: the mug becomes three, and the recent list keeps the newest three. [[slnc 400]] So notes come in shapes. [[slnc 300]] And the front page needs two more of them.
+"""
+rows = { shapes = "active ok" }
+console = [
+    ["THE BASKET (a hash):", "ok"],
+    ["  Ana adds 1 kettle and 2 mugs", "muted"],
+    ["  Ana adds 1 more mug    -> mug 3", "ok"],
+    ["    kettle = 1", "muted"],
+    ["    mug = 3", "muted"],
+    ["RECENTLY VIEWED (a list, newest first):", "amber"],
+    ["  viewed: lamp, kettle, mug, teapot", "muted"],
+    ["  kept:   teapot, mug, kettle", "ok"],
+]
+
+[[act]]
+title = "The Front Page"
+summary = "A set counts 3 different visitors out of 5 visits; a sorted set keeps the best sellers in order as sales arrive."
+detail = """
+Maya wants two things on the front page. How many different people came today is a job for a set, which keeps each name once: five visits, three visitors. The best sellers are a sorted set: every product has a score, and Redis keeps them
+in order. At first the mug leads with 5. Four more kettles are sold, the kettle reaches 7, and it moves to the top without anyone sorting anything.
+"""
+figure = "front_page"
+figure_title = "Visitors and best sellers"
+figure_speech = """
+Maya wants to know how many different people came today. [[slnc 400]] Ana came three times, but she is one person. [[slnc 400]] A set is made for this. [[slnc 300]] A set keeps every name only once. [[slnc 300]] Add Ana again, and nothing changes. [[slnc 400]] Five visits. Three different visitors.
+[[page]]
+Next, the best sellers. [[slnc 400]] Here we use a sorted set. [[slnc 300]] It is a set where every name has a score. [[slnc 300]] The mug has five sales, the kettle three, the lamp one. [[slnc 400]] Redis always keeps them in order.
+[[page]]
+Then four more kettles are sold. [[slnc 300]] We add four to the kettle's score, and it climbs to the top, with seven. [[slnc 400]] We never sorted anything. [[slnc 300]] Game leaderboards are often built in exactly this way.
+"""
+speech = """
+In the real output, Ana is already there the second and third time. [[slnc 300]] And the kettle moves from second place to first.
+"""
+rows = { shapes = "active ok" }
+console = [
+    ["VISITORS (a set, no repeats):", "ok"],
+    ["  ana  added", "muted"],
+    ["  ben  added", "muted"],
+    ["  ana  already there", "amber"],
+    ["  cara  added", "muted"],
+    ["  ana  already there", "amber"],
+    ["  different visitors: 3", "ok"],
+    ["BEST SELLERS (a sorted set):", "ok"],
+    ["  top 3: mug 5, kettle 3, lamp 1", "muted"],
+    ["  4 more kettles sold", "muted"],
+    ["  top 3: kettle 7, mug 5, lamp 1", "ok"],
+]
+
+[[act]]
+title = "The Last Lamp"
+summary = "Look-then-write sells one lamp to two people; DECR looks and takes in one step, so the second shopper is told it is sold out."
+detail = """
+One lamp is left. Ana and Ben both look and both see 1. Both buy, and both write back 0. One lamp has been sold twice. This is called a race condition: the result depends on who gets in between. The fix is to look and take in one step. `DECR`
+takes one away and says what is left. Redis carries out one command at a time, so Ana gets 0 and has the lamp, and Ben gets -1, which means sorry, sold out.
+"""
+figure = "last_lamp"
+figure_title = "Two shoppers, one lamp"
+figure_speech = """
+The shop is getting busy, and now something goes wrong. [[slnc 400]] There is one lamp left. [[slnc 300]] Ana looks: one left. [[slnc 300]] At the same moment, Ben looks: one left. [[slnc 400]] Both of them are right.
+[[page]]
+Ana buys it, and the shop writes down zero. [[slnc 300]] Ben buys it too, and the shop writes down zero. [[slnc 500]] One lamp in the shop. Two lamps sold. [[slnc 400]] Nobody made a mistake in arithmetic. [[slnc 300]] The trouble is the gap, between looking and writing.
+[[ask]]
+We close the gap, by looking and taking in one single step. [[slnc 400]] The command is decrement. It means: take one away, and tell me what is left. [[slnc 500]] Redis does one thing at a time. So one of them must be first. [[slnc 400]] Ana gets zero: the lamp is hers. [[slnc 300]] Ben gets minus one: sorry, sold out. [[slnc 400]] A step that cannot be interrupted is called atomic.
+"""
+ask = ["Both looked. Both saw one lamp.", "How do you stop the second sale?"]
+ask_speech = "Take a moment. [[slnc 300]] Both looked, and both saw one lamp. How would you stop the second sale? [[slnc 3000]]"
+speech = """
+The real run. [[slnc 300]] Before the fix, both write zero, and the lamp is sold twice. [[slnc 300]] After it, one is sold, and one is refused.
+"""
+rows = { atomic = "active ok" }
+console = [
+    ["BEFORE THE FIX (look, then write):", "bad"],
+    ["  Ana looks: 1 left", "muted"],
+    ["  Ben looks: 1 left", "muted"],
+    ["  Ana buys, writes 0", "muted"],
+    ["  Ben buys, writes 0", "muted"],
+    ["  lamps in stock: 1, lamps sold: 2  <- SOLD TWICE", "bad"],
+    ["AFTER THE FIX (one step, DECR):", "ok"],
+    ["  Ana takes one -> 0   SOLD", "ok"],
+    ["  Ben takes one -> -1  SORRY, SOLD OUT", "amber"],
+]
+
+[[act]]
+title = "The Sale Opens"
+summary = "With check-then-take, 100 shoppers buy 100 of 10 kettles; with one script, exactly 10 are sold and 90 refused."
+detail = """
+At noon 100 shoppers want 10 kettles. If each request first checks and then takes, all 100 see enough, and 100 are sold: the stock ends at -90. `DECR` alone would stop at the right moment, but the shop also wants rules, such as "three mugs or none". A short script,
+written in a language called Lua, holds the whole decision: how many are left, stop if there are too few, otherwise take them. Redis runs the script as one step. Exactly 10 are sold, 90 are refused, and none are left. Redis transactions, `MULTI` and `EXEC`, also run several commands as one step, but cannot decide in the middle.
+"""
+figure = "sale"
+figure_title = "A hundred shoppers, ten kettles"
+figure_speech = """
+Noon. The big sale opens. [[slnc 300]] Ten kettles, and a hundred shoppers, all at once. [[slnc 400]] Suppose the shop asks: enough left? And then, as a separate step, takes one. [[slnc 400]] All one hundred hear yes, before anyone has taken a thing. [[slnc 400]] A hundred kettles are sold. The stock is minus ninety.
+[[page]]
+It is the same gap as before, only bigger. [[slnc 300]] And now there are rules to follow, too. So we give Redis a small script. [[slnc 400]] How many are left? [[slnc 200]] Not enough: stop, and say no. [[slnc 200]] Enough: take them, and say yes. [[slnc 500]] Redis runs the whole script as one step. [[slnc 300]] Nobody else gets a turn, until it has finished.
+[[page]]
+Now look at the result. [[slnc 300]] Ten sold. [[slnc 200]] Ninety politely refused. [[slnc 200]] Zero left. [[slnc 400]] Exactly right, with everybody pushing at the same time.
+"""
+speech = """
+These are real threads, against a real server. [[slnc 300]] Without the script, minus ninety. [[slnc 300]] With it, ten and ninety. [[slnc 400]] The last row shows a rule at work. [[slnc 300]] Two mugs are left, and Ben wants three. Refused, and the two mugs are still there.
+"""
+rows = { atomic = "active ok" }
+console = [
+    ["BEFORE THE FIX (check, then take):", "bad"],
+    ["  10 kettles, 100 shoppers at once", "muted"],
+    ["  sold: 100, left in stock: -90  <- IMPOSSIBLE", "bad"],
+    ["AFTER THE FIX (one script):", "ok"],
+    ["  10 kettles, 100 shoppers at once", "muted"],
+    ["  sold: 10, refused: 90, left in stock: 0", "ok"],
+    ["  2 mugs left, Ben wants 3: refused, still 2 left", "ok"],
+]
+
+[[act]]
+title = "Fewer Trips"
+summary = "Asking for 100 prices one by one sends 100 messages; a pipeline sends 1."
+detail = """
+The sale page shows 100 products. Asked one by one, that is 100 questions, each waiting for its answer: Redis itself counts 100 messages received. A pipeline puts all the questions in one envelope and reads all the answers together: 1 message. Redis does the same
+work, but the travelling is gone. A pipeline does not make the commands atomic. Other shoppers' commands may run in between.
+"""
+figure = "trips"
+figure_title = "A page with a hundred prices"
+figure_speech = """
+The kettles are gone, but the sale page is still slow. [[slnc 400]] It shows a hundred products. So it asks Redis for a hundred prices, one at a time. [[slnc 400]] Ask. Wait. Ask. Wait. [[slnc 400]] Redis answers in an instant. The slow part is the travelling, back and forth, a hundred times.
+[[page]]
+So put all the questions into one envelope. [[slnc 400]] One message goes out, with a hundred questions. [[slnc 300]] And the hundred answers come back together. [[slnc 400]] This is called a pipeline. [[slnc 400]] It does not make Redis think faster. It just stops the running back and forth.
+"""
+speech = """
+Redis counts the messages it receives. [[slnc 300]] One by one: one hundred. [[slnc 300]] In a pipeline: one. [[slnc 300]] With the same hundred answers.
+"""
+rows = { redis = "active ok" }
+console = [
+    ["100 prices, asked one by one", "bad"],
+    ["  messages Redis received: 100", "bad"],
+    ["100 prices, asked in one pipeline", "ok"],
+    ["  messages Redis received: 1", "ok"],
+    ["  answers: 100, first 1, last 100", "muted"],
+]
+
+[[act]]
+title = "Telling the Packers"
+summary = "Publish and subscribe loses a message when nobody listens; a stream keeps orders until a packer says they are finished."
+detail = """
+Orders must reach the packing room. Publish and subscribe is a loudspeaker: order 101 is heard by the packer who is listening, but order 102, sent during lunch, is heard by nobody and is gone. A stream is a line of orders that stays. Orders 201 and 202 wait until someone comes.
+A group of packers shares the line, and each order goes to one of them. Sam takes 201 and his computer stops before he says it is finished, so Redis still lists it as unfinished, and Rita takes it over. Because an order can be handed out again, packing must be safe to repeat: check
+whether it was already sent.
+"""
+figure = "packers"
+figure_title = "Sending orders to the packing room"
+figure_speech = """
+Orders are pouring in, and somebody has to pack them. How does the shop tell the packing room? [[slnc 400]] One way is a loudspeaker. [[slnc 300]] The shop calls out: order one hundred and one! And everyone listening hears it. [[slnc 400]] In Redis, this is called publish and subscribe.
+[[page]]
+But then the packer goes to lunch. [[slnc 300]] Order one hundred and two! [[slnc 400]] Nobody hears it. And a loudspeaker does not remember. [[slnc 300]] The order is lost. [[slnc 400]] That is fine for a chat message that says someone is typing. It is not fine for an order.
+[[page]]
+Orders need a line, where each one waits its turn. [[slnc 300]] Redis calls this a stream. [[slnc 400]] If nobody is there, the orders simply stay. [[slnc 400]] Two packers can share the work. Sam takes one order. Rita takes the next. [[slnc 300]] And each order stays on the books, until its packer says: finished.
+[[page]]
+That last rule matters. [[slnc 300]] Sam takes order two hundred and one, and then his computer stops. [[slnc 400]] He never says finished, so Redis still remembers it. [[slnc 300]] Rita takes it over, and packs it. [[slnc 400]] No order is forgotten.
+"""
+speech = """
+The real run. [[slnc 300]] Order one hundred and two is heard by zero, and lost. [[slnc 400]] In the stream, one order is taken but not finished. [[slnc 300]] Rita takes it over. [[slnc 300]] Zero unfinished.
+"""
+rows = { messages = "active ok" }
+console = [
+    ["A LOUDSPEAKER (publish and subscribe):", "amber"],
+    ["  order 101, packer listening: heard by 1", "muted"],
+    ["  order 102, packer at lunch:  heard by 0  <- LOST", "bad"],
+    ["A LINE OF ORDERS (a stream):", "ok"],
+    ["  orders 201 and 202 arrive, nobody is there: 2 waiting", "muted"],
+    ["  Sam takes order 201, then his computer stops", "bad"],
+    ["  Rita takes order 202 and finishes it", "muted"],
+    ["  taken but not finished: 1", "amber"],
+    ["  Rita takes over order 201 and finishes it", "ok"],
+    ["  taken but not finished: 0", "ok"],
+]
+
+[[act]]
+title = "Everyone Asks at Once"
+summary = "When a popular copy expires, 50 shoppers cause 50 database trips; with a lock, one shopper fetches it and the trip count is 1."
+detail = """
+The kettle's copy runs out at the busiest moment. Fifty shoppers find nothing at the same time, and all fifty ask the database: a cache stampede. The fix is a lock, which is just another note: `SET lock:kettle ... NX PX 10000` means write it only if it is not there, and remove it after ten seconds.
+One shopper gets the lock and makes the trip. The others wait a moment and look again. One trip, fifty answers. The time limit is there in case the owner of the lock crashes, and each owner writes a private word in the lock so that it only ever removes its own.
+"""
+figure = "rush"
+figure_title = "The note runs out at the worst moment"
+figure_speech = """
+Remember the time limit on every note? [[slnc 400]] At the busiest minute of the sale, the kettle's note runs out. [[slnc 300]] Fifty shoppers look, find nothing, and all fifty run to the back room together. [[slnc 400]] Fifty trips, for one price. [[slnc 300]] The database can fall over from a rush like this. [[slnc 300]] It is called a stampede.
+[[ask]]
+The answer is a lock. And a lock is just another note. [[slnc 400]] It says: I am fetching it. [[slnc 400]] The rule is: write this note, but only if it is not already there. [[slnc 300]] Only one shopper can succeed, and that one makes the trip. [[slnc 400]] The others wait a moment, and look at the notepad again.
+[[page]]
+One more detail. [[slnc 300]] What if the shopper with the lock never comes back? [[slnc 400]] Everyone would wait forever. [[slnc 300]] So the lock gets a time limit too. Here, ten seconds. [[slnc 300]] In Redis, whenever something could be forgotten, give it a time limit.
+"""
+ask = ["50 shoppers need the same price.", "How can only one of them make the trip?"]
+ask_speech = "Think it through. [[slnc 300]] Fifty shoppers need the same price. How can only one of them make the trip? [[slnc 3000]]"
+speech = """
+For real: fifty trips before, and one trip after. [[slnc 300]] And all fifty shoppers got their price.
+"""
+rows = { atomic = "active ok", database = "active" }
+console = [
+    ["BEFORE THE FIX:", "bad"],
+    ["  the copy has just expired, 50 shoppers ask", "muted"],
+    ["  trips to the database: 50", "bad"],
+    ["AFTER THE FIX (one lock):", "ok"],
+    ["  the copy has just expired, 50 shoppers ask", "muted"],
+    ["  trips to the database: 1", "ok"],
+    ["  shoppers who got the price: 50", "ok"],
+]
+
+[[act]]
+title = "The Notepad Is Full"
+summary = "With noeviction a full Redis refuses new data; with allkeys-lru it drops what has not been used for longest and keeps the popular photo."
+detail = """
+Memory is limited, and the shop sets a maximum. When it is reached, a rule decides what happens. With `noeviction`, nothing is thrown away and new data is refused with an out-of-memory error. With `allkeys-lru`, Redis drops the notes that have not been used for the longest time. Photo 1, which people keep looking at, stays.
+Redis picks from a sample rather than comparing every note, so the choice is very good but not perfect. For a pure cache, `allkeys-lru` is a sensible start. For data that must not vanish, `noeviction` is.
+"""
+figure = "full"
+figure_title = "When there is no room left"
+figure_speech = """
+By late afternoon the notepad is full. [[slnc 300]] Memory is fast, but there is only so much of it. [[slnc 400]] So what should Redis do when a new photo arrives, and there is no room? [[slnc 400]] You choose the rule. [[slnc 300]] One rule is: never throw anything away. [[slnc 300]] Then the new photo is refused.
+[[page]]
+The other common rule is: make room, by throwing out what nobody has used for the longest time. [[slnc 400]] It's called least recently used, or L R U. [[slnc 400]] Photo one is popular, someone has just looked at it, so it stays. [[slnc 300]] A few forgotten photos go. [[slnc 400]] And that is fine, because these are only copies. [[slnc 300]] The originals are still in the back room.
+"""
+speech = """
+In the real run, the first rule gives an O O M error. That means out of memory. [[slnc 400]] With the second rule, all three new photos fit, and the popular photo is still there.
+"""
+rows = { memory = "active ok" }
+console = [
+    ["noeviction (never throw anything away):", "bad"],
+    ["  adding photos until the memory is full", "muted"],
+    ["  next photo: OOM command not allowed  <- REFUSED", "bad"],
+    ["allkeys-lru (throw out the least recently used):", "ok"],
+    ["  photo 1 is looked at, the others are not", "muted"],
+    ["  3 new photos stored: true", "ok"],
+    ["  photo 1 still there: true", "ok"],
+    ["  some unused photos thrown out: true", "amber"],
+]
+
+[[act]]
+title = "The Power Goes Out"
+summary = "Kept in memory only, Ana's basket is gone after a crash; with the append-only file it comes back."
+detail = """
+Memory forgets when the power goes. Ana's basket, kept in memory only, is empty after a crash. With the append-only file, Redis also writes every change to disk, like a diary, and reads it back when it starts: the basket still holds 3 mugs. This project writes to disk on every change. The usual setting writes once a
+second, which is much faster and can lose about the last second. The other way is a snapshot, a photograph of everything taken now and then: small and quick to load, but whatever changed after the last photograph is lost. Many installations use both.
+"""
+figure = "power"
+figure_title = "What survives a power cut?"
+figure_speech = """
+Evening. The lights go out. [[slnc 400]] Redis keeps its notes in memory, and memory forgets when the power is gone. [[slnc 300]] Ana had three mugs in her basket. After the restart, the basket is empty. [[slnc 400]] For copies of prices, that's no problem. We fetch them again. [[slnc 300]] But Ana's basket was not a copy. [[slnc 200]] It lived only here.
+[[ask]]
+So Redis can also keep a diary, on disk. [[slnc 400]] Every change is written down, one after another. [[slnc 300]] After a restart, Redis reads the diary from the beginning, and does everything again. [[slnc 400]] The basket is back, with three mugs. [[slnc 400]] This diary is called the append only file.
+[[page]]
+There is a second way: a snapshot. [[slnc 300]] It is a photograph of all the notes, taken every few minutes. [[slnc 400]] It is small, and quick to load. But whatever happened after the last photograph is lost. [[slnc 400]] The diary loses very little, often about one second. [[slnc 300]] Many shops use both.
+"""
+ask = ["Memory forgets when the power is gone.", "Where could Redis write things down?"]
+ask_speech = "What would you do? [[slnc 300]] Memory forgets when the power is gone. So where could Redis write things down? [[slnc 3000]]"
+speech = """
+We really pulled the plug on two servers. [[slnc 300]] In memory only: gone. [[slnc 300]] With the diary: safe.
+"""
+rows = { disk = "active ok" }
+console = [
+    ["KEPT IN MEMORY ONLY:", "bad"],
+    ["  Ana's basket before: {mug=3}", "muted"],
+    ["  power cut, restart, basket after: {}  <- GONE", "bad"],
+    ["ALSO WRITTEN TO DISK (append-only file):", "ok"],
+    ["  Ana's basket before: {mug=3}", "muted"],
+    ["  power cut, restart, basket after: {mug=3}  <- SAFE", "ok"],
+]
+
+[[act]]
+title = "A Second Server"
+summary = "A replica follows the main server and answers reads; when the main server dies, the replica is promoted and the shop stays open."
+detail = """
+A diary helps after a restart, but the shop is closed until then, and a broken machine may not come back at all. So a second server follows the first and copies every change. It is called a replica. It can answer reads, but refuses writes. When the main server dies, the replica still knows the price, and once promoted it accepts writes.
+In this project it is promoted by hand. In real life Redis Sentinel, a small group of watchers, agrees that the main server is gone and promotes a replica. The replica is always slightly behind, so the last few changes can be lost.
+"""
+figure = "second"
+figure_title = "A copy that is ready to take over"
+figure_speech = """
+The diary saved the data. But while the server was down, the shop was closed. [[slnc 400]] And a machine can break for good. [[slnc 300]] So Maya adds a second server. [[slnc 300]] It follows the main one, and copies every change. [[slnc 300]] It's called a replica. [[slnc 400]] Shoppers can read from it as well, but only the main server accepts changes.
+[[page]]
+Then, the main server dies. [[slnc 500]] The replica still knows every price. [[slnc 300]] It can answer questions right away. But it cannot take new orders yet.
+[[page]]
+So we promote it. [[slnc 300]] The replica becomes the new main server, and the shop stays open. [[slnc 400]] In real life, nobody does this by hand at three in the morning. [[slnc 300]] A few watchers, called Redis Sentinel, keep an eye on the servers. When enough of them agree that the main one is gone, they promote the replica. [[slnc 400]] One warning. The replica is always a tiny step behind, so the very last changes can be lost.
+"""
+speech = """
+On real servers: the replica gives the same price, and refuses a write. [[slnc 400]] The main server dies. The replica still answers. [[slnc 300]] And after its promotion, a write says OK.
+"""
+rows = { copies = "active ok" }
+console = [
+    ["TWO SERVERS:", "ok"],
+    ["  write to the main server: price:kettle = 20", "muted"],
+    ["  read from the copy:       price:kettle = 20", "ok"],
+    ["  write to the copy:        READONLY  <- REFUSED", "amber"],
+    ["THE MAIN SERVER DIES:", "bad"],
+    ["  read from the copy:       price:kettle = 20", "ok"],
+    ["  promote the copy:         it is the main server now", "muted"],
+    ["  write to it:              OK", "ok"],
+]
+
+[[act]]
+title = "The Shop Outgrows One Server"
+summary = "A cluster shares 16384 slots between three servers; a key's checksum decides its slot, and a wrong server answers MOVED."
+detail = """
+Every copy holds everything, so copies do not make more room. To hold more, the data itself is divided, which is called sharding. Redis Cluster has 16384 numbered slots, shared between its servers. A checksum of the key, divided by 16384, leaves a remainder, and that is the slot: price:kettle is 4885, on the first server, and price:lamp is 8727, on the second.
+Ask the wrong server and it answers MOVED with the right address; real clients remember the map and go straight there. Commands that touch several keys need them in one slot, so only the part in braces is counted: basket:{ana} and recent:{ana} are both in slot 14585. In a real cluster every server also has its own replica.
+"""
+figure = "cluster"
+figure_title = "Sharing the notes between servers"
+figure_speech = """
+A year later, the shop is huge. All its notes no longer fit in one server. [[slnc 400]] More replicas won't help, because every replica holds everything. [[slnc 300]] The notes themselves have to be divided. [[slnc 300]] That is called sharding. [[slnc 500]] Imagine a wall of sixteen thousand, three hundred and eighty four numbered drawers. [[slnc 400]] Three servers share the wall, and each looks after about a third. [[slnc 300]] Together, they are a Redis Cluster.
+[[page]]
+Which drawer does a note go in? [[slnc 300]] The name decides. [[slnc 400]] Redis turns the name into a number, called a checksum. Then it divides by the number of drawers, and keeps the remainder. [[slnc 400]] Price kettle lands in drawer four thousand, eight hundred and eighty five. That is server one. [[slnc 300]] Price lamp lands in eight thousand, seven hundred and twenty seven. Server two. [[slnc 400]] The same name always gives the same drawer.
+[[page]]
+What if you ask the wrong server? [[slnc 400]] Say you ask server one about the lamp. [[slnc 300]] It answers: moved. And it tells you where to go. [[slnc 400]] Good programs remember the map, so next time they go straight to the right one.
+[[page]]
+And sometimes, notes belong together, like Ana's basket, and the things she looked at. [[slnc 400]] Put her name in curly braces, and Redis counts only that part. [[slnc 300]] Same name in the braces, same drawer.
+"""
+speech = """
+And here is a real cluster of three servers. [[slnc 300]] The kettle is accepted. [[slnc 300]] The lamp is answered with moved. And when we follow the directions, OK. [[slnc 300]] Ana's two notes share one slot. [[slnc 200]] Slot is the real word for our drawer.
+"""
+rows = { copies = "active ok" }
+console = [
+    ["WHICH SLOT (checksum, divided by 16384, keep the remainder):", "amber"],
+    ["  price:kettle  checksum  4885 -> slot  4885", "muted"],
+    ["  price:mug     checksum 53569 -> slot  4417", "muted"],
+    ["  price:lamp    checksum 57879 -> slot  8727", "muted"],
+    ["ASKING THE FIRST SERVER:", "amber"],
+    ["  SET price:kettle 20    -> OK", "ok"],
+    ["  SET price:lamp 40      -> MOVED 8727 127.0.0.1:7002", "bad"],
+    ["  following directions   -> OK", "ok"],
+    ["KEEPING ANA'S DATA TOGETHER:", "amber"],
+    ["  basket:{ana}  slot 14585", "ok"],
+    ["  recent:{ana}  slot 14585", "ok"],
+]
+
+[highlight]
+console_rose = ["WITHOUT", "BEFORE", "KEPT IN MEMORY", "noeviction", "THE MAIN SERVER DIES", "100 prices, asked one by one"]
+console_green = ["WITH REDIS", "AFTER", "ALSO WRITTEN", "allkeys-lru", "TWO SERVERS", "THE BASKET", "VISITORS", "A LINE OF", "100 prices, asked in one"]
+console_amber = ["TIME RUNS OUT", "RECENTLY", "BEST SELLERS", "A LOUDSPEAKER", "WHICH SLOT", "ASKING", "KEEPING"]
+
+# ------------------------------------------------------------------ the documents
+
+[docs.problem]
+scenario = """
+Maya's online shop sells kettles, mugs and lamps. Today is the big sale. Every page asks the database for the same few prices, many shoppers want the same few items, and the shop may not lose an order or close when a machine breaks.
+"""
+naive = """
+Ask the database every time, check the stock and then take from it, tell the packers once and hope, and run everything on one machine. Each of these works on a quiet day, and each fails on a busy one.
+"""
+deliver = [
+    "A product page that asks the database once and never keeps showing an old price.",
+    "Baskets, recently viewed products, visitor counts and best sellers, each in the shape that suits it.",
+    "A sale that never sells more than there is, with 100 shoppers at once.",
+    "Orders that are not lost when nobody is listening or a packer's computer stops.",
+    "Proof, against real servers, of what happens when memory is full, the power goes, a server dies, and one server is too small.",
+]
+
+[docs.prerequisites]
+required = ["Knowing what a website is. The video and the story need nothing else.", "To run the program: a computer with Docker running.", "To read the code: basic Java."]
+not_required = ["Any knowledge of Redis, databases or caching.", "Installing Redis. The program starts its own, and removes it.", "A cloud account."]
+install = ["Docker, running. The first run downloads the Redis image."]
+
+[docs.session]
+objectives = [
+    "explain to a friend what Redis is and when a shop would want it",
+    "choose between a plain value, a hash, a list, a set and a sorted set",
+    "spot a gap between looking and writing, and close it",
+    "say what is lost in a power cut and in a server failure, with each setting",
+    "explain how a cluster decides where a key lives",
+]
+walkthrough = """
+Tell the story in order and let each problem hurt before showing its fix. Stop at every question in the video and collect answers first. In the last lamp, have two people play Ana and Ben with one sheet of paper. In the power cut, ask which data was only a copy.
+"""
+exercises = [
+    "Change `SECONDS_TO_KEEP` to 5, open the kettle page, wait, and predict the number of database trips.",
+    "Add a \"recently viewed\" list of five products instead of three.",
+    "Limit each shopper to two kettles in the sale. Where must the check go, and why there?",
+    "Let two packers share ten orders, stop one of them halfway, and show that all ten are packed.",
+    "Work out the slot of `basket:{ben}` with `Slots`, and say which of the three servers holds it.",
+]
+
+[docs.explained]
+sentence = "Redis is a shared notepad in fast memory: programs store values under names, choose a shape that fits the job, and rely on each command being done completely before the next one starts."
+verdict = """
+Start small: a copy of what is read often, with a time limit, deleted when the original changes. Add the rest when the shop needs it. Decide what may be lost before choosing persistence and replicas, set a memory limit and a rule for a full memory, and keep Redis on a private network with a password.
+"""
+recognise = [
+    "`GET`, then a database call, then `SET` with an expiry: a cache.",
+    "`SET key value NX PX ...`: a lock.",
+    "`eval` with a short script: a decision that must not be interrupted.",
+    "Keys with `{braces}`: data that must stay together in a cluster.",
+]
+
+[spec]
+purpose = "Teach Redis from nothing to a cluster through one connected story, a sale day at a small online shop, with every shown result produced by real Redis servers."
+nongoals = ["Search, vectors, time series and the other extended features of Redis.", "Installing and running Redis in production.", "Benchmarks: the project counts trips and messages instead of measuring time, so results repeat."]
+problem = "Beginners meet Redis as a list of commands, without the problems that make each one necessary."
+roles = [["The product page and its cache", "`ProductPage`, `Warehouse`"], ["Shapes of data", "`Basket`, `Popularity`"], ["Selling safely", "`FlashSale`"], ["Orders", "`OrderLine`"], ["The rush", "`GuardedPage`"], ["The cluster", "`ShopCluster`, `Slots`"], ["Real servers in Docker", "`RedisServer`"], ["Entry point", "`ShopDay`"]]
+requirements = [
+    "The program's output equals `docs/expected-output.txt` on every run.",
+    "The hand-written slot sum equals the client library's and a real cluster's.",
+    "A sale of 10 items to 100 simultaneous shoppers sells exactly 10.",
+    "No container, volume or network is left behind.",
+    "Every result on a slide is a line the program printed. No version numbers, numbered parts or line numbers in the video.",
+]
+
+[[diagram]]
+name = "architecture-diagram"
+kind = "flow"
+title = "The shop with Redis"
+caption = "The page looks in Redis first and goes to the database only when it must. Packers take orders from a stream."
+prose = "Redis sits between the web pages and the slower parts. A second server follows it, and a file on disk brings the data back after a crash."
+nodes = [
+    { id = "shopper", label = "Shoppers", sub = "Ana, Ben and others", col = 0, row = 0, colour = "green" },
+    { id = "shop", label = "Shop pages", sub = "Java program", col = 1, row = 0, colour = "cyan" },
+    { id = "redis", label = "Redis", sub = "prices, baskets, stock, orders", col = 2, row = 0, colour = "amber", shape = "store" },
+    { id = "db", label = "Database", sub = "the real prices", col = 1, row = 1, colour = "client", shape = "store" },
+    { id = "copy", label = "Replica", sub = "follows, takes over", col = 3, row = 0, colour = "cyan", shape = "store" },
+    { id = "packers", label = "Packers", sub = "Sam and Rita", col = 2, row = 1, colour = "green" },
+    { id = "disk", label = "Append-only file", sub = "every change, on disk", col = 3, row = 1, colour = "accent", shape = "store" },
+]
+edges = [
+    { from = "shopper", to = "shop" }, { from = "shop", to = "redis", label = "look here first" }, { from = "shop", to = "db", label = "only on a miss" },
+    { from = "redis", to = "copy", label = "every change" }, { from = "redis", to = "packers", label = "orders" }, { from = "redis", to = "disk", dashed = true },
+]
+
+[[diagram]]
+name = "class-diagram"
+kind = "class"
+title = "The classes and what they do"
+caption = "Each class covers one part of the shop. RedisServer starts the real servers they talk to."
+nodes = [
+    { id = "day", label = "ShopDay", sub = ["run(): the whole day"], col = 1, row = 0, colour = "accent" },
+    { id = "page", label = "ProductPage", sub = ["price(product)", "changePrice(product, price)"], col = 0, row = 1, colour = "green" },
+    { id = "sale", label = "FlashSale", sub = ["takeOne()", "take(quantity)"], col = 1, row = 1, colour = "green" },
+    { id = "line", label = "OrderLine", sub = ["add, next, done", "takeOver(packer)"], col = 2, row = 1, colour = "green" },
+    { id = "guard", label = "GuardedPage", sub = ["price(product)"], col = 0, row = 2, colour = "green" },
+    { id = "shapes", label = "Basket, Popularity", sub = ["hash and list", "set and sorted set"], col = 1, row = 2, colour = "green" },
+    { id = "cluster", label = "ShopCluster, Slots", sub = ["ask(port, command)", "of(key): the slot"], col = 2, row = 2, colour = "cyan" },
+    { id = "server", label = "RedisServer", sub = ["start, crash, startAgain"], col = 2, row = 0, colour = "amber" },
+]
+edges = [ { from = "day", to = "page" }, { from = "day", to = "sale" }, { from = "day", to = "line" }, { from = "day", to = "server", label = "starts" } ]
+
+[[diagram]]
+name = "data-flow-diagram"
+kind = "flow"
+title = "How a price reaches the page"
+caption = "A hit ends at Redis. A miss goes on to the database and leaves a copy behind."
+nodes = [
+    { id = "ask", label = "Price wanted", sub = "price:kettle", col = 0, row = 0, colour = "green" },
+    { id = "look", label = "Look in Redis", sub = "GET", col = 1, row = 0, colour = "amber", shape = "ellipse" },
+    { id = "show", label = "Show the price", sub = "", col = 2, row = 0, colour = "green" },
+    { id = "db", label = "Ask the database", sub = "one trip", col = 1, row = 1, colour = "client", shape = "store" },
+    { id = "keep", label = "Keep a copy", sub = "SET, for 60 seconds", col = 2, row = 1, colour = "amber", shape = "ellipse" },
+]
+edges = [ { from = "ask", to = "look" }, { from = "look", to = "show", label = "hit" }, { from = "look", to = "db", label = "miss" }, { from = "db", to = "keep" }, { from = "keep", to = "show" } ]
+
+[[diagram]]
+name = "sequence-diagram"
+kind = "sequence"
+title = "An order that a packer never finished"
+participants = ["Shop", "Stream", "Sam", "Rita"]
+steps = [
+    ["Shop", "Stream", "add order 201"], ["Sam", "Stream", "next order, please"], ["Stream", "Sam", "order 201", "reply"],
+    ["note", "Sam", "his computer stops"], ["Rita", "Stream", "take over unfinished"], ["Stream", "Rita", "order 201", "reply"], ["Rita", "Stream", "finished"],
+]
+
+[animation]
+subtitle = "One busy day at Maya's online shop, from the first slow page to a shop that needs three servers."
+boxes = [
+    ["database", "Database", "complete and safe, but far away"],
+    ["redis", "Redis notes", "names and values in fast memory"],
+    ["shapes", "Shapes", "hash, list, set, sorted set"],
+    ["atomic", "One step", "DECR, scripts, locks"],
+    ["messages", "Messages", "loudspeaker and stream"],
+    ["memory", "Memory limit", "what goes when it is full"],
+    ["disk", "Diary on disk", "survives a power cut"],
+    ["copies", "More servers", "replica and cluster"],
+]
+
+# ------------------------------------------------------------------ the video
+
+[poster]
+headline = [["REDIS", "text"], ["EXPLAINED", "accent"]]
+taglines = [["One small shop, one very busy day", "gold"]]
+cards = [["FAST", "a notepad by the till", "bolt"], ["CORRECT", "never sold twice", "check"], ["SAFE", "survives a power cut", "pulse"], ["BIG", "many servers, one shop", "server"]]
+
+[[scene]]
+key = "01-poster"
+kind = "poster"
+title = "Redis Explained"
+narration = """Hello, and welcome. [[slnc 400]] This video explains Redis, from the very beginning. [[slnc 300]] It is presented by Jayasekhar Konduru. [[slnc 600]] You don't need to know anything about it yet. [[slnc 300]] We'll spend one busy day in a small online shop. [[slnc 300]] It starts with a page that is a little too slow. [[slnc 300]] By the end, the shop will have survived a rush of shoppers, a power cut, and a broken server. [[slnc 500]] And you'll know what Redis is, why so many websites use it, and how to use it well."""
+
+[[scene]]
+key = "shop"
+kind = "figure"
+title = "Maya's shop"
+body = "shop"
+narration = """
+Meet Maya. She runs an online shop, selling kettles, mugs and lamps. [[slnc 400]] When a shopper opens a page, the shop has to find the price. [[slnc 300]] The prices are kept in a database. [[slnc 300]] Think of it as a big stock book, in the back room. [[slnc 400]] It's complete, and it's safe. But every time someone asks a price, somebody has to walk to the back room and look it up. [[slnc 300]] Today is the big sale, and that walk is making the shop slow.
+[[page]]
+What would you do in a real shop? [[slnc 400]] You'd keep a notepad by the till, with the prices people ask about all day. [[slnc 500]] That notepad is Redis. [[slnc 400]] It doesn't replace the stock book. It holds a few things, close at hand, where you can read them in an instant.
+[[page]]
+So here is a simple definition. [[slnc 400]] Redis is a program that keeps notes in the computer's memory, which is much faster to reach than a disk. [[slnc 400]] Every note has a name, and you ask for it by that name. [[slnc 400]] And the notepad is shared. Every part of the shop can read it, and write on it. [[slnc 400]] Now, let's open the shop.
+"""
+
+[[scene]]
+key = "acts"
+kind = "acts"
+title = "The story"
+narration = "unused"
+
+[[scene]]
+key = "recap"
+kind = "figure"
+title = "The whole day in one picture"
+body = "recap"
+narration = """
+The shop is closed, and it's quiet. Let's walk through the day once more. [[slnc 500]] The page was slow, so we kept a copy close by. [[slnc 300]] The price changed, so we deleted the copy, and gave it a time limit. [[slnc 300]] And we met four shapes: a hash for the basket, a list for recent things, a set for visitors, and a sorted set for best sellers.
+[[page]]
+Then it got busy. [[slnc 300]] The last lamp was sold twice, so we looked and took in one step. [[slnc 300]] The big sale needed a script. [[slnc 300]] A hundred questions went into one pipeline. [[slnc 300]] And the orders waited in a stream, until they were packed.
+[[page]]
+Then things broke. [[slnc 300]] Everyone asked at once, so we used a lock. [[slnc 300]] Memory filled up, so we dropped what was least used. [[slnc 300]] The power failed, so we kept a diary. [[slnc 300]] A server died, so we had a second one. [[slnc 300]] And when one was too small, we shared the work in a cluster.
+"""
+
+[[scene]]
+key = "care"
+kind = "bullets"
+title = "Before You Use It for Real"
+body = ["✓ Give every copy a time limit", "✓ Set a memory limit, and a rule for when it is full", "✓ Decide what you can afford to lose", "✓ Use a password and a private network", "", "✗ Do not add it if your database is already fast enough"]
+narration = """Before you use Redis for real, some honest advice. [[slnc 400]] Give every copy a time limit. [[slnc 300]] Set a limit on memory, and choose the rule for when it is full. [[slnc 300]] Decide what you can afford to lose, before the power goes out. [[slnc 300]] And lock the door: use a password, and keep Redis on a private network, never open to the internet. [[slnc 500]] And if your database already answers quickly, you may not need Redis at all. [[slnc 300]] It is one more thing to look after."""
+
+[[scene]]
+key = "quiz"
+kind = "question"
+title = "Check yourself"
+body = ["The price changed. What happens to the copy?", "Two shoppers want the last lamp. What saves you?", "The power goes out. What brings the basket back?"]
+narration = """Now see what you remember. Pause the video if you like. [[slnc 500]] The price changed. What should happen to the copy? [[slnc 3000]] Two shoppers want the last lamp. What saves you? [[slnc 3000]] The power goes out. What brings the basket back? [[slnc 3000]]"""
+
+[[scene]]
+key = "answers"
+kind = "bullets"
+title = "The Answers"
+body = ["The copy: delete it, and the next visit writes a fresh one", "", "The last lamp: one atomic step, so there is no gap", "", "The basket: the append-only file, a diary on disk"]
+narration = """Here are the answers. [[slnc 400]] The copy is deleted, and the next visit writes a fresh one. [[slnc 500]] The last lamp is saved by taking it in one atomic step, with no gap between looking and taking. [[slnc 500]] And the basket comes back from the append only file, the diary on disk. [[slnc 500]] If you got all three, you have understood the heart of it."""
+
+[[scene]]
+key = "classes"
+kind = "classes"
+title = "Classes"
+narration = "unused"
+
+[[scene]]
+key = "outro"
+kind = "outro"
+title = "Thanks for Watching"
+body = ["The full program, written notes, diagrams and", "an animated walkthrough are in the repository.", "Try it: let the kettle's copy live for five seconds."]
+narration = """And that is Redis. [[slnc 400]] If you remember one sentence, make it this one. [[slnc 300]] Redis is a shared notepad in fast memory, that does one thing at a time. [[slnc 500]] The full program, written notes, diagrams, and an animated walkthrough are all in the repository. [[slnc 400]] Here is something to try. [[slnc 300]] Let the kettle's copy live for only five seconds, and count the trips to the database. [[slnc 500]] If this helped you, a like really helps other people find it. [[slnc 300]] Kindly subscribe to the channel, and share it with someone who is learning. [[slnc 400]] Thanks for watching!"""
+
+[classes]
+title = "The Code Behind the Shop"
+narration = """If you write programs, stay for a short look at the code. [[slnc 300]] If you don't, you already have the whole idea, and you can skip to the end. [[slnc 400]] The program is in Java, and each part of the shop is one small class."""
+
+[[class]]
+name = "ProductPage"
+what = "looks in Redis first"
+[[class.part]]
+title = "a hit, or a miss"
+code = """
+String price = redis.get(key);
+if (price != null) {
+    return price;                        // a hit
+}
+price = database.price(product);         // a miss
+redis.set(key, price, SetParams.setParams().ex(SECONDS_TO_KEEP));
+return price;
+"""
+speech = """This is the product page. [[slnc 300]] Get the note. If it is there, return it: a hit. [[slnc 300]] If not, ask the database, write the note with its time limit, and return the price. [[slnc 300]] That is caching, in a few lines."""
+
+[[class]]
+name = "FlashSale"
+what = "never sells more than there is"
+[[class.part]]
+title = "the script"
+code = """
+local left = tonumber(redis.call('GET', KEYS[1]))
+local wanted = tonumber(ARGV[1])
+if left < wanted then return 0 end
+redis.call('DECRBY', KEYS[1], wanted)
+return 1
+"""
+speech = """This is the script from the big sale. It is written in a small language called Lua, which Redis can run by itself. [[slnc 300]] Read how many are left. If that is fewer than wanted, return zero, for no. [[slnc 300]] Otherwise, take them, and return one, for yes."""
+
+[[class]]
+name = "OrderLine"
+what = "a stream of orders for the packers"
+[[class.part]]
+title = "take, finish, take over"
+code = """
+redis.xadd(KEY, StreamEntryID.NEW_ENTRY, Map.of("order", order));
+...
+redis.xack(KEY, TEAM, entry.getID());          // finished
+...
+return redis.xpending(KEY, TEAM).getTotal();   // not finished yet
+"""
+speech = """The line of orders uses the stream commands. They all begin with X. [[slnc 300]] X add puts an order in the line. [[slnc 300]] X ack is short for acknowledge. It is the packer saying: finished. [[slnc 300]] And X pending counts the orders that were taken, but never finished."""
+
+[[class]]
+name = "GuardedPage"
+what = "lets one shopper make the trip"
+[[class.part]]
+title = "the lock"
+code = """
+String won = redis.set(lock, me, SetParams.setParams().nx().px(LOCK_MILLIS));
+if (won != null) {
+    try {
+        return refill(key, product);
+    } finally {
+        redis.eval(UNLOCK, List.of(lock), List.of(me));   // only my own lock
+    }
+}
+Thread.sleep(20);                        // look again soon
+"""
+speech = """And this is the lock. [[slnc 300]] N X means: only if it is not there yet. P X is the time limit, in milliseconds. [[slnc 300]] Whoever wins refills the price, and then removes the lock. [[slnc 300]] The lock holds a private word, so nobody can remove someone else's by mistake. [[slnc 300]] Everyone else sleeps for a moment, and looks again."""
+
+[[class]]
+name = "Slots"
+what = "finds the drawer for a name"
+[[class.part]]
+title = "from a name to a drawer"
+code = """
+return checksum(hashedPart(key)) % COUNT;     // the remainder
+"""
+speech = """Finally, the drawer. [[slnc 300]] Take the part in the braces, or the whole name if there are none. [[slnc 300]] Work out the checksum. [[slnc 300]] And keep the remainder. [[slnc 300]] One line decides where every note in the cluster lives."""
