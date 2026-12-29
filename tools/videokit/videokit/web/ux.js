@@ -191,8 +191,8 @@
   for (var k = 0; k < N; k++) (function (k) {
     var b = document.createElement("button");
     b.type = "button";
-    b.textContent = String(k + 1);
-    b.title = "Step " + (k + 1) + ": " + titleOf(k);
+    b.textContent = titleOf(k);
+    b.title = titleOf(k);
     b.setAttribute("aria-label", b.title);
     b.addEventListener("click", function () { hidePredict(); jump(k); });
     timeline.appendChild(b);
@@ -242,7 +242,7 @@
     card = document.createElement("div");
     card.id = "vk-predict-card";
     card.setAttribute("role", "status");
-    card.innerHTML = "<b>Predict first.</b> Step " + (next + 1) + " is: <span></span><br>" +
+    card.innerHTML = "<b>Predict first.</b> Next comes: <span></span><br>" +
       "What do you expect to happen? Say it out loud, then reveal.";
     card.querySelector("span").textContent = titleOf(next);
     var reveal = document.createElement("button");

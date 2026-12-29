@@ -11,8 +11,8 @@
   if (!box || !STEPS.length) return;
 
   var pageOwnsAudio = !!document.getElementById("audio");
-  var current = null, step = -1, on = false;
-  try { on = localStorage.getItem("vk-narration") === "on"; } catch (e) {}
+  var current = null, step = -1, on = true;
+  try { on = localStorage.getItem("vk-narration") !== "off"; } catch (e) {}
 
   // Remember whichever clip the page (or this script) last started.
   var realPlay = HTMLMediaElement.prototype.play;
