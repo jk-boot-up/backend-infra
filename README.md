@@ -99,6 +99,14 @@ Folder: [`messaging/`](messaging/)
 
 - [Amazon SQS/SNS](messaging/sqs-sns/)
 
+### Small devices
+
+- [MQTT and Mosquitto](messaging/mosquitto/)
+
+### Message formats
+
+- [Avro and schemas](messaging/avro/)
+
 ## Search
 
 Folder: [`search/`](search/)
@@ -192,6 +200,10 @@ Folder: [`observability/`](observability/)
 
 - [Prometheus](observability/prometheus/)
 
+### Alarms
+
+- [Alertmanager](observability/alertmanager/)
+
 ### Dashboards
 
 - [Grafana](observability/grafana/)
@@ -221,6 +233,12 @@ Folder: [`security/`](security/)
 
 - [HashiCorp Vault](security/vault/)
 
+### The ideas behind it
+
+- [JWT](security/jwt/)
+- [OAuth2 and OpenID Connect](security/oauth2/)
+- [Mutual TLS](security/mutual-tls/)
+
 ## Storage
 
 Folder: [`storage/`](storage/)
@@ -242,20 +260,35 @@ Ideas that several of these technologies share, rather than technologies themsel
 
 ### Many servers
 
+- [Load balancing](concepts/load-balancing/)
 - [Sharding](concepts/sharding/)
 - [Replication](concepts/replication/)
 - [Consistent hashing](concepts/consistent-hashing/)
+
+### Agreeing with each other
+
+- [Consistency](concepts/consistency/)
+- [Leader election](concepts/leader-election/)
+- [Distributed locks](concepts/distributed-locks/)
+
+### Inside a database
+
+- [Transactions](concepts/transactions/)
+- [Indexes](concepts/indexes/)
 
 ### Speed and protection
 
 - [Caching patterns](concepts/caching-patterns/)
 - [Rate limiting](concepts/rate-limiting/)
+- [Backpressure](concepts/backpressure/)
 
-### Reliable changes
+### Reliable changes and messages
 
 - [Idempotency](concepts/idempotency/)
 - [Outbox](concepts/outbox/)
 - [Saga](concepts/saga/)
+- [Dead letter queues](concepts/dead-letter-queues/)
+- [Event sourcing and CQRS](concepts/event-sourcing/)
 
 ## Resilience
 
@@ -290,6 +323,7 @@ Folder: [`database-tools/`](database-tools/)
 
 ### Sharing connections
 
+- [HikariCP](database-tools/hikaricp/)
 - [PgBouncer](database-tools/pgbouncer/)
 
 ## Workflows
@@ -324,6 +358,10 @@ Folder: [`delivery/`](delivery/)
 
 - [Argo CD](delivery/argo-cd/)
 
+### Deliver now, open later
+
+- [OpenFeature](delivery/openfeature/)
+
 ## Load testing
 
 Folder: [`load-testing/`](load-testing/)
@@ -331,3 +369,19 @@ Folder: [`load-testing/`](load-testing/)
 ### Pretend customers
 
 - [k6](load-testing/k6/)
+
+## Testing backends
+
+Folder: [`testing/`](testing/)
+
+### A stand-in for another service
+
+- [WireMock](testing/wiremock/)
+
+### A bad network on purpose
+
+- [Toxiproxy](testing/toxiproxy/)
+
+### An agreement between two teams
+
+- [Pact](testing/pact/)

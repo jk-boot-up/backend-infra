@@ -88,4 +88,5 @@ Made later, and only when asked for.
 - The animation opens, plays, can be muted, and is readable in every theme. Each sound file is as long as its part of the picture.
 - What the narrator says is what the code really does.
 - No numbered parts are left, and every link in the documents works.
+- After a push, GitHub runs the quick tests of every changed project (`.github/workflows/tests.yml`). They have to be green.
 - The project is listed in the main `README.md` and in the `README.md` of its category, and the website is rebuilt (`python3 tools/sitekit/site.py`).
