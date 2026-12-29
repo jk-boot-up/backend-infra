@@ -15,6 +15,10 @@ A shoe shop lets customers search with a photo. A model has already turned each 
 | Only the summer shelf | partitions: search a part, not everything |
 | Sold out | deleting, and seeing it gone at once with strong consistency |
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 A large Milvus installation is a set of services with its own storage and message log. This project uses the "standalone" mode with everything in one container, for learning only. For a few hundred thousand vectors, [pgvector](../pgvector/) or [Qdrant](../qdrant/) is easier to run.

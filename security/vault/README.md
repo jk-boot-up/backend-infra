@@ -18,6 +18,10 @@ A theatre has many doors and many helpers. In the past, all keys hung on a nail 
 
 Vault runs in its developer mode with a made-up root token, and a small PostgreSQL stands for the theatre's ticket database.
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 The first secret is the hard one: how does a program prove who it is? In real use it shows something its platform gives it, such as a Kubernetes identity. The developer mode forgets everything when it stops and must never be used for real secrets.

@@ -15,6 +15,10 @@ Every till in a supermarket drops a small file with its latest receipts into a f
 
 Spark runs here inside the program, with two workers as threads. On a cluster the same questions run on many machines.
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 Spark works in small batches, so answers are usually seconds old, not milliseconds. If every event must be handled at once, look at [Flink](../flink/). The checkpoint folder is what makes a restart safe: never delete it while you still need the totals.

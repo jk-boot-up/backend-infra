@@ -8,6 +8,10 @@ Linked technologies have a folder in this repository. The ones marked "Planned" 
 
 Everything here is made for a computer with 8 GB of memory. Gradle, the programs and the tests have small heaps, and every server in Docker has a firm limit. Run one project at a time.
 
+## Animated stories
+
+Every project has a story you can watch and listen to: open `docs/animation.html` of a project in a browser. The narrator can be switched on and off, and there are light, medium and dark colours.
+
 ## Caching
 
 Folder: [`caching/`](caching/)
@@ -156,6 +160,21 @@ Folder: [`coordination/`](coordination/)
 ### Service discovery
 
 - [Consul](coordination/consul/)
+
+## Containers
+
+Folder: [`containers/`](containers/)
+
+### On one computer
+
+- [Docker](containers/docker/)
+- [Docker Compose](containers/docker-compose/)
+
+### On many computers
+
+- [Kubernetes](containers/kubernetes/), using k3s
+- [Helm](containers/helm/)
+- [OpenShift](containers/openshift/) (a page to read, no program)
 
 ## Observability
 

@@ -19,6 +19,10 @@ A museum lists everything it owns. A painting has a painter and a size, a dinosa
 
 The server runs as a replica set with a single member, because transactions and change streams need one. A real system has three.
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 "No fixed shape" does not mean "no planning". Decide what is read together and store it together. Data that grows without end, such as every visit ever, belongs in its own collection.

@@ -16,6 +16,10 @@ A city has one emergency number. Calls must reach the fire brigade, the police o
 | Is it safe? | the broker confirms that it has the message |
 | The wrong address | a message that fits no box comes back to the sender |
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 RabbitMQ removes a message once it has been dealt with. If you want to read old messages again, use a log such as [Kafka](../kafka/) or a RabbitMQ stream. Messages can arrive twice after a failure, so handling one twice must do no harm. Always limit the number of tries: a message that is handed back without end keeps every worker busy.

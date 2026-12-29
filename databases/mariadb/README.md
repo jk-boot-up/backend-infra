@@ -15,6 +15,10 @@ An office rents out flats. Rents change, and months later somebody always asks: 
 | Numbering the contracts | a sequence shared by two tables, so no number is used twice |
 | Asking while writing | `RETURNING` gives the new row back in the same step |
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 History grows with every change. In a real system, keep old versions in their own partition and delete them after a while. MariaDB and MySQL still share much of their SQL, but they are now separate databases, so test before you swap one for the other.

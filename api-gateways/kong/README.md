@@ -17,6 +17,10 @@ A small company sells weather data. The program that knows the weather is simple
 
 The weather program is a small web server inside the project; only Kong runs in Docker. All rules are in one file, [`weather.yaml`](src/main/resources/weather.yaml), and Kong needs no database.
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 The keys in the file are made up for this story. Real keys never belong in a file next to the code. Counting requests inside one Kong is quick, but with several Kongs each counts for itself unless they share a store such as [Redis](../../caching/redis/).

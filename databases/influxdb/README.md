@@ -17,6 +17,10 @@ A family wants to know where its electricity goes. Small meters on the oven, the
 
 This is InfluxDB 3 Core, which is asked in SQL. It keeps its data in memory here, and runs without a password because only this computer can reach it.
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 Labels are for things with few different values, such as the room or the machine. InfluxDB is for measurements: when you need joins, changes and transactions, use a relational database next to it, or [TimescaleDB](../timescaledb/) for both in one.

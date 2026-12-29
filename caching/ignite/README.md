@@ -16,6 +16,10 @@ An airline sells seats on a flight. The website wants to look up one seat very q
 
 This project uses one server so it runs on a laptop. With more servers, Ignite spreads the rows over them by their key.
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 This is Ignite 3, which was redesigned around SQL and transactions. Ignite 2 examples found on the web use a different API and will not work here.

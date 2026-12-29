@@ -82,7 +82,10 @@ public final class Cinema {
 
             story.moment("NOT NOW, LATER");
             Queue speaker = shop.createQueue("loudspeaker");
-            shop.createProducer().setDeliveryDelay(900).send(speaker, "the film starts in ten minutes");
+            // Its own context: Artemis keeps the delay for every later message sent through the same one.
+            try (JMSContext office = factory.createContext()) {
+                office.createProducer().setDeliveryDelay(900).send(speaker, "the film starts in ten minutes");
+            }
             try (JMSContext hall = factory.createContext(); JMSConsumer loud = hall.createConsumer(speaker)) {
                 story.say("the loudspeaker right now: " + (loud.receive(200) == null ? "silent" : "too early"));
                 story.say("a little later: " + loud.receiveBody(String.class, SOON));

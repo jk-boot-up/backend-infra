@@ -16,6 +16,10 @@ A farm has sensors in every field, pumps that can be asked a question, and a far
 | Handling each job once | acknowledging: what is not confirmed comes again |
 | The gate's last state | a key-value bucket that also remembers how it changed |
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 There are two promises to choose from. Plain NATS delivers at most once and keeps nothing. JetStream, which is part of the same server, stores messages and delivers at least once.

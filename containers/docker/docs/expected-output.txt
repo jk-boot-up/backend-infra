@@ -1,0 +1,37 @@
+== PACKING THE TRUNK ==
+  stage, puppets and play are packed: true
+
+== TWO TOWNS, ONE SHOW ==
+  north town sees: The Dragon and the Baker
+  south town sees: The Dragon and the Baker
+  both came out of the same trunk: true
+
+== ONE NEW LINE ==
+  the play has a second baker, parts packed anew: 1, parts used again: 2
+  east town sees: The Dragon and the Two Bakers
+  north town still sees: The Dragon and the Baker
+
+== SCRIBBLES ON THE STAGE ==
+  somebody draws on the stage in north town, still there: true
+  the same drawing in south town: false
+  north town opens a fresh trunk, still there: false
+
+== THE GUEST BOOK ==
+  a guest writes into the book, and that stage is taken down
+  the next stage opens the same book: What a dragon!
+
+== THE TICKET BOOTH ==
+  the booth in the same street asks for "theatre": The Dragon and the Baker
+  somebody in another street asks: nobody by that name
+
+== A GREEDY PUPPET ==
+  one puppet may use 16 MB and wants more and more, stopped by Docker: true
+  meanwhile, north town sees: The Dragon and the Baker
+
+== WHO IS IN CHARGE HERE? ==
+  the one on the stage is: puppeteer
+  changes the play while it is on: REFUSED
+
+== THE CURTAIN FALLS ==
+  Docker asks south town politely to stop, last words: the curtain falls
+  it ended well: true

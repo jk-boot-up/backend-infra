@@ -15,6 +15,10 @@ A music app wants an endless radio. Every song gets three numbers: how fast, how
 | Close enough? | a minimum score, so a bad match is not shown at all |
 | The song changes | updating facts without touching the vector |
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 Filtering after a search can leave you with nothing: the ten closest songs may all be forbidden. Qdrant looks at the condition while it searches. Real apps get their numbers from a model that has listened to the song.

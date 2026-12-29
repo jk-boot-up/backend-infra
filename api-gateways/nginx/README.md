@@ -17,6 +17,10 @@ A village bakery's website becomes famous overnight. One computer is no longer e
 
 The two computers are small web servers inside the program; only Nginx runs in Docker. The whole configuration is in [`bakery.conf`](src/main/resources/bakery.conf).
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 Sending a failed request again is only safe when doing something twice does no harm. Nginx does not repeat orders (POST) by itself, and that is good.

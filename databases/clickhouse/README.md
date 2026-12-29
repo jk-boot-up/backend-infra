@@ -15,6 +15,10 @@ A city lends out bicycles. Every ride is one row, and there are two million of t
 | A total that is always ready | a materialized view adds up new rides as they arrive |
 | One ride at a time | why many tiny inserts are a bad fit, and what they leave behind |
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 ClickHouse is made for adding and counting, not for changing single rows or for strict transactions. Many teams keep the daily work in [PostgreSQL](../postgres/) and copy it here for the questions.

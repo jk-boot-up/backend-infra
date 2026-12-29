@@ -15,6 +15,10 @@ A phone company has a help page. One customer writes "my screen is black", and t
 | Only for new phones | a filter on a property |
 | Two companies, one server | tenants: each sees only its own articles |
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 Weaviate can call a model to make the numbers for you. Here they are written by hand, so nothing is sent anywhere and you can see how the search decides.

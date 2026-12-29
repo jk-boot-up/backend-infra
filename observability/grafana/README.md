@@ -16,6 +16,10 @@ A big aquarium has a tank full of tropical fish. The keepers want one screen in 
 
 The water numbers come from Grafana's built-in test source, so nothing else is needed. In real use the source would be [Prometheus](../prometheus/), [Loki](../loki/) or a database.
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 A screen that lives in a file next to the code can be reviewed and repeated. One that was only clicked together is lost with the computer. A good screen answers one question; forty panels answer none.

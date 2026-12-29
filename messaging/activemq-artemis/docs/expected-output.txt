@@ -20,4 +20,4 @@
   a little later: the film starts in ten minutes
 
 == VIPS FIRST ==
-  they go in as: guest, another guest, the film's star
+  they go in as: the film's star, guest, another guest

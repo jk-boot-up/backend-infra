@@ -15,6 +15,10 @@ At an airport, passengers keep asking the information desk which gate their flig
 | The card is full | a size limit: the least useful answers go, the popular one stays |
 | How well did it go | hit and miss counts |
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 Caffeine lives inside one program. Two copies of your application have two separate caches, and both are empty after a restart. When several servers must share answers, use a cache such as [Redis](../redis/) as well or instead.

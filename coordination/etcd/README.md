@@ -14,6 +14,10 @@ Robots carry boxes in a warehouse. They read their orders from a shared notebook
 | An empty battery | a lease: the line vanishes when nobody renews it |
 | Two robots, one box | a transaction that checks and writes in one step |
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 etcd is for settings and agreements, a few gigabytes at most, and not for your business data. Old values are thrown away regularly, so do not use the history as an archive. A real installation has three or five servers.

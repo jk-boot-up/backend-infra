@@ -16,6 +16,10 @@ A city's metro network is a graph already: stations are the dots, tracks are the
 | The busiest crossing | counting connections |
 | "People who went here also went there" | a recommendation in one question |
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 Relational databases can answer these questions too, with joins on joins. A graph database is worth it when the connections are what you ask about, and when you do not know beforehand how many steps the answer needs.

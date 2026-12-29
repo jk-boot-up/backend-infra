@@ -16,6 +16,10 @@ A small clinic has a program for appointments. The people who run it want to see
 
 The clinic's program and the two listeners run here; only the Collector runs in Docker. Its rules are in [`collector.yaml`](src/main/resources/collector.yaml). Real listeners would be [Jaeger](../jaeger/), [Prometheus](../prometheus/) or [Loki](../loki/).
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 Best of all is not to record private data in the first place; the Collector is the second lock on the door. If the Collector is away, the program keeps working and only the news is lost.

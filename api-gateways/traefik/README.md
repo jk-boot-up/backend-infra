@@ -17,6 +17,10 @@ An office tower has a reception desk. Companies move in and out all the time, an
 
 The companies are small web servers inside the program; only Traefik runs in Docker. It watches a folder, and the program changes a file in it.
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 Traefik can also watch Docker or Kubernetes and find new programs by itself. For that it needs access to them, and access to Docker means control over the whole computer, so this project uses a folder instead. The password in this story is made up and only protects a page on your own computer.

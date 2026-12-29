@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  replicas: {{ .Values.sellers }}
+  selector:
+    matchLabels: { stand: {{ .Release.Name }} }
+  template:
+    metadata:
+      labels: { stand: {{ .Release.Name }} }
+      annotations:
+        menu: {{ .Values.flavour | sha256sum }}      # a new menu means new sellers
+    spec:
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: seller
+          image: busybox:1.38.0
+          command: ["httpd", "-f", "-p", "8080", "-h", "/menu"]
+          readinessProbe:
+            httpGet: { path: /, port: 8080 }
+            periodSeconds: 1
+          resources:
+            requests: { cpu: 5m, memory: 8Mi }
+            limits: { memory: 16Mi }
+          volumeMounts: [{ name: menu, mountPath: /menu }]
+      volumes:
+        - name: menu
+          configMap: { name: {{ .Release.Name }}-menu }

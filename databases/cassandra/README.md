@@ -18,6 +18,10 @@ A parcel company scans every parcel again and again on its way. Millions of scan
 
 This project uses one server so it runs on a laptop. A real cluster keeps three copies of each row and has no main server.
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 In a relational database you design tables first and ask later. In Cassandra you write down the questions first, then make one table for each.

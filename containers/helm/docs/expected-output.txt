@@ -1,0 +1,24 @@
+== WHAT IS IN THE RECIPE? ==
+  one short recipe writes for us: ConfigMap, Deployment, Service
+
+== THE FIRST STAND ==
+  the stand at the harbour sells: lemon
+
+== ANOTHER STAND, THE SAME RECIPE ==
+  the stand at the station sells: chocolate, sellers: 2
+  the harbour still sells: lemon, sellers: 1
+
+== A FLAVOUR NOBODY KNOWS ==
+  somebody writes "sardine": REFUSED, not in the recipe
+  the harbour still sells: lemon
+
+== A NEW FLAVOUR ==
+  the harbour now sells: vanilla, page in the diary: 2
+
+== THE GUESTS WANT LEMON BACK ==
+  back to page 1, the harbour sells: lemon
+  that is written down too, page in the diary: 3
+
+== SUMMER IS OVER ==
+  the station closes, pieces left behind: 0
+  stands still open: harbour

@@ -15,6 +15,10 @@ A night train has many computers: doors, heating, kitchen. Each writes a diary. 
 | Counting instead of reading | turning lines into numbers |
 | Following one passenger's call | one number that appears in every diary it touches |
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 Labels should be things with few values, such as the program or the coach type. A request number belongs in the line, not in a label. And a diary is no place for passwords or private data: what is written once is copied everywhere.

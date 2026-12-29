@@ -17,6 +17,10 @@ A ferry port has three control rooms. Only one may give orders to the ships. If 
 
 The control rooms are three separate connections inside one program. They use Curator, the usual Java library for ZooKeeper.
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 ZooKeeper is for small facts, not for data. In real use it runs on three or five servers and stays correct as long as most of them can talk to each other. A program that loses its connection must stop acting as leader until it is back.

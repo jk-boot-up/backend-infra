@@ -14,6 +14,10 @@ A small town must keep its old maps and papers for a hundred years. By law they 
 | The school brings its drawings | a link that allows one upload, without an account |
 | Moving house | the same program works with any storage that speaks S3 |
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 The company behind MinIO has stopped working on the free edition, and its official repository is archived. This project therefore starts [the fork kept alive by PGSTY](https://github.com/pgsty/silo), which is the same server with fixes. Think about that before you choose it for something new: because the language is S3, you can move to another storage, such as [Ceph](../ceph/) or RustFS, without rewriting your program.

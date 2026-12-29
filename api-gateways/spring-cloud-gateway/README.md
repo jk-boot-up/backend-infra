@@ -17,6 +17,10 @@ A music school has an app. Behind it are three programs: lessons, teachers and p
 
 Everything runs inside the program: the gateway is a Spring Boot application, and the three programs are small web servers.
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 A gateway like this fits teams that already use Spring and need rules in code. For plain routing and speed, a ready-made proxy such as [Nginx](../nginx/) or [Envoy](../envoy/) is less work. Never do slow work in a filter: it holds up every request.

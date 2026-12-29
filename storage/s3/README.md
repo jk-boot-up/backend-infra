@@ -17,6 +17,10 @@ A wedding photographer keeps every picture and every film. A laptop would be ful
 
 It runs against [Moto](https://github.com/getmoto/moto), a free stand-in for Amazon's services on your own computer. No Amazon account is needed, nothing leaves this computer, and nothing costs money.
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 The stand-in does not check passwords or links as strictly as Amazon does, so test access rules against the real thing. In S3 you pay for storing, for requests, and for sending data out. New buckets are private; keep it that way and share with signed links.

@@ -15,6 +15,10 @@ A town library puts its catalogue online. Readers want to search by any word, na
 | One book is lent | changing a single field of a document |
 | Not yet published | changes are visible after a commit |
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 Solr runs alone, as here, or as a cluster called SolrCloud that spreads an index over several servers with the help of [ZooKeeper](../../coordination/zookeeper/). Like other search engines, it should not hold the only copy of your data.

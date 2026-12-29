@@ -17,6 +17,10 @@ A small online game keeps its players in DynamoDB. Each player has a profile and
 
 It runs against DynamoDB Local, Amazon's own version for a developer's computer. No Amazon account is needed, nothing leaves this computer, and nothing costs money.
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 DynamoDB Local behaves like the real service for these commands, but not for speed, limits or price. In the real service you pay for what you read, so the difference between a query and a scan ends up on the bill.

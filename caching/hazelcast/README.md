@@ -16,6 +16,10 @@ A taxi company has three dispatch offices. Each office runs the same program, an
 
 The three offices are three real Hazelcast members inside one program, connected through this computer's own network address (127.0.0.1).
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 One backup means one member can vanish safely. If two vanish at the same moment, some entries are gone. The map lives in memory, so it does not replace a database.

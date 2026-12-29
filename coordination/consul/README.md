@@ -17,6 +17,10 @@ A food court has many kitchens. They open, close and move all the time. The wait
 
 The kitchens are small web servers inside the program; only Consul runs in Docker, in its developer mode.
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 A phone book is only as good as its checks: test what the service really needs. Programs should remember the last answer for a moment, so they keep working if Consul itself is away. In real use Consul runs on three or five servers, with access rules switched on.

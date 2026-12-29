@@ -50,5 +50,8 @@ Thumbs.db
 __pycache__/
 *.pyc
 
-# Narration clips for animated walkthroughs: rebuilt by tools/videokit
-**/docs/audio/
+# Narration clips of the animated stories are kept in git, so they can be heard right away.
+!**/docs/audio/*.m4a
+**/docs/audio/.cache.json
+# The longer Redis clips are rebuilt by tools/videokit
+caching/redis/docs/audio/

@@ -16,6 +16,10 @@ A second-hand shop has an old till program that nobody dares to change. It write
 
 Debezium runs here inside the program. Most teams run it as a Kafka connector, so that many programs can read the changes from [Kafka](../../messaging/kafka/).
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 The database keeps its diary until Debezium has read it. If Debezium is switched off for good, remove its replication slot, or the disk will slowly fill up. After a crash a change may arrive twice.

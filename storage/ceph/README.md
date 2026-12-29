@@ -17,6 +17,10 @@ A seed bank keeps a record of every plant in the world. It must survive broken d
 
 A whole Ceph cluster, normally many machines, runs here in one container and keeps everything in memory. The script that starts it is [`start-ceph.sh`](src/main/resources/start-ceph.sh).
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 Ceph is powerful and needs care: several machines, fast networks and people who know it. For one small server it is far too much. Three copies protect against broken disks, not against deleting something by mistake, so you still need backups.

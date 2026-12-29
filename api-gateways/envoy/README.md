@@ -17,6 +17,10 @@ An app shows train times. The team has written a new version and is a little afr
 
 The servers are small programs inside the project; only Envoy runs in Docker. The whole configuration is in [`envoy.yaml`](src/main/resources/envoy.yaml).
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 Trying again helps with short hiccups and hurts when a server is overloaded, because it adds even more work. So limit the number of tries, and always set a time limit. Envoy is also the messenger inside many service meshes, such as Istio.

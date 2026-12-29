@@ -15,6 +15,10 @@ Tickets for a big concert go on sale at noon. Thousands of fans arrive in the sa
 | Someone clicks too fast | a counter with a time limit, used as a rate limit |
 | Speaking Redis | the server answers the same commands as [Redis](../redis/) |
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 Most programs written for Redis work with Valkey without changes, but the two projects now add features separately. Check any newer command before you rely on it in both.

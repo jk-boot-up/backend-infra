@@ -19,6 +19,10 @@ A sports club has a booking app, a gym door and a cleaning robot. Nobody wants t
 
 Everything runs on your own computer. The members and passwords in [`club.json`](src/main/resources/club.json) are made up for this story.
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 Never build your own login if you can avoid it. A pass stays valid until it runs out, even after logging out, so make it short-lived. Checking a pass always means signature, issuer, audience and time, not only the name inside. This project starts Keycloak in its developer mode; a real one needs HTTPS and a database.

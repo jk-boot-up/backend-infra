@@ -16,6 +16,10 @@ A bank wants to stop card thieves while they are shopping, not a day later. Thie
 
 Flink runs here as a small cluster inside the program. In real use the same code is sent to a cluster of many machines.
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 "By the time of the payment" needs a rule for how long to wait for stragglers. Waiting longer means more complete answers, but later ones. That trade-off is yours to choose.

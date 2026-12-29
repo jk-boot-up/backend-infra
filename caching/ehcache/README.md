@@ -14,6 +14,10 @@ A travel money desk at a train station needs exchange rates. Head office sends t
 | The drawer is small | an entry limit in memory, and listeners that tell what was dropped |
 | Closing time | a disk tier that survives a restart, next to a memory-only cache that does not |
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 The disk tier is a cache, not a database. After a crash (instead of a normal close) Ehcache may throw the file away and start empty, so the real data must live somewhere else. Values on disk must be serializable.

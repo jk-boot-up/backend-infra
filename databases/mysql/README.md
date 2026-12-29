@@ -15,6 +15,10 @@ A pizza place takes orders online. Orders must belong to a real customer, ingred
 | Pizza of the week | ranking with a window function |
 | Finding one order | what an index changes, seen in the query plan |
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 A deadlock is not a bug in the database. Programs that lock more than one row should always take them in the same order, and be ready to try again.

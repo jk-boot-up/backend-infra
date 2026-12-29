@@ -16,6 +16,10 @@ A laundry shop has many washing machines and one owner, who cannot stand next to
 
 The shop's program runs here and publishes its numbers; only Prometheus runs in Docker. Its rules are in [`rules.yaml`](src/main/resources/rules.yaml).
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 Labels should have few different values. A label with every customer's name creates a new series for each of them and fills the memory. An alarm should tell about something people feel, such as "washes fail", not about every small number.

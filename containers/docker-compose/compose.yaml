@@ -1,0 +1,49 @@
+# The whole cafe in one file: who works here, who waits for whom, and which door is open.
+name: infra-cafe
+
+x-small: &small
+  image: busybox:1.38.0
+  init: true
+  mem_limit: 32m
+  memswap_limit: 32m
+  stop_grace_period: 2s
+
+services:
+  kitchen:
+    <<: *small
+    # The stove needs two seconds before the soup is ready.
+    command: ["sh", "-c", "mkdir -p /www && sleep 2 && echo 'hot soup' > /www/soup && exec httpd -f -p 8080 -h /www"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/soup"]
+      interval: 1s
+      timeout: 2s
+      retries: 30
+
+  waiter:
+    <<: *small
+    command: ["sh", "-c", "mkdir -p /www && hostname > /www/name && exec httpd -f -p 8080 -h /www"]
+    restart: on-failure
+    depends_on:
+      kitchen:
+        condition: service_healthy
+
+  till:
+    <<: *small
+    command: ["sh", "-c", "mkdir -p /www && echo \"$$MENU\" > /www/menu && exec httpd -f -p 8080 -h /www"]
+    environment:
+      MENU: ${MENU:-soup}
+    ports:
+      - "127.0.0.1::8080"        # the only door to the street, on a free port of this computer
+    volumes:
+      - book:/book
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/menu"]
+      interval: 1s
+      timeout: 2s
+      retries: 30
+    depends_on:
+      kitchen:
+        condition: service_healthy
+
+volumes:
+  book:

@@ -15,6 +15,10 @@ A cinema sells tickets online. The ticket printer, the snack bar and the newslet
 | Not now, later | a message with a delivery delay |
 | VIPs first | message priority |
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 JMS is a set of Java interfaces, so the same code runs with other brokers by changing the connection factory. Programs in other languages can reach Artemis through AMQP, MQTT or STOMP.

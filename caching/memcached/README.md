@@ -16,6 +16,10 @@ A recipe website has one page that everyone wants: the pancake recipe. Building 
 | Three servers | the client spreads the names over the servers |
 | One server stops | its pages are lost, the others stay, and the site only has to rebuild |
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 Memcached never writes to disk, has no copies and no data types beyond simple values. That is its strength: there is very little to go wrong. If you need more, look at [Redis](../redis/) or [Valkey](../valkey/).

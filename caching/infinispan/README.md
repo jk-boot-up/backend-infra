@@ -17,6 +17,10 @@ A small hotel chain has three front desks. Room prices are few and every desk ne
 
 The three desks are three real Infinispan members inside one program, connected through 127.0.0.1.
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 Replicated caches make reads fast everywhere, but every write goes to every member. Distributed caches grow with the number of members. That choice matters more than any other setting.

@@ -1,0 +1,27 @@
+== ONE FILE, ONE COMMAND ==
+  the cafe is open: kitchen, till, waiter
+
+== WHO WAITS FOR WHOM? ==
+  the stove needs 2 seconds, the till waited for it: true
+
+== CALLING BY NAME ==
+  the till calls "kitchen": hot soup
+
+== ONLY ONE DOOR TO THE STREET ==
+  a guest at the till reads the menu: soup
+  doors of the kitchen to the street: 0
+
+== LUNCH TIME ==
+  waiters now: 3
+  the name "waiter" leads to addresses: 3
+
+== A NEW MENU ==
+  the menu says: soup and cake
+  the till was replaced: true, the kitchen kept cooking: true
+
+== A WAITER FAINTS ==
+  he is back on his feet, times he was helped up: 1
+
+== CLOSING TIME ==
+  one command, still here: 0
+  the next morning, in the guest book: lovely cake

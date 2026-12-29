@@ -17,6 +17,10 @@ An online bookshop has a search box. Customers type "gardn", they type "cooking"
 | While you type | suggestions after the first letters |
 | Where is my new book? | a new document appears after a short refresh, not at once |
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 Elasticsearch is a search index, not the place to keep the only copy of your data. Keep the books in a database and copy them here. The server runs without a password because only this computer can reach it.

@@ -17,6 +17,10 @@ A zoo sells tickets at several tills. A doorman sends each visitor to a till. He
 
 The tills are small web servers inside the program; only HAProxy runs in Docker. The whole configuration is in [`zoo.cfg`](src/main/resources/zoo.cfg).
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 A health check should test what the server really needs, such as its database, but it must be cheap, because it runs all the time. Keeping visitors at one server makes life easier for old programs. New ones should keep the basket somewhere shared.

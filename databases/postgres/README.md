@@ -16,6 +16,10 @@ A small bank keeps its accounts in PostgreSQL. Money moves between people, two c
 | Notes of any shape | JSON inside a normal table, and how to search it |
 | Clerks share the letters | `SKIP LOCKED`: a safe work queue in a plain table |
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 An index makes reading faster and writing a little slower, so add one for the questions you really ask. PostgreSQL uses one main server for writing; copies can help with reading.

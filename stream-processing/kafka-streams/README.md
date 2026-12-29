@@ -16,6 +16,10 @@ A city has several car parks. Each barrier reports "in" or "out" to [Kafka](../.
 
 The windows use the time written in each event, so the story gives the same result at any speed.
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 The totals live in a small store next to the program, and every change is also written to Kafka. That is why a new computer can take over. To handle more events, start the same program again: Kafka shares the partitions between the copies.

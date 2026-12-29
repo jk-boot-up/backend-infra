@@ -17,6 +17,10 @@ A bakery takes orders on its website. The oven takes them from a line, one after
 
 It runs against [Moto](https://github.com/getmoto/moto), a free stand-in for Amazon's services on your own computer. No Amazon account is needed, nothing leaves this computer, and nothing costs money.
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 A normal queue may now and then deliver a message twice or out of order, so handling one twice must do no harm. The time a message stays hidden has to be longer than the work takes. A stand-in is good for learning and tests, but check limits and permissions against the real service.

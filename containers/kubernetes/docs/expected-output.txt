@@ -1,0 +1,24 @@
+== THE WISH ==
+  written down: three lamps, burning now: 3
+
+== A LAMP GOES OUT ==
+  one lamp falls into the sea, a little later burning: 3
+  lamps with a new name: 1
+
+== ONE NAME FOR ALL OF THEM ==
+  ships only know "coast", 60 looks were answered by lamps: 3
+
+== A STORM IS COMING ==
+  the wish is changed to five, burning now: 5
+
+== A NEW COLOUR, WITHOUT DARKNESS ==
+  the lamps are exchanged one by one, the light is now: green
+  a ship looked all the time, more than 50 times: true, dark moments: 0
+
+== A BROKEN DELIVERY ==
+  the new lamps cannot be lit, old ones still burning: 5
+  back to the last good ones, burning now: 5
+
+== A LAMP THAT IS STUCK ==
+  it stands there but gives no light, new starts: 1
+  burning now: 5

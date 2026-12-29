@@ -1,0 +1,54 @@
+# The wish: three lamps, always burning. Kubernetes keeps comparing it with what is really there.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: light
+data:
+  colour: white
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lamp
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: lamp }
+  strategy:
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 0 }     # a new lamp burns before an old one goes out
+  template:
+    metadata:
+      labels: { app: lamp }
+    spec:
+      terminationGracePeriodSeconds: 5
+      containers:
+        - name: lamp
+          image: busybox:1.38.0
+          command: ["sh", "-c"]
+          args:
+            - |
+              mkdir -p /tmp/www && echo "$HOSTNAME $COLOUR" > /tmp/www/index.html
+              trap 'sleep 1; exit 0' TERM          # finish what was already asked
+              httpd -f -p 8080 -h /tmp/www & wait
+          env:
+            - name: COLOUR
+              valueFrom: { configMapKeyRef: { name: light, key: colour } }
+          ports: [{ containerPort: 8080 }]
+          resources:
+            requests: { cpu: 5m, memory: 8Mi }
+            limits: { memory: 16Mi }
+          readinessProbe:                          # may ships look at this lamp?
+            httpGet: { path: /, port: 8080 }
+            periodSeconds: 1
+          livenessProbe:                           # is it stuck, and needs a new start?
+            httpGet: { path: /, port: 8080 }
+            periodSeconds: 1
+            failureThreshold: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: coast
+spec:
+  selector: { app: lamp }
+  ports: [{ port: 80, targetPort: 8080 }]

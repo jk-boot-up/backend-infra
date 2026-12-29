@@ -17,6 +17,10 @@ A food delivery app writes down everything that happens to an order: placed, coo
 | All or nothing | a transaction: a careful reader never sees events that were taken back |
 | The new team | reading from the very beginning, long after the fact |
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 Order is only promised inside one partition, so choose the key with care: here it is the order number. A group can have no more working members than the topic has partitions. Events are kept for a set time or size, not forever, unless you say so.

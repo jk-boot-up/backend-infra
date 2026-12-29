@@ -15,6 +15,10 @@ A website offers holiday homes. Guests want something near the beach, with a poo
 | Prices at a glance | averages for each town |
 | Rebuilding without closing | a second index, and a name that is moved in one step |
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 OpenSearch and [Elasticsearch](../elasticsearch/) still look alike, but they are separate projects with separate client libraries. Never let programs use an index by its real name: an alias makes later changes painless.

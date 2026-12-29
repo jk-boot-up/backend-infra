@@ -1,0 +1,4 @@
+apiVersion: v2
+name: stand
+description: One ice cream stand
+version: 1.0.0

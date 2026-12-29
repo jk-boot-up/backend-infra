@@ -16,6 +16,10 @@ An animal clinic sends out messages all day: a dog has arrived, a cat needs a pi
 | A reminder for later | delayed delivery |
 | What happened this morning? | going back to the beginning of a subscription |
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 Pulsar keeps serving and storing apart, in two kinds of servers, so each can grow on its own. That is powerful and also more to run. This project uses the all-in-one "standalone" mode, which is for learning only.

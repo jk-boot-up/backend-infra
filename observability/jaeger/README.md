@@ -16,6 +16,10 @@ Someone orders flowers. The order goes to the shop, the shop asks the stock room
 
 The program records the steps with OpenTelemetry, the common way to do it, and sends them to Jaeger. The steps have made-up times, so the story is the same every day. While it runs in your own project, Jaeger also has a web page that draws the pictures.
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 Keeping every trace of a busy website is expensive. Most teams keep a small share of the normal ones and all of the slow or broken ones. A trace may contain names or addresses, so decide what is recorded.

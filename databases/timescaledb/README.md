@@ -15,6 +15,10 @@ A greenhouse measures its temperature every minute, in four rooms. After a month
 | Packing old days away | compression, with the size before and after |
 | Forgetting on purpose | old pieces are dropped at once instead of deleting rows |
 
+## Watch
+
+[The animated story](docs/animation.html) tells all of this in moving pictures, with a narrator you can switch on and off, in light, medium or dark colours. Download the project and open the file in a browser.
+
 ## Good to know
 
 Everything from [PostgreSQL](../postgres/) still works here, including joins with normal tables. Deleting old rows one by one is slow in any database; dropping a whole piece is almost free, and that is the main reason to cut the table by time.
