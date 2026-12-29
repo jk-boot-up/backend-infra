@@ -1,0 +1,19 @@
+== TWO SPEEDS ==
+  picked every minute: 5 baskets, pressed every minute: 3
+  after 1 hour: 123 baskets on the pile, the oldest waited 24 minutes
+  after 4 hours: 483 baskets on the pile, the oldest waited 96 minutes
+  after 8 hours: 963 baskets on the pile, the oldest waited 192 minutes
+
+== A FULL PILE MEANS STOP ==
+  room for 20 baskets, then the pickers pause: 20 on the pile, the oldest waited 6 minutes
+
+== NOT ONE BASKET LESS ==
+  juice from the endless pile: 1440 baskets, with the small pile: 1440 baskets
+  still fresh on the tree: 943 baskets
+
+== OR THROW THE OLDEST AWAY ==
+  the pickers cannot stop: 1440 baskets pressed, 943 thrown away
+
+== THE PRESS SAYS HOW MANY ==
+  it asks for 3 baskets at a time, and gets: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  asked for 12, picked 12, nothing is waiting anywhere

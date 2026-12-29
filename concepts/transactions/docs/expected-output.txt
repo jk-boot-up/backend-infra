@@ -1,0 +1,28 @@
+== BOTH OR NEITHER ==
+  6 jars are wanted, 5 are there: the shelf says no, so the money goes back too
+  honey 5, cash 100
+
+== HALF-DONE WORK ==
+  Rosa has 5 jars in her hands, but nobody has paid yet
+  a seller who sees everything: 0, a seller who sees finished work: 5
+  the customer changes his mind, honey on the shelf: 5
+
+== THE SAME QUESTION, TWO ANSWERS ==
+  always the newest:     Tom counts 5, Rosa sells 2, Tom counts 3
+  one frozen moment:     Tom counts 5, Rosa sells 2, Tom counts 5
+
+== THE LAST ONE WRITES OVER IT ==
+  both read 5, Rosa sells 2, Tom sells 1, the database says: 4  <- WRONG
+  Tom may only write if nobody was faster, rows changed: 0
+  he reads again and tries again, the database says: 2
+
+== ONE DOG MUST STAY AWAKE ==
+  Bello sees 2 awake and lies down, Luna sees 2 awake and lies down
+  awake now: 0  <- NOBODY GUARDS THE BEES
+  Bello holds the list while he decides, Luna has to wait: true
+  then Luna sees 1 awake, and stays awake
+
+== EACH WAITS FOR THE OTHER ==
+  Rosa holds honey and wants candles, Tom holds candles and wants honey
+  the database sends one of them back to begin again: true, honey left: 3
+  both take the honey first, sent back: 0, honey left: 3

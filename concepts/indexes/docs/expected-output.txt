@@ -1,0 +1,22 @@
+== LOOK AT EVERY CARD ==
+  ticket 7777: 1 card, 200 pages read
+
+== A SORTED LIST ON THE SIDE ==
+  ticket 7777: 1 card, 3 pages read
+
+== TWO WORDS IN THE RIGHT ORDER ==
+  hats of day 120, list sorted by kind and day: 3 cards, 3 pages read
+  everything of day 120, the same list does not help: 30 cards, 200 pages read
+
+== THE ANSWER IS ALREADY THERE ==
+  on which days were gloves lost? with the cards: 1000 cards, 211 pages read
+  the list alone knows it:                        1000 cards, 11 pages read
+
+== ALMOST EVERYTHING IS AN UMBRELLA ==
+  all umbrellas, through the list: 6000 cards, 261 pages read
+  all umbrellas, without the list: 6000 cards, 200 pages read
+
+== EVERY LIST HAS ITS PRICE ==
+  one new thing comes in, no list: 1 place to write
+  one new thing comes in, 2 lists: 3 places to write
+  the cabinet has 200 pages, the lists need 200 more

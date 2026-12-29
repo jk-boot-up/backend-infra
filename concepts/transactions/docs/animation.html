@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transactions: the story, animated</title>
+<style>
+  :root { color-scheme: dark; --bg:#0f172a; --deep:#020617; --card:#1e293b; --line:#475569; --text:#e2e8f0; --soft:#a3b1c6;
+          --accent:#a78bfa; --button:#7c3aed; --ok:#34d399; --bad:#f87171; --amber:#fbbf24; }
+  :root[data-theme=light] { color-scheme: light; --bg:#f4f6fb; --deep:#ffffff; --card:#ffffff; --line:#b4bfcf; --text:#0f172a; --soft:#475569;
+          --accent:#6d28d9; --button:#6d28d9; --ok:#047857; --bad:#c0262d; --amber:#a15c07; }
+  :root[data-theme=medium] { color-scheme: dark; --bg:#2b3648; --deep:#202a3a; --card:#3a475d; --line:#6b7c98; --text:#f1f5f9; --soft:#c3cede;
+          --accent:#c4b5fd; --button:#7c3aed; --ok:#5eead4; --bad:#fca5a5; --amber:#fcd34d; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:20px; background:var(--bg); color:var(--text); font-family:-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:1060px; margin:0 auto; }
+  h1 { font-size:1.5rem; margin:0 0 4px; }
+  .sub { color:var(--soft); margin:0 0 14px; }
+  #steps { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+  button { font:inherit; font-size:.9rem; color:var(--text); background:var(--card); border:1px solid var(--line); border-radius:8px; padding:9px 15px; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  #steps button { font-size:.78rem; padding:5px 11px; border-radius:999px; color:var(--soft); }
+  #steps button.seen { color:var(--text); }
+  #steps button[aria-current] { background:var(--button); border-color:var(--button); color:#fff; }
+  #stage { display:block; width:100%; height:auto; max-height:58vh; background:var(--deep); border:1px solid var(--line); border-radius:12px; }
+  .track { height:4px; background:var(--card); border-radius:4px; margin:8px 0 12px; overflow:hidden; }
+  .track i { display:block; height:100%; width:0; background:var(--accent); }
+  #say { font-size:1.12rem; line-height:1.6; min-height:6.4em; margin:0 0 12px; color:var(--soft); }
+  #say span.now { color:var(--text); font-weight:600; }
+  .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:14px; }
+  #play { background:var(--button); border-color:var(--button); color:#fff; min-width:104px; }
+  #sound { min-width:128px; }
+  #theme { margin-left:auto; display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  #theme button { border:0; border-radius:0; padding:9px 13px; }
+  #theme button[aria-pressed=true] { background:var(--button); color:#fff; }
+  #note { color:var(--soft); font-size:.82rem; margin:0 0 12px; }
+  #note:empty { display:none; }
+  .out { background:var(--deep); border:1px solid var(--line); border-radius:12px; padding:12px 16px; min-height:9em; }
+  .out h2 { font-size:.8rem; font-weight:600; color:var(--soft); margin:0 0 6px; }
+  .out pre { margin:0; font:.86rem/1.55 ui-monospace,"SF Mono",Menlo,monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .out pre .bad { color:var(--bad); }
+  .keys { color:var(--soft); font-size:.8rem; }
+  .box rect { fill:var(--card); stroke:var(--line); stroke-width:2; }
+  .box.ok rect { stroke:var(--ok); } .box.bad rect { stroke:var(--bad); } .box.amber rect { stroke:var(--amber); } .box.hot rect { stroke:var(--accent); }
+  .box .icon { font-size:28px; } .box .name { fill:var(--text); font-size:17px; font-weight:700; } .box .memo { fill:var(--soft); font-size:14.5px; }
+  .box.ok .memo { fill:var(--ok); } .box.bad .memo { fill:var(--bad); } .box.amber .memo { fill:var(--amber); }
+  .box.down rect { stroke:var(--bad); stroke-dasharray:7 6; } .box.down .icon, .box.down .name { opacity:.4; }
+  .cross { stroke:var(--bad); stroke-width:4; stroke-linecap:round; }
+  .road { stroke:var(--line); stroke-width:2; stroke-dasharray:2 7; stroke-linecap:round; }
+  .pill rect { fill:var(--accent); } .pill text { fill:var(--deep); font-size:14.5px; font-weight:700; }
+  .pill.ok rect { fill:var(--ok); } .pill.bad rect { fill:var(--bad); } .pill.amber rect { fill:var(--amber); }
+  svg text { text-anchor:middle; font-family:-apple-system,"Segoe UI",Roboto,sans-serif; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Transactions</h1>
+  <p class="sub">A beekeeper's shop, two sellers, and one shelf of honey.</p>
+  <div class="controls">
+    <button id="back">Back</button>
+    <button id="play">▶ Play</button>
+    <button id="next">Next</button>
+    <button id="again">Replay this part</button>
+    <button id="sound" aria-pressed="true">🔊 Sound on</button>
+    <span id="theme" role="group" aria-label="Colours"><button data-theme="light">Light</button><button data-theme="medium">Medium</button><button data-theme="dark">Dark</button></span>
+  </div>
+  <div id="steps" aria-label="Parts of the story"></div>
+  <svg id="stage" viewBox="0 0 1000 440" role="img" aria-label="The story as a moving picture"></svg>
+  <div class="track"><i id="bar"></i></div>
+  <p id="say"></p>
+  <p id="note" role="status"></p>
+  <div class="out"><h2>What the real program prints</h2><pre id="out"></pre></div>
+  <p class="keys">Keys: space plays and pauses, left and right change the part, M turns the sound on or off.</p>
+</div>
+<script>
+(function () {
+"use strict";
+var STORY = {"nodes":[{"id":"rosa","col":0.0,"row":0.0,"icon":"👩‍🌾","name":"Rosa"},{"id":"tom","col":0.0,"row":2.0,"icon":"🧑‍🌾","name":"Tom"},{"id":"shelf","col":1.0,"row":1.0,"icon":"🍯","name":"Honey shelf"},{"id":"cash","col":2.0,"row":0.0,"icon":"💶","name":"Cash box"},{"id":"dogs","col":2.0,"row":2.0,"icon":"🐕","name":"Dogs"}],"steps":[{"title":"Both or Neither","say":["A customer wants six jars of honey. Rosa puts the money into the cash box first, and then she goes to the shelf.","But there are only five. So the shelf says no.","What about the money? It goes back too. Either both things happen, or neither of them. That is a transaction."],"at":[0.3,10.79,16.07],"len":27.87,"do":[{"k":">","who":["rosa","cash"],"label":"60 euros","tone":"","t":0.3,"d":1.5},{"k":">","who":["rosa","shelf"],"label":"6 jars, please","tone":"","t":1.8,"d":1.5},{"k":">","who":["shelf","rosa"],"label":"only 5","tone":"bad","t":10.79,"d":1.5},{"k":">","who":["cash","rosa"],"label":"60 euros back","tone":"ok","t":16.07,"d":1.5},{"k":"=","who":["cash"],"label":"100, as before","tone":"ok","t":17.57,"d":1.5},{"k":"=","who":["shelf"],"label":"5, as before","tone":"ok","t":17.57,"d":1.5}],"out":["  6 jars are wanted, 5 are there: the shelf says no, so the money goes back too","  honey 5, cash 100"],"outAt":16.07},{"title":"Half-Done Work","say":["Rosa takes all five jars into her hands, but the customer has not paid yet. How many are left?","If Tom could see half-done work, he would say: the honey is sold out.","Then the customer changes his mind, and it was never true. So normally, others see only work that is finished."],"at":[0.3,9.23,15.49],"len":26.2,"do":[{"k":">","who":["shelf","rosa"],"label":"5 jars","tone":"amber","t":0.3,"d":1.5},{"k":">","who":["shelf","tom"],"label":"0 jars?","tone":"bad","t":9.23,"d":1.5},{"k":">","who":["rosa","shelf"],"label":"5 jars back","tone":"","t":15.49,"d":1.5},{"k":">","who":["shelf","tom"],"label":"5 jars","tone":"ok","t":16.99,"d":1.5}],"out":["  Rosa has 5 jars in her hands, but nobody has paid yet","  a seller who sees everything: 0, a seller who sees finished work: 5","  the customer changes his mind, honey on the shelf: 5"],"outAt":15.49},{"title":"The Same Question, Two Answers","say":["Tom counts the honey for his weekly list. Five. In between, Rosa sells two. Tom counts again, and now there are three. His list no longer adds up.","So Tom can ask for a frozen moment. For him, time stands still until his list is finished."],"at":[0.3,16.63],"len":27.19,"do":[{"k":">","who":["shelf","tom"],"label":"5 jars","tone":"","t":0.3,"d":1.5},{"k":">","who":["shelf","rosa"],"label":"2 jars","tone":"","t":1.8,"d":1.5},{"k":">","who":["shelf","tom"],"label":"3 jars?","tone":"bad","t":3.3,"d":1.5},{"k":"=","who":["tom"],"label":"a frozen moment","tone":"ok","t":16.63,"d":1.5},{"k":">","who":["shelf","tom"],"label":"still 5","tone":"ok","t":16.63,"d":1.5}],"out":["  always the newest:     Tom counts 5, Rosa sells 2, Tom counts 3","  one frozen moment:     Tom counts 5, Rosa sells 2, Tom counts 5"],"outAt":16.63},{"title":"The Last One Writes Over It","say":["Now both sell at the same time. Both read: five jars. Rosa sells two, and writes: three. Tom sells one, and writes: four.","Four? Three jars are gone, so there should be two. Tom has written over Rosa's work.","So Tom adds a small condition. Write this, but only if nobody has been faster than me.","He reads again, and tries again. Now it is right."],"at":[0.3,14.82,23.92,32.62],"len":39.59,"do":[{"k":">","who":["shelf","rosa"],"label":"5","tone":"","t":0.3,"d":1.5},{"k":"+","who":["shelf","tom"],"label":"5","tone":"","t":0.3,"d":1.5},{"k":">","who":["rosa","shelf"],"label":"now 3","tone":"","t":1.8,"d":1.5},{"k":">","who":["tom","shelf"],"label":"now 4","tone":"bad","t":3.3,"d":1.5},{"k":"=","who":["shelf"],"label":"says 4, but has 2","tone":"bad","t":14.82,"d":1.5},{"k":">","who":["tom","shelf"],"label":"only if unchanged","tone":"ok","t":23.92,"d":1.5},{"k":">","who":["shelf","tom"],"label":"somebody was faster","tone":"amber","t":25.42,"d":1.5},{"k":">","who":["tom","shelf"],"label":"now 2","tone":"ok","t":32.62,"d":1.5},{"k":"=","who":["shelf"],"label":"2, correct","tone":"ok","t":34.12,"d":1.5}],"out":["  both read 5, Rosa sells 2, Tom sells 1, the database says: 4  <- WRONG","  Tom may only write if nobody was faster, rows changed: 0","  he reads again and tries again, the database says: 2"],"outAt":32.62},{"title":"One Dog Must Stay Awake","say":["Two dogs guard the bees, and one of them must always stay awake. Bello looks: two are awake, so I can sleep. Luna looks at the same moment, and thinks the same.","Each of them followed the rule. And still, nobody guards the bees. They changed different things, so nobody noticed.","The answer: while Bello decides, he holds the list. Luna has to wait, and then she sees that only one is awake."],"at":[0.3,15.0,26.53],"len":38.03,"do":[{"k":">","who":["dogs","rosa"],"label":"Bello: 2 are awake","tone":"","t":0.3,"d":1.5},{"k":"+","who":["dogs","tom"],"label":"Luna: 2 are awake","tone":"","t":0.3,"d":1.5},{"k":"=","who":["dogs"],"label":"both asleep!","tone":"bad","t":1.8,"d":1.5},{"k":"=","who":["dogs"],"label":"Bello holds the list","tone":"amber","t":26.53,"d":1.5},{"k":">","who":["dogs","tom"],"label":"Luna: only 1 is awake","tone":"ok","t":26.53,"d":1.5},{"k":"=","who":["dogs"],"label":"Luna stays awake","tone":"ok","t":28.03,"d":1.5}],"out":["  Bello sees 2 awake and lies down, Luna sees 2 awake and lies down","  awake now: 0  <- NOBODY GUARDS THE BEES","  Bello holds the list while he decides, Luna has to wait: true","  then Luna sees 1 awake, and stays awake"],"outAt":26.53},{"title":"Each Waits for the Other","say":["Rosa holds the honey, and wants the candles. Tom holds the candles, and wants the honey. Both wait. For ever.","The database sees this, and sends one of them back to begin again. So your program must be ready to try again.","And it is even better if both always take the honey first. Then nobody can block the other."],"at":[0.3,11.64,21.88],"len":31.08,"do":[{"k":">","who":["shelf","rosa"],"label":"the honey","tone":"","t":0.3,"d":1.5},{"k":"=","who":["tom"],"label":"has the candles","tone":"","t":1.8,"d":1.5},{"k":">","who":["tom","shelf"],"label":"the honey, please","tone":"bad","t":1.8,"d":1.5},{"k":"=","who":["rosa"],"label":"wants the candles","tone":"bad","t":3.3,"d":1.5},{"k":">","who":["shelf","tom"],"label":"please begin again","tone":"amber","t":11.64,"d":1.5},{"k":"=","who":["rosa"],"label":"honey first","tone":"ok","t":21.88,"d":1.5},{"k":"=","who":["tom"],"label":"honey first","tone":"ok","t":21.88,"d":1.5}],"out":["  Rosa holds honey and wants candles, Tom holds candles and wants honey","  the database sends one of them back to begin again: true, honey left: 3","  both take the honey first, sent back: 0, honey left: 3"],"outAt":21.88},{"title":"What to Remember","say":["Together, or not at all. That is the easy part.","The difficult part is working at the same time. Think about what the other one may do, between your reading and your writing."],"at":[0.3,5.71],"len":16.56,"do":[{"k":">","who":["rosa","shelf"],"label":"both","tone":"ok","t":0.3,"d":1.5},{"k":"+","who":["rosa","cash"],"label":"or neither","tone":"ok","t":0.3,"d":1.5},{"k":">","who":["shelf","tom"],"label":"read","tone":"","t":5.71,"d":1.5},{"k":">","who":["tom","shelf"],"label":"write, if unchanged","tone":"ok","t":7.21,"d":1.5}],"out":[],"outAt":5.71}]};
+var $ = function (id) { return document.getElementById(id); };
+var NS = "http://www.w3.org/2000/svg", svg = $("stage"), W = 1000, H = 440, BW = 196, BH = 104;
+var steps = STORY.steps, step = 0, t = 0, playing = false, last = 0, seen = {};
+var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// ---------- memory of the viewer's choices ----------
+function recall(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
+function keep(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+var sound = recall("story-sound", "on") === "on";
+var THEMES = ["light", "medium", "dark"], theme = recall("story-theme", window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+
+if (THEMES.indexOf(theme) < 0) theme = "dark";
+
+// ---------- sound: always plays along, the button only mutes it ----------
+// A clip that is missing is replaced by a plain clock.
+var clip = new Audio(), hasClip = false;
+clip.preload = "auto";
+clip.addEventListener("error", function () { hasClip = false; $("note").textContent = "The sound files are not here. Make them with: tools/animkit/animkit.sh build <project>"; });
+function load(i) { hasClip = true; $("note").textContent = ""; clip.src = "audio/step-" + (i + 1) + ".m4a"; clip.muted = !sound; }
+function startClip() {
+  if (!hasClip) return;
+  try { clip.currentTime = t; } catch (e) {}
+  var p = clip.play(), mine = clip.src;
+  if (p) p.catch(function (e) {
+    if (clip.src !== mine || e.name === "AbortError") return;
+    if (e.name === "NotAllowedError") pause(); else hasClip = false;
+  });
+}
+
+// ---------- the picture ----------
+function el(name, attrs, parent, text) {
+  var e = document.createElementNS(NS, name);
+  for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+var maxCol = 0, maxRow = 0, at = {}, boxes = {};
+STORY.nodes.forEach(function (n) { maxCol = Math.max(maxCol, n.col); maxRow = Math.max(maxRow, n.row); });
+STORY.nodes.forEach(function (n) {
+  at[n.id] = { x: maxCol ? 122 + n.col * (W - 244) / maxCol : W / 2, y: maxRow ? 76 + n.row * (H - 152) / maxRow : H / 2 };
+});
+var roads = el("g", {}, svg), boxLayer = el("g", {}, svg), pills = el("g", {}, svg);
+function wrap(text, size) {
+  var lines = [""];
+  text.split(" ").forEach(function (w) {
+    var i = lines.length - 1;
+    if (lines[i] && (lines[i] + " " + w).length > size) lines.push(w); else lines[i] += (lines[i] ? " " : "") + w;
+  });
+  return lines;
+}
+STORY.nodes.forEach(function (n) {
+  var g = el("g", { "class": "box", transform: "translate(" + at[n.id].x + "," + at[n.id].y + ")" }, boxLayer);
+  el("rect", { x: -BW / 2, y: -BH / 2, width: BW, height: BH, rx: 12 }, g);
+  el("text", { "class": "icon", y: -17 }, g, n.icon);
+  el("text", { "class": "name", y: 8 }, g, n.name);
+  var memo = [el("text", { "class": "memo", y: 27 }, g), el("text", { "class": "memo", y: 44 }, g)];
+  var cross = el("path", { "class": "cross", d: "M" + (BW / 2 - 28) + " " + (-BH / 2 + 12) + "l14 14m0 -14l-14 14" }, g);
+  boxes[n.id] = { g: g, memo: memo, cross: cross };
+});
+function edge(a, b) {               // where the line from a to b leaves a's box
+  var dx = b.x - a.x, dy = b.y - a.y, s = Math.min(BW / 2 / Math.abs(dx || 1e-6), BH / 2 / Math.abs(dy || 1e-6));
+  return { x: a.x + dx * s, y: a.y + dy * s };
+}
+
+// Everything on the picture follows from (step, time), so pausing and jumping are always right.
+function stateAt(s, time) {
+  var st = { shown: {}, down: {}, memo: {}, moves: [], roads: [], hot: {} };
+  for (var i = 0; i <= s; i++) {
+    st.memo = {};
+    steps[i].do.forEach(function (a) {
+      if (i === s && a.t > time) return;
+      if (a.k === "-") { a.who.forEach(function (w) { delete st.shown[w]; }); return; }
+      a.who.forEach(function (w) { st.shown[w] = true; });
+      if (a.k === "!") a.who.forEach(function (w) { st.down[w] = true; });
+      if (a.k === "^") a.who.forEach(function (w) { delete st.down[w]; });
+      if (a.k === "=") st.memo[a.who[0]] = a;
+      if (i === s && ">+x".indexOf(a.k) >= 0) {
+        st.roads.push(a);
+        var p = (time - a.t) / a.d;
+        if (p < 1 || (a.k === "x" && p < 1.8)) st.moves.push({ a: a, p: p });
+        else if (p < 1.4 && a.k !== "x") st.hot[a.who[1]] = true;
+      }
+    });
+  }
+  return st;
+}
+var known = {};
+function firstSeen() {              // the moment each box appears, so it fades in only once
+  known = {};
+  steps.forEach(function (s, i) { s.do.forEach(function (a) {
+    if (a.k === "-") { a.who.forEach(function (w) { delete known[w]; }); return; }
+    a.who.forEach(function (w) { if (!known[w]) known[w] = { s: i, t: a.t }; });
+  }); });
+}
+firstSeen();
+function draw() {
+  var s = steps[step], st = stateAt(step, t);
+  STORY.nodes.forEach(function (n) {
+    var b = boxes[n.id], k = known[n.id], shown = n.id in st.shown, m = st.memo[n.id];
+    b.g.style.opacity = !shown ? 0 : k && k.s === step ? Math.min(1, Math.max(0, (t - k.t) / 0.4)) : 1;
+    b.g.setAttribute("class", "box " + (st.down[n.id] ? "down" : m && m.tone ? m.tone : st.hot[n.id] ? "hot" : ""));
+    b.cross.style.display = st.down[n.id] ? "" : "none";
+    var lines = m ? wrap(m.label, 25) : [];
+    b.memo[0].textContent = lines[0] || ""; b.memo[1].textContent = lines.slice(1).join(" ");
+  });
+  roads.textContent = ""; pills.textContent = "";
+  st.roads.forEach(function (a) {
+    var A = at[a.who[0]], B = at[a.who[1]], p = edge(A, B), q = edge(B, A);
+    el("line", { "class": "road", x1: p.x, y1: p.y, x2: q.x, y2: q.y }, roads);
+  });
+  st.moves.forEach(function (m) {
+    var a = m.a, A = at[a.who[0]], B = at[a.who[1]], blocked = a.k === "x";
+    var p = Math.min(m.p, blocked ? 0.5 : 1), e = blocked ? p : p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    if (calm) e = 0.5;
+    var x = A.x + (B.x - A.x) * e, y = A.y + (B.y - A.y) * e, w = a.label.length * 8 + 26;
+    x = Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, x));
+    var stuck = blocked && m.p >= 0.5;
+    if (stuck && !calm) x += Math.sin((m.p - .5) * 40) * 5 * Math.max(0, 1 - (m.p - .5) * 1.6);
+    var g = el("g", { "class": "pill " + (stuck ? "bad" : a.tone), transform: "translate(" + x + "," + y + ")" }, pills);
+    el("rect", { x: -w / 2, y: -16, width: w, height: 32, rx: 16 }, g);
+    el("text", { y: 5 }, g, (stuck ? "✗ " : "") + a.label);
+  });
+  // the words, with the sentence being spoken in bold
+  var now = 0;
+  s.at.forEach(function (x, i) { if (t >= x) now = i; });
+  [].forEach.call($("say").children, function (c, i) { c.className = i === now && t < s.len - 0.05 ? "now" : ""; });
+  $("bar").style.width = 100 * Math.min(1, t / s.len) + "%";
+  $("out").style.visibility = t >= s.outAt ? "visible" : "hidden";
+}
+
+// ---------- moving through the story ----------
+function open(i) {
+  step = i; seen[i] = true;
+  var s = steps[i], say = $("say"), out = $("out");
+  say.textContent = "";
+  s.say.forEach(function (x) { var c = document.createElement("span"); c.textContent = x + " "; say.appendChild(c); });
+  out.textContent = "";
+  s.out.forEach(function (x) {
+    var c = document.createElement("span");
+    c.textContent = x.replace(/^ {2}/, "") + "\n";
+    if (/REFUSED|<-|SORRY|sorry, taken|too late|CLOSED/.test(x)) c.className = "bad";
+    out.appendChild(c);
+  });
+  if (!s.out.length) out.textContent = "Nothing yet in this part.";
+  [].forEach.call($("steps").children, function (b, k) {
+    b.className = seen[k] ? "seen" : "";
+    if (k === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+  });
+  $("back").disabled = i === 0; $("next").disabled = i === steps.length - 1;
+  clip.pause(); load(i);
+}
+function labels() {
+  $("play").textContent = playing ? "❚❚ Pause" : "▶ Play";
+  $("sound").textContent = sound ? "🔊 Sound on" : "🔇 Sound off";
+  $("sound").setAttribute("aria-pressed", String(sound));
+  [].forEach.call($("theme").children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.theme === theme)); });
+  document.documentElement.setAttribute("data-theme", theme);
+}
+function play() {
+  if (t >= steps[step].len) t = 0;
+  playing = true; last = performance.now(); startClip(); labels(); requestAnimationFrame(tick);
+}
+function pause() { playing = false; clip.pause(); labels(); draw(); }
+function go(i, from) {              // while paused, a part is shown finished
+  if (i < 0 || i >= steps.length) return;
+  open(i); t = playing || from === 0 ? 0 : steps[i].len;
+  if (playing) { last = performance.now(); startClip(); }
+  draw();
+}
+var frame = 0;
+function tick(now) {
+  if (!playing) return;
+  var id = ++frame, dt = Math.min(0.25, Math.max(0, (now - last) / 1000)), len = steps[step].len;
+  last = now;
+  if (hasClip && !clip.paused && clip.readyState > 1) t = Math.max(t, clip.currentTime);
+  else if (!hasClip || clip.ended) t += dt;
+  if (t >= len - 0.03) {
+    if (step < steps.length - 1) go(step + 1, 0);
+    else { t = len; pause(); return; }
+  }
+  draw();
+  requestAnimationFrame(function (n) { if (id === frame) tick(n); });
+}
+steps.forEach(function (s, i) {
+  var b = document.createElement("button");
+  b.textContent = s.title; b.onclick = function () { go(i); };
+  $("steps").appendChild(b);
+});
+$("play").onclick = function () { if (playing) pause(); else play(); };
+$("back").onclick = function () { go(step - 1); };
+$("next").onclick = function () { go(step + 1); };
+$("again").onclick = function () { t = 0; if (playing) startClip(); else play(); };
+$("sound").onclick = function () { sound = !sound; clip.muted = !sound; keep("story-sound", sound ? "on" : "off"); labels(); };
+[].forEach.call($("theme").children, function (b) { b.onclick = function () { theme = b.dataset.theme; keep("story-theme", theme); labels(); }; });
+document.addEventListener("keydown", function (e) {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === " ") { e.preventDefault(); $("play").click(); }
+  else if (e.key === "ArrowLeft") go(step - 1);
+  else if (e.key === "ArrowRight") go(step + 1);
+  else if (e.key === "m" || e.key === "M") $("sound").click();
+});
+window.story = { state: function () { return { step: step, t: t, playing: playing, sound: sound, muted: clip.muted, hasClip: hasClip, clipTime: clip.currentTime }; } };
+open(0); t = steps[0].len; labels(); draw();
+})();
+</script>
+</body>
+</html>

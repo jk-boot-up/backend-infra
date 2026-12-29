@@ -1,0 +1,23 @@
+== ONE AFTER THE OTHER ==
+  served: A 10, B 10, C 10, longest wait: 0 minutes
+
+== SOME VISITORS TAKE LONGER ==
+  taking turns:      served A 10, B 10, C 10, longest wait: 36 minutes
+  the shortest line: served A 12, B 9, C 9, longest wait: 0 minutes
+
+== A FASTER CLERK ==
+  the same number for everybody: served A 15, B 15, longest wait: 14 minutes
+  two turns for the fast clerk:  served A 20, B 10, longest wait: 1 minute
+
+== A CLERK GOES HOME ==
+  nobody looks: 10 of 30 stand at a closed counter
+  the doorman looks: served A 15, B 0, C 15
+
+== BACK TO THE SAME CLERK ==
+  Mrs Rossi comes twice, the same clerk has her papers: true
+  her clerk is ill, the next one has her papers: false
+
+== MANY DOORS, ONE OLD BOARD ==
+  30 people come in at once, and the board is a minute old
+  everybody to the shortest line on the board: 30 run to the same counter
+  the better one of two picked by chance: at most 6 at the same counter

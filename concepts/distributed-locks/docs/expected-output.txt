@@ -1,0 +1,22 @@
+== NOBODY ASKS ==
+  Ada turns it to Saturn, Ben turns it to Mars, Ada takes a photo of: Mars
+
+== ONE KEY ON THE HOOK ==
+  Ada has the key, Ben gets one: false
+  Ada gives it back, Ben gets one: true
+
+== THE KEY IS IN THE SNOW ==
+  Ada loses it on the way home, Ben gets one a day later: false
+  a key for 30 minutes only, Ben gets one after 29: false, after 30: true
+
+== ADA FALLS ASLEEP ==
+  Ada sleeps for 40 minutes, Ben has the key now, Ada wakes up and still thinks it is her turn
+  Ben wanted Mars, his photo shows: Jupiter
+
+== A NUMBER ON EVERY KEY ==
+  Ada has key 1, Ben has key 2
+  the telescope listens to Ada: false, Ben's photo shows: Mars
+
+== NOT YOUR KEY ==
+  Ada clears the hook although Ben is working, Cleo gets a key: true  <- TWO AT ONCE
+  the hook looks at the number first, it accepts Ada's old key: false, Cleo gets a key: false

@@ -16,7 +16,7 @@ LINK = re.compile(r"\[([^\]]+)\]\(([a-z-]+/[a-z0-9-]+)/\)")
 
 def project(path):
     """What a card needs to know about one project."""
-    readme = re.sub(r"<!--.*?-->", "", (ROOT / path / "README.md").read_text(), flags=re.S).strip()
+    readme = re.sub(r"```.*?```", "", (ROOT / path / "README.md").read_text(), flags=re.S).strip()
     idea = next(l for l in readme.splitlines()[1:] if l.strip() and not l.startswith(("#", "!", "|", "-")))
     story = ROOT / path / "docs/animation.story"
     scene = re.search(r"^sub (.+)$", story.read_text(), re.M) if story.exists() else None

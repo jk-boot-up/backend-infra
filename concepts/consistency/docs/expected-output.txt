@@ -1,0 +1,23 @@
+== ONE CHOIR, TWO BOARDS ==
+  hill 8 o'clock, valley 8 o'clock
+
+== BETTER NO ANSWER ==
+  the road is full of snow, the hill wants 9 o'clock on both boards: false
+  hill 8 o'clock, valley 8 o'clock, they still agree
+
+== BETTER AN OLD ANSWER ==
+  the hill writes it on its own board: hill 9 o'clock, valley 8 o'clock
+  everybody gets an answer, but not everybody gets the same one
+
+== THE SNOW MELTS ==
+  meanwhile the valley wrote something too: hill 9 o'clock, valley 6 o'clock
+  the later notice wins: hill 6 o'clock, valley 6 o'clock, the wish of the hill is lost
+  the list of singers is put together: [Ana, Ben]
+
+== READ WHAT YOU WROTE ==
+  Nina writes 5 o'clock on the hill, walks down, and reads: 6 o'clock
+  she says 'I have seen notice 5 already': not yet, please wait
+
+== ASK MORE THAN HALF ==
+  three boards, write on 2, ask 1: the newest notice is missed in 3 of 9 cases
+  three boards, write on 2, ask 2: the newest notice is missed in 0 of 9 cases

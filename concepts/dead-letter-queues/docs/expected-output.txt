@@ -1,0 +1,21 @@
+== ONE PARCEL STOPS EVERYTHING ==
+  the robot has no address, and is tried again and again: 60 tries in an hour
+  repaired: [bear], all others wait behind it
+
+== COME BACK LATER ==
+  pauses between the tries: 2, 4, 8 minutes
+  the glue came after 6 minutes, repaired: [bear, train, doll, duck]
+
+== A TABLE ON THE SIDE ==
+  four tries are enough, on the side table: [robot (no address, tries: 4)]
+
+== SOME THINGS NEVER GET BETTER ==
+  no glue: try again. No address: do not even try. On the side table: [robot (no address, tries: 1)]
+  work on the bench: 9 tries before, 7 now
+
+== SOLVED, AND BACK IN THE LINE ==
+  somebody finds the address, repaired: [bear, train, doll, duck, robot]
+  on the side table: []
+
+== NOBODY LOOKS AT THE TABLE ==
+  the web form forgets every address, on the side table: 40, alarm: true

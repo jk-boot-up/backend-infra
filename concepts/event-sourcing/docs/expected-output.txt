@@ -1,0 +1,29 @@
+== ONLY THE RESULT ==
+  the slate says {Ida=2, Max=1, Zoe=1}
+  why does Ida have 2 points? The slate does not know
+
+== WRITE DOWN WHAT HAPPENED ==
+  in the notebook: Ida beat Max
+  in the notebook: Max beat Zoe
+  in the notebook: Ida beat Zoe
+  in the notebook: Zoe beat Ida
+  Ida against Bob, who is no member: refused, lines in the notebook: 7
+
+== COUNT IT AGAIN ==
+  the board, counted from the notebook: {Ida=2, Max=1, Zoe=1}
+  somebody wipes the board, count again: {Ida=2, Max=1, Zoe=1}
+
+== A NEW QUESTION ==
+  nobody thought of this before, but the notebook knows it: {Ida beat Max=1, Ida beat Zoe=1, Max beat Zoe=1, Zoe beat Ida=1}
+
+== THE BOARD IS A LITTLE LATE ==
+  Max has just won, the board still says: {Ida=2, Max=1, Zoe=1}
+  a moment later:                         {Ida=2, Max=2, Zoe=1}
+
+== A MISTAKE STAYS IN THE BOOK ==
+  Zoe never won that game, a new line says so: {Ida=2, Max=2, Zoe=0}
+  the wrong line is still there: Zoe beat Ida
+
+== A PHOTO SAVES TIME ==
+  years later, from the beginning: 5010 lines to read
+  from last night's photo: 1 line to read, the same result: true

@@ -1,0 +1,26 @@
+== NO GUIDE YET ==
+  Bea raises her hand: 5 of 5 votes, needed: 3, the guide is [Bea]
+
+== THE GUIDE IS SILENT ==
+  nobody hears Bea any more, Dora is the first who has waited long enough: true
+  this was round 2
+
+== TWO HANDS AT ONCE ==
+  Emil is asleep, Ali gets 2 votes, Cem gets 2, needed: 3, so nobody leads
+  both wait, each for as long as a dice says: Ali 9 seconds, Cem 8 seconds
+  Cem asks again first and wins: true
+
+== THE BRIDGE BREAKS ==
+  Ali and Bea are on one side, three are on the other side
+  the three elect Cem: true
+  Bea tries it too, with only Ali there: false
+
+== THE OLD GUIDE COMES BACK ==
+  Ali heard nothing of it, so for a moment two think they lead: [Ali, Cem]
+  Ali says 'follow me' for round 1, the others already know round 2: [Cem]
+
+== WHY FIVE AND NOT FOUR ==
+  3 climbers: 2 votes needed, 1 may be missing
+  4 climbers: 3 votes needed, 1 may be missing
+  5 climbers: 3 votes needed, 2 may be missing
+  6 climbers: 4 votes needed, 2 may be missing
