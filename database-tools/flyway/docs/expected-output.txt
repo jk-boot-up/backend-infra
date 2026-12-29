@@ -1,0 +1,37 @@
+== CHANGED BY HAND ==
+  the office computer: [id, name, phone]
+  the pool computer:   [id, name]  <- SOMEBODY FORGOT
+
+== CHANGE NOTES ==
+  notes carried out: 3
+    1 members
+    2 phone number
+    3 first members
+  the office computer: [id, name, phone]
+
+== A NEW COMPUTER ==
+  an empty database reads the same notes: 3
+  both tables are the same: true
+
+== NOTHING TO DO ==
+  start the program again, notes carried out: 0
+
+== SOMEBODY REWRITES A NOTE ==
+  note 2 was changed after it was carried out: refused
+  the reason has to do with: its checksum
+
+== A NOTE WITH A MISTAKE ==
+  note 4 says "membr" instead of "member": stopped
+  correct the note, tidy up, try again: 1
+  the pool computer: [id, name, phone, birthday]
+
+== WITHOUT CLOSING THE CLUB ==
+  first only add: [id, name, phone, first_name, last_name]
+  the old program still finds: [Ida Berg, Paul Lind]
+  the new program finds:      [Berg, Lind]
+  days later, take the old one away: [id, phone, first_name, last_name]
+
+== A TABLE WITHOUT NOTES ==
+  a table is already here, but no notes: Flyway does not dare
+  tell it "this is how it looks after note 1", then carry on: 2
+  members: [Ida Berg, Paul Lind, Rosa Falk]

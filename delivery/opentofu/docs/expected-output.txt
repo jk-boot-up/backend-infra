@@ -1,0 +1,32 @@
+== A PLAN ON PAPER ==
+  what would happen: add 4, change 0, take away 0
+  on the field: []
+
+== BUILD IT ==
+  on the field: [kitchen, tent-1, tent-2, tent-3]
+  plates the kitchen needs: 12
+
+== NOTHING TO DO ==
+  the same plan again: nothing to do
+
+== ONE MORE TENT ==
+  ask for 4 tents: add 2, change 0, take away 1
+  on the field: [kitchen, tent-1, tent-2, tent-3, tent-4]
+  ask for 100 tents: refused, the field is too small
+
+== THE STORM ==
+  a tent is blown away, on the field: [kitchen, tent-1, tent-3, tent-4]
+  the plan notices it: add 1, change 0, take away 0
+  repaired: [kitchen, tent-1, tent-2, tent-3, tent-4]
+
+== THE LOST NOTEBOOK ==
+  without its notebook, tofu knows of nothing: add 5, change 0, take away 0  <- BUT IT IS ALL THERE
+  the notebook is back: nothing to do
+
+== A SECOND CAMP ==
+  the same plan, by the sea: [kitchen, tent-1, tent-2]
+  the first camp has not changed: 5 things on the field
+
+== PACK UP ==
+  the summer is over, on the field: []
+  by the sea, they stay a little longer: 3 things on the field

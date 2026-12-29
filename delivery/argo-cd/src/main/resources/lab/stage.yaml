@@ -1,0 +1,36 @@
+# The rules first: this project may only read one place in git, and only build in one namespace.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: theatre
+  namespace: argocd
+spec:
+  sourceRepos:
+    - git://drawings.argocd.svc.cluster.local/stage
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: stage
+  clusterResourceWhitelist:
+    - {group: "", kind: Namespace}
+---
+# What Argo CD is told: the drawing is in git, the stage is the namespace "stage", and they must be the same.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: stage
+  namespace: argocd
+spec:
+  project: theatre
+  source:
+    repoURL: git://drawings.argocd.svc.cluster.local/stage
+    targetRevision: main
+    path: .
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: stage
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="trains" author="nora">
+        <createTable tableName="train">
+            <column name="id" type="int" autoIncrement="true">
+                <constraints primaryKey="true"/>
+            </column>
+            <column name="name" type="varchar(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="built" type="int"/>
+        </createTable>
+    </changeSet>
+
+    <!-- In some branches of the museum, somebody has already made this table by hand. -->
+    <changeSet id="visitors" author="nora">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="visitor"/>
+            </not>
+        </preConditions>
+        <createTable tableName="visitor">
+            <column name="name" type="varchar(100)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="practice trains" author="tom" context="practice">
+        <insert tableName="train">
+            <column name="name" value="Toy Train"/>
+            <column name="built" valueNumeric="2020"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="weight" author="tom">
+        <addColumn tableName="train">
+            <column name="tons" type="int"/>
+        </addColumn>
+    </changeSet>
+
+    <!-- Liquibase cannot guess the opposite of plain SQL, so it is written down here. -->
+    <changeSet id="the green engine" author="nora">
+        <sql>insert into train (name, built, tons) values ('Green Arrow', 1936, 95)</sql>
+        <rollback>delete from train where name = 'Green Arrow'</rollback>
+    </changeSet>
+</databaseChangeLog>

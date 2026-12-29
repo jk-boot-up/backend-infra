@@ -1,0 +1,28 @@
+== THE SAME STEPS EVERY NIGHT ==
+  the page is written
+  the paper is printed
+
+== TWO READERS AT ONCE ==
+  length: fine
+  spelling: fine
+  both had started before the first one was done: true
+
+== ASK THE EDITOR ==
+  the paper is printed, delivered: false
+  the editor says yes, delivered: true
+  Monday: SUCCESS
+
+== A SECRET STAYS SECRET ==
+  in the diary: the garage opens with ****
+  the real code is in the diary: false
+
+== A SPELLING MISTAKE ==
+  Tuesday: FAILURE
+  printed: false, delivered: false
+
+== ALWAYS TIDY UP ==
+  after the mistake: the desk is clean, somebody calls the editor
+  after a good night: the desk is clean
+
+== THE OLD PAPERS ==
+  Monday's paper is still there: THE VILLAGE PAPER / The mayor plants a tree

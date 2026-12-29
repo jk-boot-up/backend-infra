@@ -1,0 +1,22 @@
+== A QUIET AFTERNOON ==
+  5 customers a second, 2 sellers, promise kept: yes
+  95 of 100 are served within 300 ms: true
+
+== HALF-TIME ==
+  80 customers a second, promise kept: no
+  95 of 100 are served within one second: false
+
+== WHERE IS THE LIMIT ==
+  10 a second: fine
+  20 a second: fine
+  30 a second: fine
+  60 a second: the line grows and grows
+
+== TWO MORE SELLERS ==
+  60 a second, 4 sellers: fine
+
+== THE AVERAGE HIDES IT ==
+  every tenth customer waits for the coffee machine
+  the average is under 300 ms: true
+  the slowest 5 of 100 wait more than 600 ms: true
+  promise kept: no

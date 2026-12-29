@@ -1,0 +1,28 @@
+== A JOB THAT TAKES WEEKS ==
+  Anna is at the bench, done so far: [take apart, order strings]
+
+== HOW FAR IS IT ==
+  the customer asks, the answer: waiting for the customer to agree
+
+== THE WORKSHOP CLOSES ==
+  Anna goes home, nobody is at the bench
+  the customer says yes in the meantime, done so far: [take apart, order strings]
+
+== SOMEBODY ELSE CARRIES ON ==
+  Ben comes to work, done now: [take apart, order strings, glue]
+  the answer to "how far": the glue is drying
+
+== THIRTY DAYS OF PATIENCE ==
+  the violin: sings again
+  done: [take apart, order strings, glue]
+  days that passed: 30
+
+== THE GLUE SHOP IS CLOSED ==
+  the cello: sings again
+  done: [take apart, order strings, no glue, no glue, no glue, glue]
+  days that passed: 30
+
+== NOBODY ANSWERS ==
+  the viola: sent back, nobody answered for two weeks
+  done: [take apart, order strings, cancel strings]
+  days that passed: 14

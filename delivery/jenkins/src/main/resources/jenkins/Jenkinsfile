@@ -1,0 +1,61 @@
+pipeline {
+    agent any
+    options {
+        skipDefaultCheckout()
+    }
+    stages {
+        stage('Write') {
+            steps {
+                sh 'echo "$ARTICLE" > page.txt'
+                echo 'NEWS: the page is written'
+            }
+        }
+        stage('Check') {
+            parallel {
+                stage('Spelling') {
+                    steps {
+                        echo 'NEWS: spelling, start'
+                        sh 'sleep 2; ! grep -qw "teh" page.txt'
+                        echo 'NEWS: spelling, fine'
+                    }
+                }
+                stage('Length') {
+                    steps {
+                        echo 'NEWS: length, start'
+                        sh 'sleep 2; test $(wc -w < page.txt) -ge 3'
+                        echo 'NEWS: length, fine'
+                    }
+                }
+            }
+        }
+        stage('Print') {
+            steps {
+                sh '(echo "THE VILLAGE PAPER"; cat page.txt) > paper.txt'
+                archiveArtifacts 'paper.txt'
+                echo 'NEWS: the paper is printed'
+            }
+        }
+        stage('Ask') {
+            steps {
+                input id: 'Editor', message: 'May it go out?'
+            }
+        }
+        stage('Deliver') {
+            steps {
+                withCredentials([string(credentialsId: 'garage-code', variable: 'CODE')]) {
+                    sh 'echo "NEWS: the garage opens with $CODE"'
+                }
+                echo 'NEWS: the paper is delivered'
+            }
+        }
+    }
+    post {
+        failure {
+            echo 'NEWS: somebody calls the editor'
+        }
+        always {
+            sh 'rm -f page.txt paper.txt'
+            echo 'NEWS: the desk is clean'
+        }
+    }
+}

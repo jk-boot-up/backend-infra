@@ -1,0 +1,29 @@
+type Query {
+    trail(name: String!): Trail
+    trails: [Trail!]!
+}
+
+type Mutation {
+    reportSighting(trail: String!, animal: String!): Trail
+}
+
+type Trail {
+    name: String!
+    kilometres: Int!
+    description: String!
+    "Comes from the weather station, which is not always awake."
+    weather: String
+    ranger: Ranger!
+    animals: [Animal!]!
+}
+
+type Ranger {
+    name: String!
+    phone: String!
+    trails: [Trail!]!
+}
+
+type Animal {
+    name: String!
+    seen: Int!
+}

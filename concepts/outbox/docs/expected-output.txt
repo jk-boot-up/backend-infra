@@ -1,0 +1,29 @@
+== BOOK FIRST, THEN THE LETTER ==
+  Bella is in the book, then the power fails
+  adoptions: 1, letters at the vet: 0  <- NOBODY TOLD THE VET
+
+== LETTER FIRST, THEN THE BOOK ==
+  the letter is on its way, then the power fails
+  adoptions: 0, letters at the vet: 1  <- A LETTER ABOUT NOTHING
+
+== A TRAY NEXT TO THE BOOK ==
+  the power fails halfway: adoptions 0, letters in the tray 0
+  once more: adoptions 1, letters in the tray 1
+
+== THE COURIER COMES ==
+  letters carried: 3
+  the vet reads: Bella has a new home
+  the vet reads: Rocky has a new home
+  the vet reads: Luna has a new home
+  the next round carries: 0
+
+== THE COURIER FALLS ==
+  Oscar's letter is delivered, and the courier falls before ticking it off
+  the next round carries it again, Oscar's appointments: 2  <- TWICE
+
+== THE VET CHECKS THE NUMBER ==
+  letters that arrived: 2, appointments: 1
+
+== KEEPING THE TRAY SMALL ==
+  letters thrown away because they were ticked: 51
+  letters still waiting: 1

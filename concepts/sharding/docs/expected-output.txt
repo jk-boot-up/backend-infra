@@ -1,0 +1,31 @@
+== ONE OFFICE IS TOO SMALL ==
+  room for 400 families, 1200 want to come
+  sent away: 800
+
+== DIVIDED BY THE ALPHABET ==
+  A-F, G-L, M-R, S-Z: [200, 100, 400, 200] families
+  sent away: 300, because so many names here begin with M
+
+== DIVIDED BY A MIXED-UP NUMBER ==
+  the four offices: [313, 308, 292, 287] families
+  sent away: 0
+
+== WHERE IS MY PARCEL ==
+  the rule says: Miller-7 belongs to office 2
+  parcels there: 1, offices asked: 1
+
+== A QUESTION ABOUT EVERYBODY ==
+  how many parcels are in town? the offices say [313, 308, 292, 287]
+  added up: 1200, offices asked: 4
+
+== THE FAMOUS FAMILY ==
+  8000 parcels for one family, visits per office: [0, 0, 0, 8000]
+  with 16 boxes for that family:            [1000, 2000, 3000, 2000]
+
+== A FIFTH OFFICE OPENS ==
+  dividing by 5 instead of 4: 79% of the families must move
+  with 1000 drawers, 200 drawers change office: 19% of the families move
+
+== TWO PARCELS, ONE NUMBER ==
+  north office: parcel 1, south office: parcel 1  <- WHICH ONE IS IT?
+  with the office in front: north-1 and south-1

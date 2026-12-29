@@ -1,0 +1,26 @@
+== COUNTING OFF ==
+  4 trucks: {Noodles=2508, Soup=2523, Tacos=2528, Waffles=2441}
+  Soup leaves, everybody counts again by 3: 7535 of 10000 guests change truck
+  guests who really had to: 2523
+
+== A PATH ROUND THE LAKE ==
+  guest-1 starts at step 346 of 360 and walks to Tacos
+  guest-2 starts at step 88 of 360 and walks to Noodles
+  guest-3 starts at step 199 of 360 and walks to Noodles
+
+== UNEQUAL SHARES ==
+  1 flag for each truck: {Noodles=7661, Soup=600, Tacos=1710, Waffles=29}
+
+== MANY FLAGS ==
+  200 flags for each truck: {Noodles=2726, Soup=2398, Tacos=2382, Waffles=2494}
+
+== A TRUCK LEAVES ==
+  Soup had 2398 guests, guests who change truck: 2398
+  they spread out: {Noodles=3690, Tacos=2937, Waffles=3373}
+
+== A NEW TRUCK ==
+  Curry arrives, guests who change truck: 2432
+  all of them go to Curry: true
+
+== A BIGGER TRUCK ==
+  Noodles has 2 cooks and puts up 400 flags: {Noodles=5535, Tacos=2139, Waffles=2326}

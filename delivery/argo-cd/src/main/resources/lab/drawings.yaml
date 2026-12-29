@@ -1,0 +1,39 @@
+# A very small git server inside the cluster. The image of Argo CD already contains git, so it is used here as well.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: drawings
+  namespace: argocd
+spec:
+  selector:
+    matchLabels: {app: drawings}
+  template:
+    metadata:
+      labels: {app: drawings}
+    spec:
+      containers:
+        - name: git
+          image: quay.io/argoproj/argocd:v3.6.7
+          command: [sh, -c]
+          args:
+            - |
+              export HOME=/tmp
+              git config --global user.name "Set Designer"
+              git config --global user.email "designer@theatre.example"
+              git config --global init.defaultBranch main
+              git init -q /tmp/repos/stage
+              exec git daemon --reuseaddr --export-all --base-path=/tmp/repos /tmp/repos
+          env:
+            - {name: HOME, value: /tmp}
+          resources:
+            limits: {memory: 64Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: drawings
+  namespace: argocd
+spec:
+  selector: {app: drawings}
+  ports:
+    - port: 9418

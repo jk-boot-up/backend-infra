@@ -2,7 +2,11 @@
 
 Hands-on projects with databases, caches, message brokers and other backend infrastructure.
 
-Linked technologies have a folder in this repository. The ones marked "Planned" get a folder when work on them starts. Some tools fit more than one type; each is listed under its most common use.
+Each entry links to its own folder. Some tools fit more than one type; each is listed under its most common use.
+
+## How the projects are made
+
+All of them follow the same rules, written down in [SPEC.md](SPEC.md).
 
 ## Memory
 
@@ -232,4 +236,94 @@ Folder: [`concepts/`](concepts/)
 
 Ideas that several of these technologies share, rather than technologies themselves.
 
-- [Sharding](concepts/sharding/) (Planned)
+### Many servers
+
+- [Sharding](concepts/sharding/)
+- [Replication](concepts/replication/)
+- [Consistent hashing](concepts/consistent-hashing/)
+
+### Speed and protection
+
+- [Caching patterns](concepts/caching-patterns/)
+- [Rate limiting](concepts/rate-limiting/)
+
+### Reliable changes
+
+- [Idempotency](concepts/idempotency/)
+- [Outbox](concepts/outbox/)
+- [Saga](concepts/saga/)
+
+## Resilience
+
+Folder: [`resilience/`](resilience/)
+
+### Library inside your app
+
+- [Resilience4j](resilience/resilience4j/)
+
+## Communication
+
+Folder: [`communication/`](communication/)
+
+### Question and answer
+
+- [REST](communication/rest/)
+- [GraphQL](communication/graphql/)
+- [gRPC](communication/grpc/)
+
+### An open line
+
+- [WebSocket](communication/websocket/)
+
+## Database tools
+
+Folder: [`database-tools/`](database-tools/)
+
+### Changing the tables step by step
+
+- [Flyway](database-tools/flyway/)
+- [Liquibase](database-tools/liquibase/)
+
+### Sharing connections
+
+- [PgBouncer](database-tools/pgbouncer/)
+
+## Workflows
+
+Folder: [`workflows/`](workflows/)
+
+### Long-running work
+
+- [Temporal](workflows/temporal/)
+
+### Timetables
+
+- [Quartz](workflows/quartz/)
+
+### Large amounts of data
+
+- [Spring Batch](workflows/spring-batch/)
+
+## Delivery
+
+Folder: [`delivery/`](delivery/)
+
+### Servers from a plan
+
+- [OpenTofu](delivery/opentofu/)
+
+### Build, check, deliver
+
+- [Jenkins](delivery/jenkins/)
+
+### Kubernetes from git
+
+- [Argo CD](delivery/argo-cd/)
+
+## Load testing
+
+Folder: [`load-testing/`](load-testing/)
+
+### Pretend customers
+
+- [k6](load-testing/k6/)

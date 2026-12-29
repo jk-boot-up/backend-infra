@@ -1,0 +1,29 @@
+== TOO MUCH, AND STILL NOT ENOUGH ==
+  the phone needs a name and a length, a fixed answer has 409 letters
+  and the ranger's phone number is not in it: ask a second time
+
+== ASK FOR EXACTLY THAT ==
+  question: { trail(name: "Otter River") { name kilometres } }
+  answer:   {trail={name=Otter River, kilometres=4}}
+
+== EVERYTHING IN ONE QUESTION ==
+  trail, ranger and animals together: {trail={name=Otter River, ranger={name=Nora, phone=555-01}, animals=[{name=otter, seen=3}, {name=heron, seen=8}]}}
+
+== A QUESTION THAT MAKES NO SENSE ==
+  ask for the price: Validation error (FieldUndefined@[trail/price]) : Field 'price' in type 'Trail' is undefined
+  the park office was never bothered: true
+
+== TELL THE PARK SOMETHING ==
+  I saw a fox, and the answer already has the new count: {reportSighting={name=Fox Hill, animals=[{name=fox, seen=3}]}}
+
+== ONE PART IS MISSING ==
+  the weather station is asleep: {trail={name=Fox Hill, weather=null}}
+  and a note says where: [trail, weather]
+
+== TEN TRIPS TO THE CABINET ==
+  10 trails, each with its ranger, cabinet opened: 10 times
+  collect the names first, then open it: 1 time
+  trails in the answer: 10
+
+== A QUESTION WITHOUT END ==
+  trails of the ranger of the trails of the ranger...: maximum query depth exceeded 8 > 6

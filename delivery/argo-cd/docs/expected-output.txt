@@ -1,0 +1,21 @@
+== THE DRAWING AND THE STAGE ==
+  in the drawing: a red chair, a brown table
+  on the stage:   chair=red, table=brown
+
+== A NEW DRAWING ==
+  nobody touched the stage, only the drawing: chair=blue, lamp=yellow, table=brown
+
+== SOMEBODY PAINTS THE CHAIR ==
+  a visitor paints it green, a moment later: chair=blue, lamp=yellow, table=brown
+  somebody takes the lamp away, a moment later: chair=blue, lamp=yellow, table=brown
+
+== NO LONGER NEEDED ==
+  the table is not in the drawing any more: chair=blue, lamp=yellow
+
+== TAKE IT BACK ==
+  the director wants the table back: chair=blue, lamp=yellow, table=brown
+  entries in the history: 4, nothing was wiped out
+
+== A DRAWING THAT CANNOT BE BUILT ==
+  a name that Kubernetes does not accept, Argo CD says: OutOfSync
+  the stage still stands: chair=blue, lamp=yellow, table=brown

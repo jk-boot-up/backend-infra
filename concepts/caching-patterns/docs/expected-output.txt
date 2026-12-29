@@ -1,0 +1,27 @@
+== LOOK AT THE SHELF FIRST ==
+  customer 1: the kite costs 12, walks: 1
+  customer 2: the kite costs 12, walks: 0
+  customer 3: the kite costs 12, walks: 0
+
+== THE PRICE CHANGES ==
+  the storeroom says 15, the shelf says 12  <- OLD PRICE
+  take the tag off the shelf, ask again: 15
+
+== CHANGE BOTH TOGETHER ==
+  5 new prices, walks: 5, shelf 20, storeroom 20
+
+== WRITE NOW, WALK LATER ==
+  5 new prices, walks: 1, shelf 25, storeroom 25
+  a new price of 30, then a power cut before the walk: the price is 25 again  <- LOST
+
+== A HUNDRED PEOPLE, NO TAG ==
+  everybody sends a helper, more than one walk: true
+  one helper goes, the others wait, walks: 1
+
+== A TOY THAT DOES NOT EXIST ==
+  20 questions about a dragon, walks: 20
+  with a tag that says "no such toy", walks: 1
+
+== ALL TAGS TOO OLD AT ONCE ==
+  200 tags, all good for 60 minutes, busiest minute: 200 walks
+  each good for 50 to 69 minutes, busiest minute: 10 walks

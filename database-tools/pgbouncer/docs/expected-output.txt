@@ -1,0 +1,22 @@
+== A BENCH FOR EVERY VISITOR ==
+  100 visitors, 20 benches
+  got a bench: 20, sent away: 80
+
+== A PORTER AT THE DOOR ==
+  100 visitors came in, sent away: 0
+  everybody did a small job, benches in use: never more than 5
+
+== WHAT YOU LEAVE ON THE BENCH ==
+  Ida sets her lamp to 7 and leaves, Max gets the same bench: true
+  Max finds the lamp at: 7s  <- NOT HIS SETTING
+
+== ONLY FOR THIS JOB ==
+  Ida sets it with "set local", during her job: 7s
+  Max comes to the same bench: 0
+
+== SOMEBODY FALLS ASLEEP ==
+  5 visitors start a job, and fall asleep in the middle
+  the next visitor waits 2 seconds, and is told: no bench is free
+
+== ASK THE PORTER ==
+  benches busy: 5, visitors waiting: 0

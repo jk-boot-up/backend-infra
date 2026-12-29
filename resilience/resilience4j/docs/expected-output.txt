@@ -1,0 +1,29 @@
+== NOBODY ANSWERS ==
+  one short hiccup at the weather office, and the bulletin says: ... silence  <- DEAD AIR
+
+== CALL AGAIN ==
+  up to 3 calls, the bulletin says: sunny
+  calls made: 3
+
+== WAIT LONGER EACH TIME ==
+  pauses between the calls: 1s, 2s, 4s, 8s, 16s
+  50 stations with a little chance in it, all calling at the same moment: false
+
+== HANG UP IN TIME ==
+  the office takes a minute to answer: we hang up
+  the show had to wait less than two seconds: true
+
+== STOP CALLING ==
+  20 bulletins, calls that really went out: 4
+  refused at once by the switchboard: 16, it is OPEN
+
+== ONE CAREFUL CALL ==
+  after a pause, one call may pass: sunny, the switchboard is HALF_OPEN
+  the second one works too: sunny, the switchboard is CLOSED
+
+== NOT ALL LINES AT ONCE ==
+  5 lines in the house, 2 for the weather, a third weather call: no, both weather lines are busy
+  lines still free for the news: 3
+
+== SAY SOMETHING USEFUL ==
+  the office is closed, the bulletin says: sunny, as we heard an hour ago

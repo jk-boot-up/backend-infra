@@ -1,0 +1,27 @@
+== ONE BOOK, ONE HUT ==
+  Eagle hut is snowed in, hikers who can read the book: none
+
+== THREE BOOKS ==
+  Eagle writes, the others copy: Eagle sunny, Marmot sunny, Fox sunny
+  huts where hikers can read: 3
+
+== A COPY THAT IS LATE ==
+  Eagle has just written: storm
+  a hiker reads at Fox: sunny  <- OLD NEWS
+  a moment later at Fox: storm
+
+== LOST WITH THE LEADER ==
+  Eagle says "written down", and is snowed in before anybody copies
+  Marmot takes over, newest line: storm  <- THE WARNING IS GONE
+
+== WAIT FOR A SECOND BOOK ==
+  Marmot writes, and waits until 2 of 3 books have it: done
+  Marmot is snowed in too, Eagle takes over, newest line: avalanche danger
+
+== NOT ENOUGH HUTS ==
+  only Eagle is left, it writes "path closed": refused, 1 book is not enough
+
+== TWO LEADERS ==
+  North was cut off, South leads now. North comes back and still thinks it leads
+  North, leader number 1, writes "clear sky": refused, the others follow leader number 2
+  everybody copies from South: North hail, South hail, Valley hail

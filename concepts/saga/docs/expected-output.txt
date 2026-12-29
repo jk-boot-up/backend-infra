@@ -1,0 +1,22 @@
+== A TRIP IN THREE CALLS ==
+  booked bus, booked museum, booked restaurant, trip is on
+
+== NO ROOM FOR LUNCH ==
+  the restaurant says no, and nobody does anything: bus 30, museum 30, restaurant 0  <- PAID FOR NOTHING
+
+== UNDO, LAST ONE FIRST ==
+  booked bus, booked museum, no room at restaurant, cancelled museum, cancelled bus, trip is off
+  seats taken: bus 0, museum 0, restaurant 0
+
+== NOBODY PICKS UP ==
+  nobody answers at museum, try again, nobody answers at museum, try again, cancelled museum, cancelled bus, trip is off
+  seats taken: bus 0, museum 0, restaurant 0
+
+== THE PLANNER FALLS ILL ==
+  Monday, after two calls: bus 30, museum 30, restaurant 0
+  Tuesday, a colleague reads the diary and carries on: trip is on
+  seats taken: bus 30, museum 30, restaurant 30, nothing booked twice
+
+== WHAT OTHERS CAN SEE ==
+  the bus is booked, the rest is not decided yet: bus 30, museum 0, restaurant 0
+  another class asks for the bus now: no room, although this trip may be cancelled in a minute

@@ -1,0 +1,28 @@
+== A NEW BOAT ==
+  POST /boats: 201, it lives at /boats/1
+
+== EVERY BOAT HAS AN ADDRESS ==
+  GET /boats/1: 200 {"id":1,"name":"Swan","seats":4,"version":1}
+
+== SAY IT TWICE ==
+  PUT the same boat twice, seats: 5, still one boat
+  POST the same boat twice, boats named Duck: 2
+
+== THE NUMBER TELLS WHAT HAPPENED ==
+  GET /boats/99: 404 {"error":"no such boat"}
+  POST a boat with 0 seats: 400 {"error":"a boat needs at least 1 seat"}
+  DELETE /boats, all of them: 405 {"error":"not possible here"}
+  DELETE /boats/3: 204, and once more: 404
+
+== NOTHING NEW ==
+  I already have version "v3": 304, letters sent: 0 instead of 44
+
+== TWO PEOPLE, ONE BOAT ==
+  Ann and Bob both read version "v3"
+  Ann saves: 200
+  Bob saves: 412 {"error":"somebody else changed this boat"}
+
+== PAGE BY PAGE ==
+  GET /boats: 3 boats, next page: /boats?after=4
+  GET /boats?after=4: 3 boats, next page: /boats?after=7
+  GET /boats?after=7: 1 boat, next page: none

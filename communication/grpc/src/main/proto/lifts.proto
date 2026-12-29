@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package lifts;
+
+option java_package = "com.jk.explore.infra.grpc.contract";
+option java_multiple_files = true;
+
+// The contract between the lifts and the control room. Both sides are generated from this file.
+service ControlRoom {
+  // One question, one answer.
+  rpc GetLift (LiftName) returns (Lift);
+
+  // One question, and an answer every time something changes.
+  rpc WatchLift (LiftName) returns (stream Lift);
+
+  // Many readings, and one summary at the end.
+  rpc ReportWind (stream WindReading) returns (WindSummary);
+
+  // Both sides talk whenever they like.
+  rpc Radio (stream RadioMessage) returns (stream RadioMessage);
+}
+
+message LiftName {
+  string name = 1;
+}
+
+message Lift {
+  string name = 1;
+  int32 people_waiting = 2;
+  bool running = 3;
+}
+
+message WindReading {
+  int32 kilometres_per_hour = 1;
+}
+
+message WindSummary {
+  int32 readings = 1;
+  int32 strongest = 2;
+}
+
+message RadioMessage {
+  string text = 1;
+}
+
+// The same lift as a newer program knows it. Old numbers keep their meaning, and new facts get a new number.
+message LiftWithHeating {
+  string name = 1;
+  int32 people_waiting = 2;
+  bool running = 3;
+  bool heated_seats = 4;
+}

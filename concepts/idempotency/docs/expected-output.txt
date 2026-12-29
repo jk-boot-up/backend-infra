@@ -1,0 +1,26 @@
+== THE LINE GOES DEAD ==
+  the question is lost: Grandma hears nothing, Leo has 0
+  the answer is lost:   Grandma hears nothing, Leo has 10
+
+== SHE TRIES AGAIN ==
+  Grandma wanted to send 10, Leo has 20  <- PAID TWICE
+
+== A NUMBER ON THE SLIP ==
+  the same slip, tried 4 times: sent 10 coins
+  Leo has 10
+
+== TWO CLICKS AT ONCE ==
+  20 clicks in the same moment, answers: [sent 10 coins]
+  Mia has 10
+
+== AN OLD NUMBER, A NEW WISH ==
+  slip-81 again, but for 50 coins: refused, this number was used for something else
+  a real second gift gets its own number: sent 5 coins, Leo has 15
+
+== SOME WISHES ARE SAFE ANYWAY ==
+  "make it 20 a month", said 3 times: 20
+  "add 20", said 3 times: 60
+
+== HOW LONG TO REMEMBER ==
+  slip-81 again after 23 hours: Leo has 15
+  slip-81 again after 25 hours: Leo has 25  <- FORGOTTEN, PAID AGAIN

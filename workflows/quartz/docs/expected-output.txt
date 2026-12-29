@@ -1,0 +1,27 @@
+== THREE TIMES, THEN STOP ==
+  the village hears: ding, ding, ding
+
+== A RULE FOR THE WHOLE YEAR ==
+  "0 0 9 ? * SUN" means: every Sunday at nine
+  next times: Sun 22 Dec 09:00, Sun 29 Dec 09:00, Sun 5 Jan 09:00
+
+== NOT ON HOLIDAYS ==
+  the 29th is a day off: Sun 22 Dec 09:00, Sun 5 Jan 09:00, Sun 12 Jan 09:00
+
+== ONE AT A TIME ==
+  winding is slow, and it is asked for 4 times in a row
+  people winding at the same moment, at most: 1
+
+== THE ROPE IS STUCK ==
+  the old bell fails twice, and is tried again: rang on try number 3
+
+== THE BELL-RINGER OVERSLEPT ==
+  the bell should ring now, but the ringer is asleep, bells heard: 0
+  he wakes up and rings it late: DONG
+
+== WRITTEN IN A BOOK ==
+  the tower is closed and opened again, bells in the book: big bell
+
+== TWO RINGERS, ONE BELL ==
+  Otto and Lena read the same book, 5 rings are planned, rings heard: 5
+  Otto goes home, Lena rings alone: DONG

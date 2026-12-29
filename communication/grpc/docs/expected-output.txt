@@ -1,0 +1,24 @@
+== A QUESTION, AN ANSWER ==
+  Sun Peak: running true, people waiting 12
+
+== SHORT WORDS ==
+  the same answer as JSON text: 54 bytes
+  as gRPC sends it: 14 bytes
+
+== TELL ME WHEN IT CHANGES ==
+  one question, people waiting: 12, 30, 4
+
+== MANY READINGS, ONE SUMMARY ==
+  readings sent: 1000, one answer: strongest wind 66 km/h
+
+== BOTH SIDES TALK ==
+  lift: Sun Peak here, all well / control room: understood
+  lift: snow on the track / control room: a snow plough is on its way
+
+== NOT FOR EVER ==
+  Fog Valley never answers, we wait half a second: DEADLINE_EXCEEDED
+  a lift that does not exist: NOT_FOUND
+
+== AN OLD PROGRAM, A NEW LIFT ==
+  a new program sends 4 facts, an old one reads the 3 it knows: Glacier, 3 waiting, running true
+  an old program sends 3 facts, a new one reads heated seats: false

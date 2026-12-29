@@ -1,0 +1,28 @@
+== NOBODY AT THE STAIRS ==
+  30 children arrive at once, sliding at the same moment: 30, safe: 10  <- TOO MANY
+
+== COUNT TO TEN EVERY MINUTE ==
+  30 children arrive at once: 10 slide, 20 are told to come back later
+  10 at second 59 and 10 at second 61: 20 slide within 2 seconds  <- TOO MANY
+
+== LOOK BACK ONE MINUTE ==
+  the same trick: 10 slide, then 0
+  one minute after the first group: 10 slide
+  the guard has to remember 10 times of day for it
+
+== A BASKET OF SWIM RINGS ==
+  the basket is full, 15 children come: 10 slide
+  12 seconds later 2 rings are back, 15 children come: 2 slide
+  after a quiet hour, 15 children come: 10 slide, the basket never holds more
+
+== WAIT ON THE STAIRS ==
+  8 children come at once, they slide at: 0s, 6s, 12s, 18s, 24s, 30s
+  the stairs are full for: 2
+
+== ONE WILD VISITOR ==
+  one basket for all: Max takes 10 rings, Ida gets 0  <- UNFAIR
+  a small basket for each: Max takes 3, Ida gets 1
+
+== TELL THEM WHEN TO COME BACK ==
+  "no" and nothing else: a child asks again every second, 6 questions
+  "no, come back in 6 seconds": 1 more question, and it is a yes: true

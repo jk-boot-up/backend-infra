@@ -1,0 +1,29 @@
+== PILE BY PILE ==
+  1000 readings, bills written: 1000, in 10 piles
+  January: COMPLETED
+
+== NEVER TWICE ==
+  somebody starts January again: refused, it is already complete
+  bills: 1000
+
+== THE POWER FAILS ==
+  in the middle of a pile, at house 650: FAILED
+  bills that are safe: 600, in 6 full piles
+
+== CARRY ON AFTER BREAKFAST ==
+  start February again: COMPLETED
+  readings read this time: 400, bills now: 1000
+
+== LINES NOBODY CAN READ ==
+  3 lines are smudged: COMPLETED, bills: 997, put aside: 3
+  40 lines are smudged: FAILED, more than 5 means something is really wrong
+
+== AN EMPTY PEN ==
+  writing fails twice, and works when tried again: COMPLETED, bills: 1000
+
+== THE LOG BOOK ==
+  January: started once, at the end COMPLETED
+  February: started 2 times, at the end COMPLETED
+  March: started once, at the end COMPLETED
+  April: started once, at the end FAILED
+  May: started once, at the end COMPLETED
