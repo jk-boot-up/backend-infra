@@ -130,7 +130,7 @@ A hit ends at Redis. A miss goes on to the database and leaves a copy behind.
 
 ### Video
 
-`video/redis-explained.mp4` (with `.m4a` audio and `.srt` subtitles) is built by `video/build_video.sh`. Rendered media is not committed.
+`video/redis-explained.mp4` (with `.m4a` audio and `.srt` subtitles) is built by `video/build_video.sh`. The rendered video is not committed; the sound files of the animation, in `docs/audio/`, are.
 
 ## What it costs
 

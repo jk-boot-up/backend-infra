@@ -77,7 +77,7 @@ Made later, and only when asked for.
 ## What goes into git
 
 - **Yes:** code, tests, documents, animation pages and their sound files.
-- **No:** videos, build output, secrets. The longer Redis sound files are also left out, and can be rebuilt.
+- **No:** videos, build output, secrets.
 - Commits and pushes happen only when the author asks. The author is the only name on a commit, and the message says what changed and nothing else.
 
 ## When a project is finished
