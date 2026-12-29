@@ -2,6 +2,10 @@
 
 Hands-on projects with databases, caches, message brokers and other backend infrastructure.
 
+**Watch the stories in your browser: [jk-boot-up.github.io/backend-infra](https://jk-boot-up.github.io/backend-infra/)**
+
+Not sure where to begin? Follow the [learning path](LEARNING-PATH.md).
+
 Each entry links to its own folder. Some tools fit more than one type; each is listed under its most common use.
 
 ## How the projects are made
@@ -14,7 +18,7 @@ Everything here is made for a computer with 8 GB of memory. Gradle, the programs
 
 ## Animated stories
 
-Every project has a story you can watch and listen to: open `docs/animation.html` of a project in a browser. The narrator can be switched on and off, and there are light, medium and dark colours.
+Every project has a story you can watch and listen to, on the [website](https://jk-boot-up.github.io/backend-infra/), or by opening `docs/animation.html` of a project in a browser. The narrator can be switched on and off, and there are light, medium and dark colours.
 
 ## Caching
 

@@ -72,6 +72,7 @@ Made later, and only when asked for.
 - The main `README.md` groups each category further where that helps, for example SQL and NoSQL databases.
 - A technology that fits several categories is listed under its most common use.
 - Ideas that many tools share, such as sharding, are not products. They live in `concepts/`.
+- `LEARNING-PATH.md` says where to start and what to open next. Its sections have names, not numbers.
 - Something planned but not started is marked "Planned".
 
 ## What goes into git
@@ -87,4 +88,4 @@ Made later, and only when asked for.
 - The animation opens, plays, can be muted, and is readable in every theme. Each sound file is as long as its part of the picture.
 - What the narrator says is what the code really does.
 - No numbered parts are left, and every link in the documents works.
-- The project is listed in the main `README.md` and in the `README.md` of its category.
+- The project is listed in the main `README.md` and in the `README.md` of its category, and the website is rebuilt (`python3 tools/sitekit/site.py`).

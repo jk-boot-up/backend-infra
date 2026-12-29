@@ -37,3 +37,12 @@ tools/animkit/animkit.sh build all                 # every project that has a st
 - The output on the page is copied from `docs/expected-output.txt`, and the build stops if the steps of the story and the output do not match.
 - The sound files in `docs/audio/` are in git, so the narrator can be heard right after a download. Without them the page still plays, silently.
 - The format of the story file is explained at the top of `tools/animkit/animkit/story.py`.
+
+## The website
+
+[jk-boot-up.github.io/backend-infra](https://jk-boot-up.github.io/backend-infra/) shows the files of the `main` branch. Its front page, `index.html`, is built from `README.md`, `LEARNING-PATH.md` and the READMEs of the projects:
+
+```bash
+python3 tools/sitekit/site.py          # after adding a project or changing its README
+python3 tools/sitekit/site.py check    # is it up to date, and is every project listed?
+```
