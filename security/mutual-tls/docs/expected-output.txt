@@ -1,0 +1,22 @@
+== SOMEBODY IS LISTENING ==
+  the pharmacy hears: blood test of Mr Lind: all fine
+  the man in the middle has read it too: true
+
+== A SECRET LANGUAGE ==
+  the pharmacy hears: blood test of Mr Lind: all fine
+  the man in the middle has read it too: false
+
+== IS THIS REALLY THE LABORATORY ==
+  a stranger answers, with a home-made pass: no conversation
+
+== AND WHO ARE YOU ==
+  a caller without a pass: no conversation
+  a caller with a home-made pass: no conversation
+  the pharmacy: blood test of Mr Lind: all fine
+
+== A REAL PASS IS NOT ENOUGH ==
+  the flower shop has a genuine pass: not for you
+
+== THE PASS RUNS OUT ==
+  the pharmacy, with last month's pass: no conversation
+  with a new one: blood test of Mr Lind: all fine

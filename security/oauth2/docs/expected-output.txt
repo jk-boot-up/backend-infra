@@ -1,0 +1,30 @@
+== HERE IS MY PASSWORD ==
+  with Olga's password, the shop can see, change and delete everything, for ever
+  and the only way to stop it is a new password, for all programs at once
+
+== ASK OLGA FIRST ==
+  Olga types her password at the album, not in the shop, and says yes
+  the shop gets a code, and exchanges it for a token: [beach, cake, dog]
+
+== ONLY LOOKING ==
+  the shop tries to delete the cake: no
+
+== SOMEBODY STEALS THE CODE ==
+  a thief has the code, but not the secret text: refused, you did not begin this
+  the code was used once, now it is worth nothing: refused, unknown code
+
+== THE WRONG DOOR ==
+  a false link wants the code sent somewhere else: refused, this is not the door of calendar shop
+
+== THE TOKEN RUNS OUT ==
+  ten minutes later: no
+  the shop gets a new one, Olga is not disturbed: [beach, cake, dog]
+  the old refresh token once more: refused, unknown refresh token
+
+== OLGA CHANGES HER MIND ==
+  she takes the permission back, her password stays the same: no
+  the shop asks for a new token: refused, unknown refresh token
+
+== WHO ARE YOU ==
+  the shop only wants to know who is there: Olga
+  the note is meant for the calendar shop, a book shop accepts it: false

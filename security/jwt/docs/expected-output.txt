@@ -1,0 +1,27 @@
+== ASK THE BOOTH EVERY TIME ==
+  100 rides, and the telephone in the booth rang 100 times
+
+== A PASS THAT SPEAKS FOR ITSELF ==
+  parts of the pass: 3, it begins with eyJhb
+  carousel: yes, have fun
+  ghost train, from 12: no, too young
+  calls to the booth: 0
+
+== EVERYBODY CAN READ IT ==
+  without any key: {"sub":"Mia","age":9,"exp":60}
+
+== MIA MAKES HERSELF OLDER ==
+  the pass now says 12, ghost train: no, the stamp does not fit
+  a pass that says 'I need no stamp': no, wrong kind of stamp
+
+== WHO OWNS THE STAMP ==
+  one secret for all: the man at the carousel makes a pass for a friend, ghost train: yes, have fun
+  two keys: he has only the one for checking, he can make a pass: false
+
+== THE PASS RUNS OUT ==
+  after 59 minutes: yes, have fun
+  after 60 minutes: no, the pass has run out
+
+== A LOST PASS ==
+  somebody finds Mia's pass, carousel: yes, have fun
+  her mother calls, the pass is put on a list: no, this pass is on the list
