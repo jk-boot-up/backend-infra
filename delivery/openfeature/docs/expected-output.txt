@@ -1,0 +1,24 @@
+== BUILT, BUT NOT OPEN ==
+  the new ride stands in the park, Pia may ride: false
+
+== ONLY FOR THOSE WHO WORK HERE ==
+  Tim works here: true, Pia is a guest: false
+
+== A FEW GUESTS FIRST ==
+  ten of a hundred, of 10000 guests may ride: about 1000
+  the same guests on the second day: true
+  half of them now, everybody from before is still in: true
+
+== THE WHEEL SQUEAKS ==
+  open for about 5000 guests
+  one switch, no building work, open for 0 guests
+
+== THE SWITCH ROOM DOES NOT ANSWER ==
+  a switch that nobody knows, the ride stays: closed, as agreed beforehand
+
+== WHICH SONG DO THEY LIKE ==
+  two songs, both are heard by about half of the guests: true
+
+== TAKE OLD SWITCHES AWAY ==
+  the diary says: [new-ride = true, new-ride = true]
+  open for everybody for months, so the switch can go: true

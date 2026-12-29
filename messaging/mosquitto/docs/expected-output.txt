@@ -1,0 +1,20 @@
+== ONE SHORT LINE ==
+  the phone hears: vineyard/north/temperature = 4
+
+== A TREE OF NAMES ==
+  all temperatures:       [vineyard/north/temperature = 3, vineyard/south/temperature = 2]
+  everything in the south: [vineyard/south/temperature = 2, vineyard/south/wind = calm]
+
+== THE LAST WORD STAYS ==
+  a new phone is switched on, and knows at once: vineyard/north/battery = 20 percent, kept: true
+
+== THE GROWER IS ASLEEP ==
+  a phone that nobody remembers: 0 alarms
+  the grower's phone, the alarms have waited: [frost, minus 1, frost, minus 2]
+
+== LAST WORDS ==
+  the thermometer in the west: here
+  its battery is empty, the broker says for it: gone without a goodbye
+
+== THE LAMPS GO ON ==
+  the grower asks for light, the lamps answer: on

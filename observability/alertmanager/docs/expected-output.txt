@@ -1,0 +1,15 @@
+== ONE CALL, NOT TWELVE ==
+  alarms: 12, calls: 1, alarms in this call: 12
+
+== THE RIGHT TELEPHONE ==
+  emergency doctor is called about: SomebodyFell (tower)
+
+== THE REAL REASON ==
+  the pump stops, and then the water gets cold:
+  pool attendant is called about: PumpStopped (cellar)
+
+== WE KNOW, THANK YOU ==
+  Marta cleans the outdoor pool, calls about it: 0
+
+== IT IS OVER ==
+  the pump runs again, pool attendant hears about it: true

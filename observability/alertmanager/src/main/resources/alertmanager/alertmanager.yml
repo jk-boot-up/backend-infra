@@ -1,0 +1,26 @@
+# Who hears about what. The times are short, so that nobody has to wait for the story.
+route:
+  receiver: pool-attendant
+  group_by: [pool]
+  group_wait: 2s
+  group_interval: 2s
+  repeat_interval: 1h
+  routes:
+    - matchers: [severity="danger"]
+      receiver: emergency-doctor
+
+receivers:
+  - name: pool-attendant
+    webhook_configs:
+      - url: http://host.testcontainers.internal:${PORT}/pool-attendant
+        send_resolved: true
+  - name: emergency-doctor
+    webhook_configs:
+      - url: http://host.testcontainers.internal:${PORT}/emergency-doctor
+        send_resolved: false
+
+# When the whole pump has failed, nobody needs to hear that the water is getting cold as well.
+inhibit_rules:
+  - source_matchers: [alertname="PumpStopped"]
+    target_matchers: [alertname="WaterCold"]
+    equal: [pool]

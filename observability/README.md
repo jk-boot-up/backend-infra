@@ -8,3 +8,4 @@ Seeing what programs are doing, and why.
 - [Jaeger](jaeger/): Jaeger shows the way of one request through many programs, with a clock on every step, so you can see where the time went.
 - [Zipkin](zipkin/): Zipkin follows a request from program to program. Each program puts a stamp on it, and Zipkin puts the stamps together.
 - [OpenTelemetry](opentelemetry/): OpenTelemetry is one common language for everything a program can report about itself. You write it once, and choose later who listens.
+- [Alertmanager](alertmanager/): Alertmanager takes all the alarms of a system and decides who is called, how often, and about what, so that people keep listening.

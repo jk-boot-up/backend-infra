@@ -1,0 +1,22 @@
+== A NEW BOAT FOR EVERY GUEST ==
+  100 trips, boats built: 100
+
+== A BOATHOUSE ==
+  100 trips, boats built: 3
+
+== ALL BOATS ARE OUT ==
+  2 boats, 2 are out, a third guest waits a moment and gets one: false
+  one comes back, he gets one: true
+
+== SOMEBODY FORGETS TO COME BACK ==
+  two guests leave their boats on the other side, out: 2, in the house: 0
+  from now on, nobody gets a boat: false  <- WRONG
+  with 'try', every boat comes back, out after 50 trips: 0
+
+== CLEAN IT BEFORE THE NEXT GUEST ==
+  a guest changes a setting and leaves, the next one finds it as usual: true
+
+== MORE BOATS ARE NOT FASTER ==
+  60 guests, 2 boats, 4 landing places: 360 minutes
+  60 guests, 4 boats, 4 landing places: 180 minutes
+  60 guests, 50 boats, 4 landing places: 346 minutes

@@ -1,0 +1,19 @@
+== EVERYTHING WRITTEN OUT ==
+  as text, with all names: 29 bytes
+
+== A FORM BOTH SIDES KNOW ==
+  only the values, and the number of the form: 9 bytes
+  unpacked: {"plant": "tomato", "seeds": 25}
+
+== A NEW LINE ON THE FORM ==
+  the new form is number 2
+  a new gardener opens an old packet: {"plant": "tomato", "seeds": 25, "colour": "unknown"}
+  an old gardener opens a new packet: {"plant": "pepper", "seeds": 10}
+
+== THE OFFICE SAYS NO ==
+  a new line that everybody must fill in: refused, not everybody could read this
+  the number of seeds as a word:          refused, not everybody could read this
+
+== A LINE GETS A NEW NAME ==
+  'seeds' becomes 'amount', a new gardener reads an old packet: {"plant": "tomato", "amount": 25, "colour": "unknown"}
+  but an old gardener could not read a new one: false, so the office says: refused, not everybody could read this
