@@ -1,0 +1,20 @@
+== A PERFECT LINE ==
+  minus 31 degrees, heard: true
+  at home they have: [report 1: -31]
+
+== A SLOW LINE ==
+  heard: true, but the radio was busy for 3 seconds: true
+
+== NOBODY HANGS UP ==
+  no answer and no error, only silence. The radio gives up after a second: true
+
+== THE LINE IS CUT ==
+  three reports, none gets through, in the notebook: 3
+  the line is back, in the notebook: 0
+
+== HEARD, BUT NO THANK YOU ==
+  no 'thank you' came: true, so the station sends it again: true
+  at home, report 7 is written down 2 times  <- WRONG
+
+== LOOK AT THE NUMBER ==
+  the same again: false, then true, and report 8 is written down 1 time

@@ -1,0 +1,22 @@
+== SOMEBODY PLAYS THE OFFICE ==
+  the stand-in knows Monday: we sail at 14:20
+
+== WHAT DID WE ASK ==
+  questions: 1, with our name on it: 1
+
+== A QUESTION NOBODY PRACTISED ==
+  Sunday was never agreed on: we stay in the harbour and tie knots
+  the stand-in noticed it: true
+
+== A BAD DAY ON PURPOSE ==
+  the office says 'something is broken': we stay in the harbour and tie knots
+  the office answers much too late:      we stay in the harbour and tie knots
+  the office hangs up:                   we stay in the harbour and tie knots
+  the office talks nonsense:             we stay in the harbour and tie knots
+
+== FIRST NO, THEN YES ==
+  busy at first, we ask again: we sail at 11:45
+
+== THE STAND-IN DOES NOT KNOW THE NEWS ==
+  our practice still works: we sail at 14:20
+  but the real office has a new form since yesterday: we stay in the harbour and tie knots

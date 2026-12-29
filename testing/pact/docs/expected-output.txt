@@ -1,0 +1,20 @@
+== TWO TEAMS, ONE SHEET ==
+  today: size 122, red
+  the tailor calls it 'height' now, the school finds out on the day: size ???, red
+
+== WRITE DOWN WHAT YOU NEED ==
+  the school practises with a stand-in: size 128, blue
+  a file is written, it mentions size: true, colour: true, price: false
+
+== THE TAILOR LOOKS INTO IT ==
+  his real program, checked against the file: fine
+
+== WHAT HE MAY CHANGE ==
+  another size and colour:      fine
+  something new on the sheet:   fine
+  the price is gone, nobody at the school reads it: fine
+
+== WHAT HE MAY NOT CHANGE ==
+  'size' becomes 'height':      not as agreed
+  the size as a word:           not as agreed
+  he hears it before anybody gets a wrong costume
