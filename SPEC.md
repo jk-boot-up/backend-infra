@@ -52,6 +52,8 @@ Everything must work on a computer with 8 GB of memory.
 - **Sound on and off:** a button switches the narrator on or off at any moment, without losing the place.
 - **Themes:** light, medium and dark, at least.
 - Buttons to play, pause, replay a part and jump to any part. The keyboard works too.
+- **One player bar, the same on all websites** (`https://jk-boot-up.github.io/player/player.js`), stays at the bottom: Back, Play, Next, a line to move along, the list of steps and the sound.
+  Everything else is in its Settings. The page keeps its own buttons for when it is opened without the internet.
 - The page shows the program's real output, and each part of the animation has the same name as the matching part of the output.
 - The page opens straight from the disk and needs no internet connection.
 - Without its sound files, the page still plays, silently.
